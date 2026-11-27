@@ -1689,16 +1689,20 @@ export function crearEscena(canvas, { movil = false, reducido = false, calidad =
   }
 
   // Medición de fps y calidad adaptativa (R7)
-  let medIni = 0, medN = 0, medicion = false, fpsMedido = 0, avisadoLento = false;
+  let medIni = 0, medN = 0, medicion = false, fpsMedido = 0, avisadoLento = false, lentas = 0, esperaHasta = 0;
   function medir(ahora) {
     if (nivelForzado || pausado) return;
-    if (!medicion) { if (reloj > 1.5) { medicion = true; medIni = ahora; medN = 0; } return; }
+    if (!medicion) { if (reloj > 1.5 && ahora > esperaHasta) { medicion = true; medIni = ahora; medN = 0; } return; }
     medN++;
     const dur = (ahora - medIni) / 1000;
     if (dur >= 2) {
       const fps = medN / dur; fpsMedido = Math.round(fps);
-      if (fps < 40 && nivel > 0) { nivel--; montarComposer(); }
-      else if (fps < 21 && nivel === 0 && !avisadoLento) { avisadoLento = true; cbLento?.(); } // se avisa una sola vez
+      // Tras bajar de nivel se vuelve a esperar antes de medir (rehacer el composer da un tirón).
+      // Al modo sin 3D solo se pasa con dos mediciones lentas seguidas en el nivel mínimo:
+      // un tirón suelto al arrancar (compilar sombreadores) no basta.
+      if (fps < 40 && nivel > 0) { nivel--; montarComposer(); medicion = false; esperaHasta = ahora + 600; lentas = 0; return; }
+      lentas = fps < 21 && nivel === 0 ? lentas + 1 : 0;
+      if (lentas >= 2 && !avisadoLento) { avisadoLento = true; cbLento?.(); } // se avisa una sola vez
       medIni = ahora; medN = 0;
     }
   }
