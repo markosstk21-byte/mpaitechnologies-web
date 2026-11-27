@@ -1713,7 +1713,7 @@ export function crearEscena(canvas, { movil = false, reducido = false, calidad =
     if (!reducido) reloj += dt;
     // t amortiguado
     if (reducido || fotogramas === 0) tActual = tObjetivo;
-    else { tActual += (tObjetivo - tActual) * (1 - Math.exp(-dt * 3.4)); if (Math.abs(tObjetivo - tActual) < 1e-4) tActual = tObjetivo; }
+    else { tActual += (tObjetivo - tActual) * (1 - Math.exp(-dt * 9)); // el paso entre escenas ya llega suavizado desde app.js if (Math.abs(tObjetivo - tActual) < 1e-4) tActual = tObjetivo; }
     // entrada: avanza con su reloj; si el usuario se desplaza, se adelanta al final
     if (introActiva && introArrancada) {
       introT += dt * (tObjetivo > 0.05 ? 4 : 1);

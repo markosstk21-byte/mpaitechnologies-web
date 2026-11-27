@@ -110,7 +110,7 @@
 
 /* ---- 3. Base ------------------------------------------------------------- */
 *{box-sizing:border-box;}
-html{scroll-behavior:smooth; scroll-snap-type:y proximity; -webkit-text-size-adjust:100%; text-size-adjust:100%;}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%; text-size-adjust:100%;}
 body{margin:0; background:var(--p-fondo-profundo); color:var(--p-texto); font-family:var(--fuente); font-size:var(--t-cuerpo); font-weight:var(--p-normal); line-height:var(--lh-cuerpo); overflow-x:hidden; -webkit-font-smoothing:antialiased;}
 img{max-width:100%;}
 a{color:var(--c-brillo); text-underline-offset:.2em; text-decoration-thickness:1px;}

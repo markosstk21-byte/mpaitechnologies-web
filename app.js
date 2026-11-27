@@ -52,10 +52,92 @@ function medir() {
 function tDesdeScroll() {
   return clamp((scrollY - top0) / rango) * (N - 1);
 }
+const scrollDeT = (x) => top0 + (clamp(x, 0, N - 1) / (N - 1)) * rango;
+
+/* ---------- paso de diapositiva en diapositiva ----------
+   Dentro del recorrido, cada gesto (rueda, deslizar, teclado, puntos) lleva a la escena
+   siguiente o anterior con una transición completa; nunca se queda a medias. */
+let animando = false, animRaf = 0, finAnim = 0, ultimaRueda = 0;
+const curva = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 function irA(valorT) {
   medir();
-  scrollTo({ top: top0 + (clamp(valorT, 0, N - 1) / (N - 1)) * rango, behavior: instantaneo() });
+  const destino = scrollDeT(valorT);
+  cancelAnimationFrame(animRaf);
+  const desde = scrollY, dist = destino - desde;
+  if (reducido || Math.abs(dist) < 2) { scrollTo({ top: destino, behavior: 'instant' }); animando = false; finAnim = performance.now(); return; }
+  const pasos = Math.abs(dist) / (rango / (N - 1));
+  const dur = Math.min(1700, (mqMovil.matches ? 820 : 950) + Math.max(0, pasos - 1) * 160);
+  const t0 = performance.now();
+  animando = true;
+  const paso = (ahora) => {
+    const k = clamp((ahora - t0) / dur);
+    scrollTo({ top: desde + dist * curva(k), behavior: 'instant' });
+    if (k < 1) animRaf = requestAnimationFrame(paso);
+    else { animando = false; finAnim = performance.now(); }
+  };
+  animRaf = requestAnimationFrame(paso);
 }
+// Escena a la que lleva un gesto: desde una escena exacta, la contigua; desde medio camino, la más cercana en esa dirección
+function destinoDesde(dir) {
+  const f = t - Math.floor(t);
+  if (dir > 0) return f > 0.15 && f < 0.85 ? Math.ceil(t) : Math.round(t) + 1;
+  return f > 0.15 && f < 0.85 ? Math.floor(t) : Math.round(t) - 1;
+}
+// ¿El gesto se queda dentro del recorrido? Si no, se deja el scroll normal (entrar o salir del contenido)
+function gestionaGesto(dir) {
+  medir();
+  const y = scrollY;
+  if (y < top0 - 2 || y > top0 + rango + 2) return false;
+  if (dir > 0 && t >= N - 1 - 0.02) return false;
+  if (dir < 0 && t <= 0.02) return false;
+  return true;
+}
+addEventListener('wheel', (ev) => {
+  if (ev.ctrlKey || Math.abs(ev.deltaY) < Math.abs(ev.deltaX)) return; // zoom o gesto horizontal
+  const dir = Math.sign(ev.deltaY);
+  if (!dir || !gestionaGesto(dir)) return;
+  ev.preventDefault();
+  const ahora = performance.now(), hueco = ahora - ultimaRueda;
+  ultimaRueda = ahora;
+  if (animando) return;
+  // la inercia del panel táctil sigue mandando eventos tras el gesto: solo cuenta un gesto nuevo
+  if (ahora - finAnim < 260 || (hueco < 140 && ahora - finAnim < 1400)) return;
+  const d = destinoDesde(dir);
+  if (d >= 0 && d <= N - 1) irA(d);
+}, { passive: false });
+let toqueY = null, toqueX = 0, toqueGestiona = false;
+addEventListener('touchstart', (ev) => {
+  if (ev.touches.length !== 1) { toqueY = null; return; }
+  toqueY = ev.touches[0].clientY; toqueX = ev.touches[0].clientX; toqueGestiona = false;
+}, { passive: true });
+addEventListener('touchmove', (ev) => {
+  if (toqueY === null) return;
+  const dy = toqueY - ev.touches[0].clientY, dx = toqueX - ev.touches[0].clientX;
+  if (!toqueGestiona) {
+    if (Math.abs(dy) < 6 || Math.abs(dy) < Math.abs(dx)) return;
+    if (!gestionaGesto(Math.sign(dy))) { toqueY = null; return; } // sale del recorrido: scroll normal
+    toqueGestiona = true;
+  }
+  if (ev.cancelable) ev.preventDefault();
+}, { passive: false });
+addEventListener('touchend', (ev) => {
+  if (toqueY === null || !toqueGestiona) { toqueY = null; return; }
+  const dy = toqueY - ev.changedTouches[0].clientY;
+  toqueY = null;
+  if (animando || Math.abs(dy) < 30) return;
+  const d = destinoDesde(Math.sign(dy));
+  if (d >= 0 && d <= N - 1) irA(d);
+}, { passive: true });
+// Si se llega a medio camino por otra vía (barra de desplazamiento, enlace), se completa la transición
+let reposo = 0;
+function completarSiHaceFalta() {
+  if (animando) return;
+  medir();
+  if (scrollY <= top0 + 2 || scrollY >= top0 + rango - 2) return;
+  const f = t - Math.round(t);
+  if (Math.abs(f) > 0.01) irA(Math.round(t));
+}
+addEventListener('scroll', () => { clearTimeout(reposo); reposo = setTimeout(completarSiHaceFalta, 160); }, { passive: true });
 
 /* ---------- puntos ---------- */
 const botones = escenas.map((sec, i) => {
