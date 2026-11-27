@@ -725,7 +725,7 @@ export function crearEscena(canvas, { movil = false, reducido = false, calidad =
           float nd = ruido3(vPosObj*2.2)*0.75 + ruido3(vPosObj*7.0)*0.25;
           if (nd < uDisolver*1.05) discard;
           float frente = 1.0 - smoothstep(0.0, 0.07, nd - uDisolver*1.05);
-          totalEmissiveRadiance += vec3(0.45,0.8,1.6) * frente * 6.0 * step(0.001, uDisolver);`);
+          totalEmissiveRadiance += vec3(0.45,0.8,1.6) * frente * 1.6 * step(0.001, uDisolver); // borde de disolución sin deslumbrar`);
     };
     return m;
   }
@@ -802,10 +802,10 @@ export function crearEscena(canvas, { movil = false, reducido = false, calidad =
           q = centro + rel;
           float llegada = smoothstep(0.85, 1.0, e);
           vGlifo = floor(hash11(aSem.z*77.0 + floor(uFase*(1.0+aSem.y*3.0)))*64.0);
-          vColor = mix(vec3(0.3,0.65,1.0), vec3(0.85,0.95,1.0), llegada) * (0.6 + llegada*1.2 + sin(e*3.14159)*0.8);
+          vColor = mix(vec3(0.3,0.65,1.0), vec3(0.75,0.9,1.0), llegada) * (0.55 + llegada*0.35 + sin(e*3.14159)*0.6); // al llegar, sin quemar a blanco
           vec4 mv = modelViewMatrix * vec4(q, 1.0);
           float dist = -mv.z;
-          vAlfa = (1.0 - uSolido) * mix(0.0, 1.0, smoothstep(0.0, 0.08, uMezcla)) * exp(-uDens*uDens*dist*dist*0.3);
+          vAlfa = (1.0 - uSolido) * mix(0.0, 1.0, smoothstep(0.0, 0.08, uMezcla)) * exp(-uDens*uDens*dist*dist*0.3) * (1.0 - 0.45*llegada);
           gl_PointSize = min(48.0, mix(0.55, 0.24, llegada) * uEscalaPx / dist);
           gl_Position = projectionMatrix * mv;
         }`,
@@ -1272,7 +1272,8 @@ export function crearEscena(canvas, { movil = false, reducido = false, calidad =
   const tmpCol = new THREE.Color(), colNiebla = new THREE.Color(), colAcc = new THREE.Color(), colE1 = new THREE.Color(), colE2 = new THREE.Color();
   function aplicarAmbiente(t) {
     const dens = kf(AMB.niebla, t);
-    const tema = kf(AMB.tema, t);
+    // El cambio claro/oscuro se concentra en el centro del paso: menos fotogramas grises a medio fundido
+    const temaLineal = kf(AMB.tema, t), tema = suave(temaLineal);
     U.uTema.value = tema;
     aplicarTemaFisicos(tema);
     acabado.uniforms.uVineta.value = 0.55 * (1 - 0.8 * tema);
@@ -1340,6 +1341,12 @@ export function crearEscena(canvas, { movil = false, reducido = false, calidad =
       n.userData.nucleo.material.color.setRGB(1.5, 1.7, 1.9).multiplyScalar(1 + hov * 0.8 + hoverLogo * 0.6 + (w(9) > 0.5 && !reducido ? 0.35 * Math.max(0, Math.sin(tiempo * 2.4)) : 0));
       n.userData.halo.material.opacity = n.userData.halo.material.userData.base ?? 0.55;
       if (hoverLogo > 0.01) n.userData.halo.material.opacity *= 1 + hoverLogo * 0.7;
+      // al disolverse el logo, los nodos se apagan con él (antes sus halos se sumaban en una nube blanca)
+      const luz = sstep(0.05, 0.7, solido);
+      n.userData.halo.material.opacity *= luz;
+      n.userData.nucleo.material.opacity = luz;
+      n.userData.anillo.material.opacity = 0.9 * luz;
+      n.userData.cristal.material.opacity = 0.55 * luz;
     });
     hilosLogo.forEach((h, i) => {
       h.visible = visLogo;
