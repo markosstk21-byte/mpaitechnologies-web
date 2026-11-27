@@ -130,7 +130,7 @@ export function montarNoria(contenedor) {
       nodos[i].setAttribute('cx', cx + R * sx); nodos[i].setAttribute('cy', cy + R * sy);
       nodos2[i].setAttribute('cx', cx + R * 0.8 * sx); nodos2[i].setAttribute('cy', cy + R * 0.8 * sy);
     }
-    // puntero dorado sobre el nodo superior
+    // puntero sobre el nodo superior
     const px = cx, py = rimTop - 14;
     marca.setAttribute('d', `M${px - 6} ${py - 8} L${px + 6} ${py - 8} L${px} ${py} Z`);
     cabinas.forEach((l) => { l.style.width = cw + 'px'; });

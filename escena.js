@@ -47,9 +47,9 @@ function aleatorio(semilla) { // generador determinista (mulberry32)
 const C = {
   fondo: new THREE.Color('#060f1f'), fondo2: new THREE.Color('#0a1930'),
   fondoClaro: new THREE.Color('#e8f0fa'), fondoClaro2: new THREE.Color('#dbe8f7'),
-  marino: new THREE.Color('#14539b'), marinoTexto: new THREE.Color('#0d2440'), oroClaro: new THREE.Color('#8a6410'),
+  marino: new THREE.Color('#14539b'), marinoTexto: new THREE.Color('#0d2440'), oroClaro: new THREE.Color('#1a63b5'),
   azul: new THREE.Color('#4fa8ff'), brillo: new THREE.Color('#7cc6ff'), claro: new THREE.Color('#9fd6ff'),
-  oro: new THREE.Color('#c9a24b'), ambar: new THREE.Color('#c9a24b'), turquesa: new THREE.Color('#7cc6ff'),
+  oro: new THREE.Color('#8fd0ff'), ambar: new THREE.Color('#8fd0ff'), turquesa: new THREE.Color('#7cc6ff'),
   acero: new THREE.Color('#7fa9d6'), blanco: new THREE.Color('#eef6ff'), iazul: new THREE.Color('#6cc4ff'),
 };
 
@@ -246,7 +246,7 @@ function texIcono(tipo) {
       lineasTexto(ctx, x0 + 30, y0 + 90, 160, 3, 26, 10);
       break;
     case 'persona':
-      ctx.fillStyle = '#e8cd8a'; ctx.beginPath(); ctx.arc(x0 + 110, y0 + 52, 40, 0, 7); ctx.fill();
+      ctx.fillStyle = '#cfeaff'; ctx.beginPath(); ctx.arc(x0 + 110, y0 + 52, 40, 0, 7); ctx.fill();
       ctx.beginPath(); ctx.moveTo(x0 + 30, y0 + 190); ctx.quadraticCurveTo(x0 + 30, y0 + 100, x0 + 110, y0 + 100);
       ctx.quadraticCurveTo(x0 + 190, y0 + 100, x0 + 190, y0 + 190); ctx.closePath(); ctx.fill();
       break;
@@ -447,7 +447,7 @@ export function crearEscena(canvas, { movil = false, reducido = false, calidad =
         .replace('#include <common>', '#include <common>\nuniform float uTema;')
         .replace('#include <opaque_fragment>', `float L = dot(outgoingLight, vec3(0.3, 0.5, 0.2));
           vec3 cl = mix(vec3(0.007,0.087,0.333), vec3(0.004,0.0176,0.0513), smoothstep(0.45, 0.75, L));
-          if (outgoingLight.r > outgoingLight.b) cl = vec3(0.254,0.13,0.006);
+          if (outgoingLight.r > outgoingLight.b) cl = vec3(0.03,0.22,0.55);
           gl_FragColor = vec4(mix(outgoingLight, cl, uTema), clamp(diffuseColor.a * mix(1.5, 2.4, uTema), 0.0, opacity));`);
     };
     m.customProgramCacheKey = () => 'cara';
@@ -564,11 +564,11 @@ export function crearEscena(canvas, { movil = false, reducido = false, calidad =
           float error = step(1.0 - uAmbar*0.10, hash11(aSem*13.3 + floor(uFase*0.5)));
           // «errores» de la escena 1: dorado de marca parpadeando
           float parp = 0.55 + 0.45*step(0.5, fract(uTiempo*1.7 + aSem*5.0));
-          tono = mix(tono, vec3(0.58,0.37,0.07)*1.6*parp, error);
+          tono = mix(tono, vec3(0.36,0.64,0.95)*1.6*parp, error);
           vColor = mix(tono, vec3(0.85,0.95,1.0), cabeza*(1.0-error)) * (0.07 + estela*0.9 + cabeza*2.2 + error*0.6) + frente*uOnda.y*vec3(0.6,0.8,1.0)*2.0;
           // tema claro: tinta azul marino / acero, opacidad baja
           vec3 marino = vec3(0.007,0.087,0.333), acero = vec3(0.047,0.093,0.171);
-          vec3 tC = mix(tinte < 0.6 ? marino : acero, vec3(0.254,0.13,0.006), error);
+          vec3 tC = mix(tinte < 0.6 ? marino : acero, vec3(0.03,0.22,0.55), error);
           vClaro = vec4(tC, clamp(0.22 + estela*0.6 + cabeza*0.65 + error*0.45, 0.0, 0.85));
           vec4 mv = modelViewMatrix * vec4(p, 1.0);
           float dist = -mv.z;
@@ -998,7 +998,7 @@ export function crearEscena(canvas, { movil = false, reducido = false, calidad =
     aristas.scale.setScalar(1.005);
     const nucleo = new THREE.Mesh(geoNucleo, new THREE.MeshBasicMaterial({ color: '#cfeaff', transparent: true, opacity: 0.9 }));
     nucleo.scale.setScalar(0.22);
-    const anillo = new THREE.Mesh(geoAnillo, new THREE.MeshBasicMaterial({ color: '#c9a24b', transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false }));
+    const anillo = new THREE.Mesh(geoAnillo, new THREE.MeshBasicMaterial({ color: '#8fd0ff', transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false }));
     anillo.scale.setScalar(0.95); anillo.rotation.x = Math.PI / 2.4;
     const halo = new THREE.Mesh(geoPlano, new THREE.MeshBasicMaterial({ map: texHalo, color: '#4fa8ff', transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false }));
     halo.scale.setScalar(4.5);
@@ -1050,18 +1050,18 @@ export function crearEscena(canvas, { movil = false, reducido = false, calidad =
   const POS_BARRERA = new THREE.Vector3(-0.2, -1.9, 0.6), POS_PERSONA = new THREE.Vector3(-2.7, -3.0, 0.4);
   const barrera = (() => {
     const g = new THREE.Group();
-    const disco = new THREE.Mesh(new THREE.CircleGeometry(0.62, 6), new THREE.MeshBasicMaterial({ color: '#c9a24b', transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
-    const aro = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.035, 6, 6), new THREE.MeshBasicMaterial({ color: new THREE.Color('#c9a24b').multiplyScalar(1.6), transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false }));
-    const aro2 = new THREE.Mesh(geoAnillo, new THREE.MeshBasicMaterial({ color: '#c9a24b', transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false }));
+    const disco = new THREE.Mesh(new THREE.CircleGeometry(0.62, 6), new THREE.MeshBasicMaterial({ color: '#8fd0ff', transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+    const aro = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.035, 6, 6), new THREE.MeshBasicMaterial({ color: new THREE.Color('#8fd0ff').multiplyScalar(1.6), transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false }));
+    const aro2 = new THREE.Mesh(geoAnillo, new THREE.MeshBasicMaterial({ color: '#8fd0ff', transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false }));
     aro2.scale.setScalar(0.8);
-    for (const o of [disco, aro, aro2]) { o.material.userData.claroColor = '#8a6410'; o.material.userData.claroFuerza = o === disco ? 0.25 : 1; }
+    for (const o of [disco, aro, aro2]) { o.material.userData.claroColor = '#1a63b5'; o.material.userData.claroFuerza = o === disco ? 0.25 : 1; }
     g.add(disco, aro, aro2); g.userData = { disco, aro };
     return registrar(g);
   })();
   escena.add(barrera);
   const persona = crearTarjeta('persona', C.oro); persona.scale.setScalar(0.62); escena.add(persona);
-  const hiloBarrera = crearHilo(new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), { radio: 0.035, num: 1.5, vel: 0.7, base: 0.6, color: '#c9a24b', pulso: '#f3dfa6', intensidad: 2, claro: '#8a6410' });
-  const hiloPersona = crearHilo(new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), { radio: 0.03, num: 1.5, vel: 0.7, base: 0.5, color: '#c9a24b', pulso: '#f3dfa6', intensidad: 2, claro: '#8a6410' });
+  const hiloBarrera = crearHilo(new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), { radio: 0.035, num: 1.5, vel: 0.7, base: 0.6, color: '#8fd0ff', pulso: '#e6f5ff', intensidad: 2, claro: '#1a63b5' });
+  const hiloPersona = crearHilo(new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), { radio: 0.03, num: 1.5, vel: 0.7, base: 0.5, color: '#8fd0ff', pulso: '#e6f5ff', intensidad: 2, claro: '#1a63b5' });
   escena.add(hiloBarrera, hiloPersona);
 
   // Escena 7: panel
@@ -1141,12 +1141,12 @@ export function crearEscena(canvas, { movil = false, reducido = false, calidad =
       const losa = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ color: col, metalness: 0.3, roughness: 0.2, clearcoat: 1, emissive: col, emissiveIntensity: 0.35 + i * 0.1, transparent: true, opacity: 1, iridescence: 0.3 }));
       const colC = new THREE.Color('#ffffff').lerp(new THREE.Color('#1f6fc4'), i / 5);
       losa.material.userData.claro = { color: colC, emissive: colC.clone(), ei: 0.18 + (i === 0 ? 0.1 : 0), metal: 0.05, rough: 0.3 };
-      const ar = new THREE.LineSegments(aristasGeo, new THREE.LineBasicMaterial({ color: i === 0 ? new THREE.Color('#e8cd8a').multiplyScalar(1.8) : col.clone().multiplyScalar(1.6), transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false }));
-      if (i === 0) { ar.material.userData.claroColor = '#8a6410'; ar.material.userData.claroFuerza = 1; }
-      const halo = new THREE.Mesh(geoPlano, new THREE.MeshBasicMaterial({ map: texHalo, color: i === 0 ? '#c9a24b' : '#4fa8ff', transparent: true, opacity: i === 0 ? 0.75 : 0.22, blending: THREE.AdditiveBlending, depthWrite: false }));
-      if (i === 0) { halo.material.userData.claroColor = '#c9a24b'; halo.material.userData.claroFuerza = 0.55; }
+      const ar = new THREE.LineSegments(aristasGeo, new THREE.LineBasicMaterial({ color: i === 0 ? new THREE.Color('#cfeaff').multiplyScalar(1.8) : col.clone().multiplyScalar(1.6), transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false }));
+      if (i === 0) { ar.material.userData.claroColor = '#1a63b5'; ar.material.userData.claroFuerza = 1; }
+      const halo = new THREE.Mesh(geoPlano, new THREE.MeshBasicMaterial({ map: texHalo, color: i === 0 ? '#b5e2ff' : '#4fa8ff', transparent: true, opacity: i === 0 ? 0.75 : 0.22, blending: THREE.AdditiveBlending, depthWrite: false }));
+      if (i === 0) { halo.material.userData.claroColor = '#2f7fd6'; halo.material.userData.claroFuerza = 0.55; }
       halo.scale.set(4.2, 2.6, 1); halo.position.z = -0.2;
-      const nodo = crearNodo(0.13 + i * 0.01, i === 0 ? new THREE.Color('#e8cd8a') : C.claro); nodo.position.set(0, 0.42, 0);
+      const nodo = crearNodo(0.13 + i * 0.01, i === 0 ? new THREE.Color('#cfeaff') : C.claro); nodo.position.set(0, 0.42, 0);
       pg.add(halo, losa, ar, nodo);
       pg.userData.base = new THREE.Vector3(-3.0 + i * 1.2, -1.85 + i * 0.74, 0);
       g.add(pg); peld.push(pg);
@@ -1549,7 +1549,7 @@ export function crearEscena(canvas, { movil = false, reducido = false, calidad =
       hiloBarrera.material.uniforms.uProgreso.value = sstep(5.4, 5.7, t);
       hiloPersona.material.uniforms.uProgreso.value = sstep(5.65, 5.95, t);
       const golpe = reducido ? 0.5 : Math.pow(Math.max(0, Math.sin(tiempo * 0.7 * Math.PI * 2 * 0.5)), 8);
-      barrera.userData.aro.material.color.set('#c9a24b').multiplyScalar(1.4 + golpe * 2.5);
+      barrera.userData.aro.material.color.set('#8fd0ff').multiplyScalar(1.4 + golpe * 2.5);
       barrera.userData.disco.material.opacity = barrera.userData.disco.material.userData.base * aBar * (1 + golpe * 2);
     }
 

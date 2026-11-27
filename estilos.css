@@ -20,9 +20,9 @@
 :root{
   /* Paleta oficial en crudo: no se redefine nunca */
   --p-fondo:#0a1930; --p-fondo-profundo:#060f1f; --p-panel:#0d1b2e; --p-borde:#1c2f4d;
-  --p-texto:#f5f8fc; --p-suave:#a9b8cc; --p-acento:#4fa8ff; --p-brillo:#9fd6ff; --p-oro:#c9a24b;
+  --p-texto:#f5f8fc; --p-suave:#a9b8cc; --p-acento:#4fa8ff; --p-brillo:#9fd6ff; --p-oro:#8fd0ff;
   --p-claro-fondo:#e8f0fa; --p-claro-fondo2:#dbe8f7; --p-claro-panel:#ffffff; --p-claro-borde:#bfd4ec;
-  --p-claro-texto:#0d2440; --p-claro-suave:#3d5674; --p-claro-acento:#14539b; --p-claro-oro:#7d5a0c;
+  --p-claro-texto:#0d2440; --p-claro-suave:#3d5674; --p-claro-acento:#14539b; --p-claro-oro:#1a63b5;
   --p-contacto-a:#14539b; --p-contacto-b:#0d3c74;
 
   /* Tema oscuro (por defecto). .claro redefine estos mismos nombres. */
@@ -31,7 +31,7 @@
   --acento:var(--p-acento); --acento-brillo:var(--p-brillo); --oro:var(--p-oro);
   --sobre-acento:var(--p-fondo-profundo);
   --acento-tenue:rgb(79 168 255 / .10); --acento-medio:rgb(79 168 255 / .20); --acento-linea:rgb(79 168 255 / .42);
-  --borde-vivo:rgb(159 214 255 / .50); --oro-tenue:rgb(201 162 75 / .08); --oro-linea:rgb(201 162 75 / .45);
+  --borde-vivo:rgb(159 214 255 / .50); --oro-tenue:rgb(143 208 255 / .10); --oro-linea:rgb(143 208 255 / .45);
   --brillo-raton:rgb(79 168 255 / .16);
   --relleno-panel:linear-gradient(180deg, rgb(159 214 255 / .045), rgb(159 214 255 / 0) 45%);
   --sombra:inset 0 1px 0 rgb(159 214 255 / .06), 0 18px 44px -24px rgb(0 0 0 / .7);
@@ -94,7 +94,7 @@
   --acento:var(--p-claro-acento); --acento-brillo:var(--p-claro-acento); --oro:var(--p-claro-oro);
   --sobre-acento:#ffffff;
   --acento-tenue:rgb(20 83 155 / .06); --acento-medio:rgb(20 83 155 / .12); --acento-linea:rgb(20 83 155 / .32);
-  --borde-vivo:rgb(20 83 155 / .55); --oro-tenue:rgb(125 90 12 / .06); --oro-linea:rgb(125 90 12 / .45);
+  --borde-vivo:rgb(20 83 155 / .55); --oro-tenue:rgb(26 99 181 / .07); --oro-linea:rgb(26 99 181 / .45);
   --brillo-raton:rgb(20 83 155 / .07);
   --relleno-panel:linear-gradient(180deg, #ffffff, #ffffff);
   --sombra:0 1px 2px rgb(13 36 64 / .06), 0 12px 30px -16px rgb(13 36 64 / .18);

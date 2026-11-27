@@ -14,7 +14,7 @@ function el(tag, clase, texto) {
 }
 
 function claseEstado(estado) {
-  // Azul: en uso o entregado. Dorado: lo que no es un sistema en producción (en construcción, demostración).
+  // Azul: en uso o entregado. Azul claro: lo que no es un sistema en producción (en construcción, demostración).
   const AZUL = ['En uso', 'Cliente', 'Caso propio', 'Herramienta propia'];
   const ORO = ['En construcción', 'Demostración'];
   return 'cr-estado ' + (AZUL.includes(estado) ? 'cr-uso' : ORO.includes(estado) ? 'cr-obra' : 'cr-pronto');
