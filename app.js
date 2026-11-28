@@ -206,8 +206,8 @@ function pintarTextos() {
   barra.style.transform = `scaleX(${(t / (N - 1)).toFixed(4)})`;
   botones.forEach((b, i) => b.setAttribute('aria-current', i === indice ? 'true' : 'false'));
   pista.classList.toggle('oculta', t > 0.12);
-  // la flecha se ve con la escena quieta y se aparta mientras hay transición
-  intermitente.classList.toggle('visible', intermitenteListo && Math.abs(t - indice) < 0.06);
+  // la flecha se ve con la escena quieta y se aparta mientras hay transición; en la portada no sale (ya está la pista)
+  intermitente.classList.toggle('visible', intermitenteListo && indice > 0 && t > 0.12 && Math.abs(t - indice) < 0.06);
   intermitente.classList.toggle('sobre-pista', t <= 0.12);
   document.body.classList.toggle('en-0', t < 0.35);
   document.body.classList.toggle('v-abajo', indice === 0 || indice === N - 1);
