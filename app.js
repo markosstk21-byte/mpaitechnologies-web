@@ -10,6 +10,8 @@ const contador = document.getElementById('contador');
 const barra = document.querySelector('.barra i');
 const pista = document.querySelector('.pista');
 const nodoPuntos = document.querySelector('.puntos');
+const intermitente = document.querySelector('.intermitente');
+let intermitenteListo = false; // aparece cuando termina la entrada de la portada
 const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mqMovil = matchMedia('(max-width: 820px)');
 const params = new URLSearchParams(location.search);
@@ -204,6 +206,9 @@ function pintarTextos() {
   barra.style.transform = `scaleX(${(t / (N - 1)).toFixed(4)})`;
   botones.forEach((b, i) => b.setAttribute('aria-current', i === indice ? 'true' : 'false'));
   pista.classList.toggle('oculta', t > 0.12);
+  // la flecha se ve con la escena quieta y se aparta mientras hay transición
+  intermitente.classList.toggle('visible', intermitenteListo && Math.abs(t - indice) < 0.06);
+  intermitente.classList.toggle('sobre-pista', t <= 0.12);
   document.body.classList.toggle('en-0', t < 0.35);
   document.body.classList.toggle('v-abajo', indice === 0 || indice === N - 1);
   if (contador) {
@@ -335,6 +340,12 @@ addEventListener('keydown', (ev) => {
   irA(destino);
 });
 
+intermitente.addEventListener('click', () => {
+  const i = Math.round(t);
+  if (i < N - 1) irA(i + 1);
+  else recorrido.nextElementSibling?.scrollIntoView({ behavior: instantaneo() });
+});
+setTimeout(() => { intermitenteListo = true; pintarTextos(); }, reducido ? 0 : 2900);
 document.querySelectorAll('[data-ir]').forEach((a) => {
   a.addEventListener('click', (ev) => { ev.preventDefault(); irA(Number(a.dataset.ir)); });
 });

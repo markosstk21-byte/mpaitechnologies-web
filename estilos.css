@@ -234,11 +234,11 @@ html:not(.js) #gl, html:not(.js) .velo, html:not(.js) .fundido, html:not(.js) .p
 .enlace-bajo{display:inline-flex; align-items:center; min-height:var(--toque); color:var(--e-brillo); font-weight:600; font-size:15px; padding:0 4px;}
 
 /* Puntos de navegación lateral: zona de 44×32, punto de 6 px, actual en píldora de luz */
-.puntos{position:absolute; right:max(10px, 1.5vw); top:50%; transform:translateY(-50%); z-index:5; display:flex; flex-direction:column; gap:0;}
+.puntos{position:absolute; right:max(10px, 1.5vw); top:50%; transform:translateY(-50%); z-index:5; display:flex; flex-direction:column; gap:0; padding:6px 0; border-radius:var(--r-pildora); background:color-mix(in srgb, var(--e-fondo) 55%, transparent); box-shadow:0 0 0 1px color-mix(in srgb, var(--e-acento) 22%, transparent);}
 .puntos button{width:var(--toque); height:32px; padding:0; border:0; background:none; cursor:pointer; display:grid; place-items:center;}
-.puntos button::after{content:""; width:6px; height:6px; border-radius:var(--r-pildora); background:color-mix(in srgb, var(--e-suave) 60%, transparent); transition:height var(--d-media) var(--curva), background-color var(--d-media), box-shadow var(--d-media);}
-.puntos button:hover::after{background:var(--e-brillo); height:10px;}
-.puntos button[aria-current="true"]::after{background:var(--e-acento); height:20px; box-shadow:0 0 12px color-mix(in srgb, var(--e-acento) 65%, transparent);}
+.puntos button::after{content:""; width:8px; height:8px; border-radius:var(--r-pildora); background:color-mix(in srgb, var(--e-brillo) 75%, transparent); box-shadow:0 0 6px color-mix(in srgb, var(--e-acento) 45%, transparent); transition:height var(--d-media) var(--curva), background-color var(--d-media), box-shadow var(--d-media);}
+.puntos button:hover::after{background:var(--e-brillo); height:12px;}
+.puntos button[aria-current="true"]::after{background:var(--e-brillo); height:26px; box-shadow:0 0 0 2px color-mix(in srgb, var(--e-acento) 55%, transparent), 0 0 16px color-mix(in srgb, var(--e-acento) 85%, transparent);}
 .puntos button:focus-visible{border-radius:var(--r-s);}
 
 /* Barra de progreso: línea de luz con cabeza brillante */
@@ -256,10 +256,19 @@ html:not(.js) #gl, html:not(.js) .velo, html:not(.js) .fundido, html:not(.js) .p
 .pista-icono{display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:rgb(79 168 255 / .16); flex:none;}
 .pista-texto{white-space:nowrap;}
 .solo-tactil,.dedo{display:none;}
-@media (hover:none) and (pointer:coarse){ .pista .solo-raton,.pista .raton{display:none;} .pista .solo-tactil{display:inline;} .pista .dedo{display:block;} .pista .pista-flechas{transform:rotate(180deg);} }
-.pista-flechas{display:grid; gap:0; flex:none;}
-.pista-flechas i{width:9px; height:9px; border-right:2px solid var(--p-brillo); border-bottom:2px solid var(--p-brillo); transform:rotate(45deg); margin-top:-3px; animation:flecha 1.4s ease-in-out infinite;}
-.pista-flechas i:nth-child(2){animation-delay:.18s;}
+@media (hover:none) and (pointer:coarse){ .pista .solo-raton,.pista .raton{display:none;} .pista .solo-tactil{display:inline;} .pista .dedo{display:block;} }
+/* Flecha intermitente: tres galones que se encienden en secuencia, como un intermitente dinámico */
+.intermitente{position:absolute; left:50%; bottom:calc(14px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); z-index:6; width:46px; height:70px; padding:0; border:1px solid color-mix(in srgb, var(--e-acento) 40%, transparent); border-radius:var(--r-pildora); background:color-mix(in srgb, var(--e-fondo) 72%, transparent); box-shadow:0 8px 24px -8px rgb(0 0 0 / .55), 0 0 18px -4px color-mix(in srgb, var(--e-acento) 55%, transparent); cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .35s, bottom .5s var(--curva);}
+.intermitente.visible{opacity:1; pointer-events:auto;}
+.intermitente.sobre-pista{bottom:calc(90px + env(safe-area-inset-bottom, 0px));}
+.intermitente:focus-visible{outline:2px solid var(--e-brillo); outline-offset:2px;}
+.intermitente i{display:block; flex:none; width:16px; height:16px; margin-top:-5px; border-right:4px solid var(--e-brillo); border-bottom:4px solid var(--e-brillo); border-radius:0 0 3px 0; transform:translateY(-4px) rotate(45deg); opacity:.2; filter:drop-shadow(0 0 6px var(--e-acento)); animation:int-1 1.3s linear infinite;}
+.intermitente i:first-child{margin-top:0;}
+.intermitente i:nth-child(2){animation-name:int-2;}
+.intermitente i:nth-child(3){animation-name:int-3;}
+@keyframes int-1{0%,3%{opacity:.2;} 6%,66%{opacity:1;} 74%,100%{opacity:.2;}}
+@keyframes int-2{0%,13%{opacity:.2;} 16%,66%{opacity:1;} 74%,100%{opacity:.2;}}
+@keyframes int-3{0%,23%{opacity:.2;} 26%,66%{opacity:1;} 74%,100%{opacity:.2;}}
 @keyframes flecha{0%,100%{opacity:.25; transform:rotate(45deg) translate(-2px,-2px);} 50%{opacity:1; transform:rotate(45deg) translate(1px,1px);}}
 @keyframes pista-entra{from{opacity:0; transform:translate(-50%, 12px);} to{opacity:1; transform:translate(-50%, 0);}}
 @keyframes pista-latido{0%,100%{box-shadow:0 10px 30px -10px rgb(0 0 0 / .6), 0 0 0 0 rgb(79 168 255 / .45);} 50%{box-shadow:0 10px 30px -10px rgb(0 0 0 / .6), 0 0 0 10px rgb(79 168 255 / 0);}}
@@ -418,7 +427,9 @@ html.js .rev.ve:hover{transition-delay:0s;}
   /* Móvil: la escena 3D arriba y el texto siempre debajo, sin pisarse (escena.js sube el objeto) */
   /* Móvil: oscuras con el texto arriba y el 3D abajo; claras con el 3D arriba y el texto abajo */
   .escena{left:20px; right:20px; width:auto; top:calc(var(--cab) + 18px); bottom:auto; transform:none;}
-  .escena:is([data-i="2"],[data-i="4"],[data-i="6"],[data-i="8"]){left:20px; right:20px; width:auto; top:auto; bottom:calc(28px + env(safe-area-inset-bottom, 0px));}
+  .escena:is([data-i="2"],[data-i="4"],[data-i="6"],[data-i="8"]){left:20px; right:20px; width:auto; top:auto; bottom:calc(92px + env(safe-area-inset-bottom, 0px));}
+  .intermitente{bottom:calc(10px + env(safe-area-inset-bottom, 0px));}
+  .intermitente.sobre-pista{bottom:calc(82px + env(safe-area-inset-bottom, 0px));}
   .velo::before{background:linear-gradient(180deg, color-mix(in srgb, var(--velo-c) 96%, transparent) 0%, color-mix(in srgb, var(--velo-c) 86%, transparent) 44%, color-mix(in srgb, var(--velo-c) 30%, transparent) 60%, transparent 70%);}
   .velo::after{background:linear-gradient(0deg, color-mix(in srgb, var(--velo-c) 96%, transparent) 0%, color-mix(in srgb, var(--velo-c) 86%, transparent) 44%, color-mix(in srgb, var(--velo-c) 30%, transparent) 60%, transparent 70%);}
   .titular{font-size:clamp(1.75rem, 1.05rem + 3.4vw, 2.25rem); margin-bottom:14px; font-stretch:100%;}
@@ -467,8 +478,9 @@ html.js .rev.ve:hover{transition-delay:0s;}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
   html.js .rev{opacity:1; transform:none; filter:none; transition:none;}
-  .fe-nodos i,.raton i,.logo-estatico,.dedo i,.pista-flechas i{animation:none;}
+  .fe-nodos i,.raton i,.logo-estatico,.dedo i,.intermitente i{animation:none;}
   .pista{animation:none; opacity:1;}
+  .intermitente i{opacity:.95;}
   .fundido{display:none;}
   .btn,.tarjeta,.diff,.obj,.peldano,.puntos button::after,.tabla tbody tr{transition:none;}
   .btn:hover,.btn:active,.btn-principal:hover,.btn-blanco:hover{transform:none;}
