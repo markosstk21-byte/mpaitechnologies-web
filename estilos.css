@@ -246,14 +246,15 @@ html:not(.js) #gl, html:not(.js) .velo, html:not(.js) .fundido, html:not(.js) .p
 .barra i{display:block; height:100%; width:100%; transform-origin:0 50%; transform:scaleX(0); background:linear-gradient(90deg, color-mix(in srgb, var(--e-acento) 40%, transparent), var(--e-acento) 70%, var(--e-brillo)); box-shadow:0 0 10px color-mix(in srgb, var(--e-acento) 70%, transparent);}
 /* Invitación a entrar en la presentación: aparece tras la entrada y se va al empezar el recorrido */
 .pista{position:absolute; left:50%; bottom:calc(24px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); z-index:6; display:flex; align-items:center; gap:14px; max-width:calc(100% - 32px);
-  padding:10px 20px 10px 12px; border:1px solid color-mix(in srgb, var(--e-brillo) 45%, transparent); border-radius:var(--r-pildora);
-  background:color-mix(in srgb, var(--p-fondo-profundo) 78%, transparent); color:var(--p-texto); font:600 14px/1.25 var(--fuente); letter-spacing:0; text-align:left; cursor:pointer;
-  box-shadow:0 10px 30px -10px rgb(0 0 0 / .6), 0 0 0 0 rgb(79 168 255 / .45);
-  opacity:0; animation:pista-entra .7s var(--curva) 2.6s forwards, pista-latido 2.8s ease-in-out 3.6s infinite; transition:opacity .4s, border-color var(--d-rapida), background var(--d-rapida);}
-.pista:hover{border-color:var(--p-brillo); background:color-mix(in srgb, var(--p-panel) 90%, transparent);}
+  padding:12px 24px 12px 12px; border:1.5px solid var(--p-brillo); border-radius:var(--r-pildora);
+  background:linear-gradient(100deg, rgb(79 168 255 / .38), rgb(159 214 255 / .18)), color-mix(in srgb, var(--p-fondo-profundo) 82%, transparent);
+  color:#fff; font:700 15px/1.25 var(--fuente); letter-spacing:.01em; text-align:left; cursor:pointer; text-shadow:0 0 12px rgb(159 214 255 / .55);
+  box-shadow:0 10px 30px -10px rgb(0 0 0 / .6), 0 0 22px -2px rgb(79 168 255 / .65), 0 0 0 0 rgb(79 168 255 / .55);
+  opacity:0; animation:pista-entra .7s var(--curva) 2.6s forwards, pista-latido 2.4s ease-in-out 3.6s infinite; transition:opacity .4s, border-color var(--d-rapida), background var(--d-rapida);}
+.pista:hover{border-color:#fff; background:linear-gradient(100deg, rgb(79 168 255 / .5), rgb(159 214 255 / .26)), color-mix(in srgb, var(--p-fondo-profundo) 82%, transparent);}
 .pista:focus-visible{outline:2px solid var(--p-brillo); outline-offset:3px;}
 .pista.oculta{opacity:0 !important; pointer-events:none; animation:none;}
-.pista-icono{display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:rgb(79 168 255 / .16); flex:none;}
+.pista-icono{display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:rgb(79 168 255 / .32); box-shadow:inset 0 0 0 1px rgb(159 214 255 / .5); flex:none;}
 .pista-texto{white-space:nowrap;}
 .solo-tactil,.dedo{display:none;}
 @media (hover:none) and (pointer:coarse){ .pista .solo-raton,.pista .raton{display:none;} .pista .solo-tactil{display:inline;} .pista .dedo{display:block;} }
@@ -271,7 +272,7 @@ html:not(.js) #gl, html:not(.js) .velo, html:not(.js) .fundido, html:not(.js) .p
 @keyframes int-3{0%,23%{opacity:.2;} 26%,66%{opacity:1;} 74%,100%{opacity:.2;}}
 @keyframes flecha{0%,100%{opacity:.25; transform:rotate(45deg) translate(-2px,-2px);} 50%{opacity:1; transform:rotate(45deg) translate(1px,1px);}}
 @keyframes pista-entra{from{opacity:0; transform:translate(-50%, 12px);} to{opacity:1; transform:translate(-50%, 0);}}
-@keyframes pista-latido{0%,100%{box-shadow:0 10px 30px -10px rgb(0 0 0 / .6), 0 0 0 0 rgb(79 168 255 / .45);} 50%{box-shadow:0 10px 30px -10px rgb(0 0 0 / .6), 0 0 0 10px rgb(79 168 255 / 0);}}
+@keyframes pista-latido{0%,100%{box-shadow:0 10px 30px -10px rgb(0 0 0 / .6), 0 0 22px -2px rgb(79 168 255 / .65), 0 0 0 0 rgb(79 168 255 / .55);} 50%{box-shadow:0 10px 30px -10px rgb(0 0 0 / .6), 0 0 30px 0 rgb(79 168 255 / .85), 0 0 0 12px rgb(79 168 255 / 0);}}
 /* Dedo que desliza hacia arriba (pantallas táctiles) */
 .dedo{position:relative; width:14px; height:22px;}
 .dedo i{position:absolute; left:50%; bottom:0; width:10px; height:10px; margin-left:-5px; border-radius:50%; background:var(--p-brillo); box-shadow:0 0 8px rgb(159 214 255 / .8); animation:dedo 1.6s ease-in-out infinite;}
@@ -436,7 +437,7 @@ html.js .rev.ve:hover{transition-delay:0s;}
   .parrafo{font-size:1rem; margin-bottom:20px;}
   .ante{font-size:11px; margin-bottom:12px;}
   .puntos{display:none;}
-  .pista{bottom:calc(16px + env(safe-area-inset-bottom, 0px)); width:max-content; max-width:calc(100% - 40px); font-size:13px; padding:9px 16px 9px 10px; gap:10px;}
+  .pista{bottom:calc(16px + env(safe-area-inset-bottom, 0px)); width:max-content; max-width:calc(100% - 40px); font-size:14px; padding:10px 18px 10px 10px; gap:10px;}
   .pista-texto{white-space:normal;}
   .botones{gap:10px;}
   .rejilla-4,.rejilla-diff,.objeciones{grid-template-columns:minmax(0,1fr);}
