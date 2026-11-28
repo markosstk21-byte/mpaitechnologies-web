@@ -113,8 +113,8 @@ const CAM_MOVIL = [
 // ───────────────────────── niveles de calidad (R7) ─────────────────────────
 const NIVELES = [
   // Nitidez: al bajar de nivel se pierde antes el bloom y el MSAA que la resolución.
-  { dpr: 1.25, msaa: 0, bloom: false },
-  { dpr: 1.75, msaa: 0, bloom: true },
+  { dpr: 1.0, msaa: 0, bloom: false },
+  { dpr: 1.5, msaa: 0, bloom: true },
   { dpr: 2.0, msaa: 2, bloom: true },
   { dpr: 2.0, msaa: 4, bloom: true },
 ];
@@ -1705,11 +1705,11 @@ export function crearEscena(canvas, { movil = false, reducido = false, calidad =
     if (dur >= 2) {
       const fps = medN / dur; fpsMedido = Math.round(fps);
       // Tras bajar de nivel se vuelve a esperar antes de medir (rehacer el composer da un tirón).
-      // Al modo sin 3D solo se pasa con dos mediciones lentas seguidas en el nivel mínimo:
+      // Al modo sin 3D solo se pasa con tres mediciones lentas seguidas en el nivel mínimo:
       // un tirón suelto al arrancar (compilar sombreadores) no basta.
       if (fps < 40 && nivel > 0) { nivel--; montarComposer(); medicion = false; esperaHasta = ahora + 600; lentas = 0; return; }
-      lentas = fps < 21 && nivel === 0 ? lentas + 1 : 0;
-      if (lentas >= 2 && !avisadoLento) { avisadoLento = true; cbLento?.(); } // se avisa una sola vez
+      lentas = fps < 18 && nivel === 0 ? lentas + 1 : 0;
+      if (lentas >= 3 && !avisadoLento) { avisadoLento = true; cbLento?.(); } // se avisa una sola vez
       medIni = ahora; medN = 0;
     }
   }

@@ -238,8 +238,17 @@ function alScroll() {
 /* ---------- escena 3D ---------- */
 let contadorVisto = false;
 
-function pasarASin3D() {
+// ?diag muestra en pantalla por qué no se ve el 3D (para comprobarlo desde un móvil)
+function diagnostico(texto) {
+  if (!/[?&]diag\b/.test(location.search)) return;
+  let d = document.getElementById('diag');
+  if (!d) { d = document.createElement('p'); d.id = 'diag'; d.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;margin:0;padding:10px 12px;border-radius:10px;background:#050a14;color:#9fd6ff;font:12px/1.4 monospace;border:1px solid #4fa8ff'; document.body.appendChild(d); }
+  d.textContent = texto;
+}
+function pasarASin3D(motivo = 'lento') {
   raiz.classList.add('sin-3d');
+  raiz.dataset.sin3d = String(motivo).slice(0, 200);
+  diagnostico('Sin 3D: ' + raiz.dataset.sin3d);
   // la escena sigue viva si se declara lenta: se libera antes de olvidarla
   escena?.destruir?.() ?? escena?.pausar?.(true);
   escena = null;
@@ -258,7 +267,7 @@ function hayWebGL2() {
 }
 
 async function iniciarEscena() {
-  if (!hayWebGL2()) { pasarASin3D(); return; }
+  if (!hayWebGL2()) { pasarASin3D('este navegador no ofrece WebGL2'); return; }
   try {
     const m = await import('./escena.js');
     escena = m.crearEscena(canvas, { movil: mqMovil.matches, reducido, calidad });
@@ -274,13 +283,14 @@ async function iniciarEscena() {
       contador.querySelector('[data-c="sinIA"]').textContent = String(c.sinIA);
       contador.querySelector('[data-c="conIA"]').textContent = String(c.conIA);
     });
-    escena.onLento?.(pasarASin3D);
+    escena.onLento?.(() => pasarASin3D('va lento en este dispositivo'));
+    diagnostico('3D activo · pantalla ' + innerWidth + '×' + innerHeight + ' · dpr ' + devicePixelRatio);
     escena.alClicContacto?.(() => {
       document.getElementById('contacto').scrollIntoView({ behavior: instantaneo() });
     });
     escena.fijarT?.(t);
   } catch (e) {
-    pasarASin3D();
+    pasarASin3D('error al arrancar el 3D: ' + (e?.message || e));
   }
 }
 

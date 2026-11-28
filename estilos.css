@@ -244,11 +244,32 @@ html:not(.js) #gl, html:not(.js) .velo, html:not(.js) .fundido, html:not(.js) .p
 /* Barra de progreso: línea de luz con cabeza brillante */
 .barra{position:absolute; left:0; right:0; bottom:0; height:3px; z-index:5; background:color-mix(in srgb, var(--e-acento) 14%, transparent);}
 .barra i{display:block; height:100%; width:100%; transform-origin:0 50%; transform:scaleX(0); background:linear-gradient(90deg, color-mix(in srgb, var(--e-acento) 40%, transparent), var(--e-acento) 70%, var(--e-brillo)); box-shadow:0 0 10px color-mix(in srgb, var(--e-acento) 70%, transparent);}
-.pista{position:absolute; left:50%; bottom:26px; transform:translateX(-50%); z-index:5; display:flex; flex-direction:column; align-items:center; gap:8px; font:500 11px/1 var(--mono); letter-spacing:.2em; text-transform:uppercase; color:var(--e-suave); transition:opacity .4s; pointer-events:none;}
-.pista.oculta{opacity:0;}
-.raton{width:22px; height:34px; border:1.5px solid var(--e-brillo); border-radius:12px; position:relative; display:block;}
-.raton i{position:absolute; left:50%; top:6px; width:3px; height:7px; margin-left:-1.5px; border-radius:2px; background:var(--e-brillo); animation:rueda 1.6s ease-in-out infinite;}
-@keyframes rueda{0%{opacity:0; transform:translateY(0);} 30%{opacity:1;} 100%{opacity:0; transform:translateY(12px);}}
+/* Invitación a entrar en la presentación: aparece tras la entrada y se va al empezar el recorrido */
+.pista{position:absolute; left:50%; bottom:calc(24px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); z-index:6; display:flex; align-items:center; gap:14px; max-width:calc(100% - 32px);
+  padding:10px 20px 10px 12px; border:1px solid color-mix(in srgb, var(--e-brillo) 45%, transparent); border-radius:var(--r-pildora);
+  background:color-mix(in srgb, var(--p-fondo-profundo) 78%, transparent); color:var(--p-texto); font:600 14px/1.25 var(--fuente); letter-spacing:0; text-align:left; cursor:pointer;
+  box-shadow:0 10px 30px -10px rgb(0 0 0 / .6), 0 0 0 0 rgb(79 168 255 / .45);
+  opacity:0; animation:pista-entra .7s var(--curva) 2.6s forwards, pista-latido 2.8s ease-in-out 3.6s infinite; transition:opacity .4s, border-color var(--d-rapida), background var(--d-rapida);}
+.pista:hover{border-color:var(--p-brillo); background:color-mix(in srgb, var(--p-panel) 90%, transparent);}
+.pista:focus-visible{outline:2px solid var(--p-brillo); outline-offset:3px;}
+.pista.oculta{opacity:0 !important; pointer-events:none; animation:none;}
+.pista-icono{display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:rgb(79 168 255 / .16); flex:none;}
+.pista-texto{white-space:nowrap;}
+.solo-tactil,.dedo{display:none;}
+@media (hover:none) and (pointer:coarse){ .pista .solo-raton,.pista .raton{display:none;} .pista .solo-tactil{display:inline;} .pista .dedo{display:block;} .pista .pista-flechas{transform:rotate(180deg);} }
+.pista-flechas{display:grid; gap:0; flex:none;}
+.pista-flechas i{width:9px; height:9px; border-right:2px solid var(--p-brillo); border-bottom:2px solid var(--p-brillo); transform:rotate(45deg); margin-top:-3px; animation:flecha 1.4s ease-in-out infinite;}
+.pista-flechas i:nth-child(2){animation-delay:.18s;}
+@keyframes flecha{0%,100%{opacity:.25; transform:rotate(45deg) translate(-2px,-2px);} 50%{opacity:1; transform:rotate(45deg) translate(1px,1px);}}
+@keyframes pista-entra{from{opacity:0; transform:translate(-50%, 12px);} to{opacity:1; transform:translate(-50%, 0);}}
+@keyframes pista-latido{0%,100%{box-shadow:0 10px 30px -10px rgb(0 0 0 / .6), 0 0 0 0 rgb(79 168 255 / .45);} 50%{box-shadow:0 10px 30px -10px rgb(0 0 0 / .6), 0 0 0 10px rgb(79 168 255 / 0);}}
+/* Dedo que desliza hacia arriba (pantallas táctiles) */
+.dedo{position:relative; width:14px; height:22px;}
+.dedo i{position:absolute; left:50%; bottom:0; width:10px; height:10px; margin-left:-5px; border-radius:50%; background:var(--p-brillo); box-shadow:0 0 8px rgb(159 214 255 / .8); animation:dedo 1.6s ease-in-out infinite;}
+@keyframes dedo{0%{opacity:0; transform:translateY(4px);} 25%{opacity:1;} 100%{opacity:0; transform:translateY(-14px);}}
+.raton{width:16px; height:24px; border:1.5px solid var(--p-brillo); border-radius:9px; position:relative; display:block;}
+.raton i{position:absolute; left:50%; top:4px; width:2px; height:5px; margin-left:-1px; border-radius:2px; background:var(--p-brillo); animation:rueda 1.6s ease-in-out infinite;}
+@keyframes rueda{0%{opacity:0; transform:translateY(0);} 30%{opacity:1;} 100%{opacity:0; transform:translateY(8px);}}
 .contador{position:absolute; z-index:6; left:6vw; bottom:12vh; margin:0; padding:12px 18px; border:1px solid color-mix(in srgb, var(--e-acento) 25%, transparent); border-radius:var(--r-m); background:color-mix(in srgb, var(--velo-c) 72%, transparent); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); font:500 14px/1.5 var(--mono); color:var(--e-texto);}
 .contador[hidden]{display:none;}
 .contador b{color:var(--e-brillo); font-weight:600;}
@@ -404,7 +425,8 @@ html.js .rev.ve:hover{transition-delay:0s;}
   .parrafo{font-size:1rem; margin-bottom:20px;}
   .ante{font-size:11px; margin-bottom:12px;}
   .puntos{display:none;}
-  .pista{display:none;}
+  .pista{bottom:calc(16px + env(safe-area-inset-bottom, 0px)); width:max-content; max-width:calc(100% - 40px); font-size:13px; padding:9px 16px 9px 10px; gap:10px;}
+  .pista-texto{white-space:normal;}
   .botones{gap:10px;}
   .rejilla-4,.rejilla-diff,.objeciones{grid-template-columns:minmax(0,1fr);}
   .titulo-seccion{font-stretch:100%;}
@@ -445,7 +467,8 @@ html.js .rev.ve:hover{transition-delay:0s;}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
   html.js .rev{opacity:1; transform:none; filter:none; transition:none;}
-  .fe-nodos i,.raton i,.logo-estatico{animation:none;}
+  .fe-nodos i,.raton i,.logo-estatico,.dedo i,.pista-flechas i{animation:none;}
+  .pista{animation:none; opacity:1;}
   .fundido{display:none;}
   .btn,.tarjeta,.diff,.obj,.peldano,.puntos button::after,.tabla tbody tr{transition:none;}
   .btn:hover,.btn:active,.btn-principal:hover,.btn-blanco:hover{transform:none;}
