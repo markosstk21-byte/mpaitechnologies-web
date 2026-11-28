@@ -294,9 +294,34 @@ async function iniciarEscena() {
       document.getElementById('contacto').scrollIntoView({ behavior: instantaneo() });
     });
     escena.fijarT?.(t);
+    medirBandasLogo();
+    document.fonts?.ready.then(medirBandasLogo);
   } catch (e) {
     pasarASin3D('error al arrancar el 3D: ' + (e?.message || e));
   }
+}
+
+/* ---------- móvil: hueco libre para el logo 3D ----------
+   Portada: entre los botones y el aviso de deslizar. Cierre: entre «Ver precios» y la flecha.
+   La escena encaja el logo en ese hueco, así no se monta con nada en ningún teléfono. */
+function medirBandasLogo() {
+  if (!escena?.fijarBandasLogo) return;
+  if (!mqMovil.matches) { escena.fijarBandasLogo(null); return; }
+  const base = canvas.getBoundingClientRect().top;
+  const bajoDe = (el) => el.offsetParent.getBoundingClientRect().top - base + el.offsetTop + el.offsetHeight;
+  const sobreDe = (el) => el.offsetParent.getBoundingClientRect().top - base + el.offsetTop;
+  const margen = 16;
+  const b0 = escenas[0]?.querySelector('.botones'), b9 = escenas[N - 1]?.querySelector('.botones');
+  // la flecha cambia de altura en la portada (clase sobre-pista): se mide una copia en su sitio normal
+  const copia = intermitente.cloneNode(false);
+  copia.className = 'intermitente'; copia.style.visibility = 'hidden'; copia.removeAttribute('aria-label');
+  intermitente.parentNode.appendChild(copia);
+  const topeFlecha = sobreDe(copia);
+  copia.remove();
+  escena.fijarBandasLogo({
+    0: b0 ? [bajoDe(b0) + margen, sobreDe(pista) - margen] : null,
+    9: b9 ? [bajoDe(b9) + margen, topeFlecha - margen] : null,
+  });
 }
 
 /* ---------- eventos ---------- */
@@ -312,7 +337,7 @@ addEventListener('resize', () => {
   resizePend = true;
   requestAnimationFrame(() => {
     resizePend = false;
-    medir(); alScroll();
+    medir(); alScroll(); medirBandasLogo();
     // solo si el canvas cambia de verdad (la barra del navegador móvil no lo cambia)
     if (canvas.clientWidth !== ultW || canvas.clientHeight !== ultH) {
       ultW = canvas.clientWidth; ultH = canvas.clientHeight;

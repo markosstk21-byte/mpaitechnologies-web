@@ -1235,6 +1235,18 @@ export function crearEscena(canvas, { movil = false, reducido = false, calidad =
   const temporizadorFuente = setTimeout(alResolverFuente, 2500); // si la fuente tarda, el árbol sale solo
 
   // Cámara
+  // Caja del logo en sus coordenadas (marco redondeado + letras); sirve para encajarlo en móvil.
+  const CAJA_LOGO_MOVIL = [-5.4, 5.2, -4.75, 4.85, -1.4, 0.5];
+  const esquinaLogo = new THREE.Vector3();
+  let bandasLogo = null; // { 0: [arribaPx, abajoPx], 9: [...] } medidos por la página
+  function alturaLogoNDC() {
+    let y0 = Infinity, y1 = -Infinity;
+    for (let n = 0; n < 8; n++) {
+      esquinaLogo.set(CAJA_LOGO_MOVIL[n & 1], CAJA_LOGO_MOVIL[2 + ((n >> 1) & 1)], CAJA_LOGO_MOVIL[4 + ((n >> 2) & 1)]).applyMatrix4(logo.matrixWorld).project(camara);
+      y0 = Math.min(y0, esquinaLogo.y); y1 = Math.max(y1, esquinaLogo.y);
+    }
+    return [y0, y1];
+  }
   const camVec = new Array(8).fill(0), objetivo = new THREE.Vector3(), tmpV = new THREE.Vector3(), tmpV2 = new THREE.Vector3(), tmpV3 = new THREE.Vector3();
   function camaraEn(t, tiempo) {
     const tabla = movil ? CAM_MOVIL : CAM_ESCRITORIO;
@@ -1252,16 +1264,40 @@ export function crearEscena(canvas, { movil = false, reducido = false, calidad =
     if (!movil && camara.aspect > 2.1) dist *= 0.95;
     // intro: la cámara empieza algo más lejos y se acerca
     const ti = clamp(introT / DUR_INTRO, 0, 1);
-    dist *= 1 + (1 - suave(ti)) * 0.35 * (1 - clamp(t, 0, 1));
+    const fIntro = 1 + (1 - suave(ti)) * 0.35 * (1 - clamp(t, 0, 1));
     // respiración ambiental y paralaje con el puntero
     if (!reducido) { giro += Math.sin(tiempo * 0.21) * 1.5; incl += Math.sin(tiempo * 0.17 + 1) * 1.0; }
     giro += punteroS.x * 2.8; incl += punteroS.y * 2.0;
     objetivo.set(tx, ty, tz);
     const g = giro * DEG, i = incl * DEG;
-    camara.position.set(tx + Math.sin(g) * Math.cos(i) * dist, ty + Math.sin(i) * dist, tz + Math.cos(g) * Math.cos(i) * dist);
-    camara.up.set(0, 1, 0); camara.lookAt(objetivo);
+    const colocar = (d) => {
+      camara.position.set(tx + Math.sin(g) * Math.cos(i) * d, ty + Math.sin(i) * d, tz + Math.cos(g) * Math.cos(i) * d);
+      camara.up.set(0, 1, 0); camara.lookAt(objetivo); camara.updateMatrixWorld();
+    };
     if (Math.abs(camara.fov - fov) > 0.01) { camara.fov = fov; U.uEscalaPx.value = alto * renderer.getPixelRatio() / (2 * Math.tan(fov * DEG / 2)); }
     camara.updateProjectionMatrix();
+    // móvil: el logo (portada y cierre) se encaja en el hueco libre que mide la página,
+    // entre los botones y el aviso de deslizar o la flecha, sin pisar nada
+    if (movil && bandasLogo) {
+      for (const k of [0, 9]) {
+        const b = bandasLogo[k], wk = peso(t, k);
+        if (!b || wk <= 0.001) continue;
+        const bt = 1 - 2 * b[0] / alto, bb = 1 - 2 * b[1] / alto, banda = Math.max(0.05, bt - bb);
+        let d = dist, c = 0;
+        for (let it = 0; it < 3; it++) {
+          colocar(d);
+          const [y0, y1] = alturaLogoNDC();
+          c = (y0 + y1) / 2;
+          const f = (y1 - y0) / banda;
+          if (f <= 1.001) break;
+          d *= f;
+        }
+        dist = lerp(dist, d, wk);
+        desc = lerp(desc, (bt + bb) / 2 - c, wk);
+      }
+    }
+    dist *= fIntro;
+    colocar(dist);
     // descentrado óptico en la matriz de proyección
     if (movil) camara.projectionMatrix.elements[9] -= desc;
     else { camara.projectionMatrix.elements[8] -= desc * apartar; camara.projectionMatrix.elements[9] -= kf(DESC_Y_ESCRITORIO, t) * apartar; }
@@ -1779,6 +1815,7 @@ export function crearEscena(canvas, { movil = false, reducido = false, calidad =
     fijarT(t) { tObjetivo = clamp(+t || 0, 0, N - 1); },
     fijarPuntero(x, y) { puntero.set(clamp(+x || 0, -1, 1), clamp(+y || 0, -1, 1)); },
     redimensionar,
+    fijarBandasLogo(b) { bandasLogo = b || null; },
     pausar(p) {
       if (destruida) return;
       if (p && !pausado) { pausado = true; cancelAnimationFrame(raf); }
