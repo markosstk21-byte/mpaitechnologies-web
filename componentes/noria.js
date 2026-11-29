@@ -2,6 +2,7 @@
 const HERRAMIENTAS = [
   ['n8n', 'n8n', 'Los flujos de automatización que conectan tus programas.'],
   ['HubSpot', 'Hs', 'El CRM comercial: contactos, correos y seguimiento.'],
+  ['Meta', 'Me', 'Instagram, Facebook y WhatsApp: publicaciones y mensajes conectados a los flujos.'],
   ['Claude', 'Cla', 'El modelo de IA para leer, clasificar y redactar; y para programar.'],
   ['Codex', 'Cx', 'Un segundo modelo que revisa el código antes de entregarlo.'],
   ['Supabase', 'Sb', 'Base de datos PostgreSQL con permisos por fila.'],
@@ -152,7 +153,7 @@ export function montarNoria(contenedor) {
       const l = cabinas[i];
       l.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${sw.toFixed(2)}deg) scale(${esc.toFixed(3)})`;
       l.style.opacity = fuera.toFixed(2);
-      // Sin visibility:hidden: las 13 herramientas siguen en el árbol accesible (solo se ocultan a la vista)
+      // Sin visibility:hidden: todas las herramientas siguen en el árbol accesible (solo se ocultan a la vista)
       l.style.zIndex = Math.round(foco * 10);
       l.style.setProperty('--f', foco.toFixed(2));
       l.classList.toggle('nr-top', i === mejor && abs < PASO * 0.5);
