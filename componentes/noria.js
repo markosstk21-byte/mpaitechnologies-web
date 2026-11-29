@@ -3,6 +3,8 @@ const HERRAMIENTAS = [
   ['n8n', 'n8n', 'Los flujos de automatización que conectan tus programas.'],
   ['HubSpot', 'Hs', 'El CRM comercial: contactos, correos y seguimiento.'],
   ['Meta', 'Me', 'Instagram, Facebook y WhatsApp: publicaciones y mensajes conectados a los flujos.'],
+  ['Google Ads', 'GA', 'Campañas de anuncios en Google para captar clientes.'],
+  ['GoHighLevel', 'GHL', 'CRM y embudos de captación: formularios, citas y seguimiento.'],
   ['Claude', 'Cla', 'El modelo de IA para leer, clasificar y redactar; y para programar.'],
   ['Codex', 'Cx', 'Un segundo modelo que revisa el código antes de entregarlo.'],
   ['Supabase', 'Sb', 'Base de datos PostgreSQL con permisos por fila.'],
@@ -116,7 +118,7 @@ export function montarNoria(contenedor) {
     W = escenario.clientWidth || 600;
     const movil = W < 640;
     cw = movil ? 96 : 112;
-    R = movil ? 260 : Math.min(W * 0.4, 520);
+    R = movil ? Math.max(260, N * 20) : Math.min(W * 0.4, 520);
     thMax = Math.min(62 * RAD, Math.asin(Math.min(0.98, (W / 2 + cw / 2 + 8) / R)));
     const alto = rimTop + R * (1 - Math.cos(thMax)) + 150;
     escenario.style.height = Math.round(alto) + 'px';
