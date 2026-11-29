@@ -94,7 +94,7 @@ const CAM_ESCRITORIO = [
   [0.0, 0.40, 0, 27.0, 0, 6, 36, 0.48],
 ];
 // Desplazamiento vertical en escritorio (positivo = arriba): claras arriba, oscuras abajo.
-const DESC_Y_ESCRITORIO = [-0.20, -0.20, 0.22, -0.20, 0.22, -0.20, 0.22, -0.20, 0.22, -0.20];
+const DESC_Y_ESCRITORIO = [-0.20, -0.20, 0.22, -0.20, 0.22, -0.20, 0.00, -0.20, 0.22, -0.20]; // 6: más baja, para que la tarjeta de arriba no se corte bajo la cabecera
 const CAM_MOVIL = [
   // descentrado vertical (positivo = arriba): oscuras con el objeto abajo y el texto arriba;
   // claras (2,4,6,8) con el objeto arriba y el texto abajo
