@@ -124,7 +124,7 @@ function bloqueColaboracion() {
   const h = el('h3', 'cr-colab-titulo', 'Trabajo con ' + col.nombre);
   h.id = 'cr-colab-t';
   txt.appendChild(h);
-  txt.appendChild(el('p', 'cr-colab-desc', 'IABusiness es una empresa española de trabajadores digitales con IA: agentes de voz que atienden el teléfono, el CRM CiRaM, la bandeja de mensajería Textia y el control horario Fichaje. Colaboro con ellos en proyectos conjuntos e implanto y comercializo sus herramientas. Las creaciones con el sello «Con IABusiness» se han hecho en colaboración con ellos.'));
+  txt.appendChild(el('p', 'cr-colab-desc', 'IABusiness es una empresa española de trabajadores digitales con IA: agentes de voz que atienden el teléfono, el CRM CiRaM, la bandeja de mensajería Textia y el control horario Fichaje. Colaboro con ellos en proyectos conjuntos e implanto y comercializo sus herramientas. Las creaciones con el sello «Con IABusiness» son proyectos conjuntos o herramientas suyas que implanto.'));
   caja.appendChild(txt);
   const a = el('a', 'btn btn-fantasma cr-colab-btn', 'Conocer IABusiness ');
   a.href = col.web; a.target = '_blank'; a.rel = 'noopener';
