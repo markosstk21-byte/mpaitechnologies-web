@@ -1,5 +1,6 @@
 // Proyectos de «Creaciones». Para añadir uno: añade un objeto aquí y crea proyectos/<id>.html.
-// Las rutas son relativas a la raíz del sitio. Campos opcionales: video, abanico, pantallas.
+// Las rutas son relativas a la raíz del sitio. Campos opcionales: video, abanico, pantallas, colaboracion.
+// colaboracion: 'iabusiness' pone el sello «Con IABusiness» en la tarjeta (ver COLABORADORES en componentes/creaciones.js).
 export const PROYECTOS = [
   {
     id: 'crm-interno',
@@ -19,7 +20,7 @@ export const PROYECTOS = [
       'img/proyectos/crm-interno/09-resultados-mini.webp'
     ]
   },
-  {"id": "hompers", "titulo": "Hompers — gestión inmobiliaria con agentes de IA", "subtitulo": "Todos los leads en un solo sitio, una «carta a los Reyes» que puntúa a cada cliente, Nora al teléfono y en WhatsApp, y notas de voz de los comerciales que ponen la ficha al día.", "estado": "Cliente", "fecha": "2026-11", "portada": "img/proyectos/hompers/portada-mini.webp", "pagina": "proyectos/hompers.html", "etiquetas": ["Herramienta a medida con IA"], "abanico": ["img/proyectos/hompers/03-mini.webp", "img/proyectos/hompers/04-mini.webp", "img/proyectos/hompers/07-mini.webp"]},
+  {"id": "hompers", "titulo": "Hompers — gestión inmobiliaria con agentes de IA", "subtitulo": "Todos los leads en un solo sitio, una «carta a los Reyes» que puntúa a cada cliente, Nora al teléfono y en WhatsApp, y notas de voz de los comerciales que ponen la ficha al día.", "estado": "Cliente", "fecha": "2026-11", "portada": "img/proyectos/hompers/portada-mini.webp", "pagina": "proyectos/hompers.html", "etiquetas": ["Herramienta a medida con IA"], "colaboracion": "iabusiness", "abanico": ["img/proyectos/hompers/03-mini.webp", "img/proyectos/hompers/04-mini.webp", "img/proyectos/hompers/07-mini.webp"]},
   // Proyectos de la web de septiembre (textos de datos_proyectos.py)
   {"id": "redes-piloto-automatico", "titulo": "Mis redes se publican solas", "subtitulo": "Calendario, publicación automática en Instagram y LinkedIn, y un flujo de respaldo que comprueba que de verdad se publicó antes de avisar por correo.", "estado": "Caso propio", "fecha": "2026-09", "portada": "img/proyectos/redes-piloto-automatico/portada-mini.webp", "pagina": "proyectos/redes-piloto-automatico.html", "etiquetas": ["Automatización"], "abanico": []},
   {"id": "crm-energia", "titulo": "CRM para consultoría energética", "subtitulo": "Plataforma para varias asesorías energéticas a la vez: contratos, facturas revisadas y comisiones calculadas solas.", "estado": "Cliente", "fecha": "2026-09", "portada": "img/proyectos/crm-energia/portada-mini.webp", "pagina": "proyectos/crm-energia.html", "etiquetas": ["CRM a medida"], "abanico": ["img/proyectos/crm-energia/02-mini.webp", "img/proyectos/crm-energia/03-mini.webp", "img/proyectos/crm-energia/04-mini.webp"]},

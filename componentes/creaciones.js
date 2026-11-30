@@ -13,6 +13,11 @@ function el(tag, clase, texto) {
   return e;
 }
 
+// Empresas con las que se ha hecho un proyecto. Un proyecto las cita con «colaboracion: 'id'».
+const COLABORADORES = {
+  iabusiness: { nombre: 'IABusiness', web: 'https://iabusiness.es/' }
+};
+
 function claseEstado(estado) {
   // Azul: en uso o entregado. Azul claro: lo que no es un sistema en producción (en construcción, demostración).
   const AZUL = ['En uso', 'Cliente', 'Caso propio', 'Herramienta propia'];
@@ -58,7 +63,15 @@ function tarjeta(p) {
   a.appendChild(visual);
 
   const cuerpo = el('span', 'cr-cuerpo');
-  cuerpo.appendChild(el('span', claseEstado(p.estado), p.estado));
+  const col = COLABORADORES[p.colaboracion];
+  if (col) {
+    const fila = el('span', 'cr-fila-estado');
+    fila.appendChild(el('span', claseEstado(p.estado), p.estado));
+    fila.appendChild(el('span', 'cr-colab-sello', 'Con ' + col.nombre));
+    cuerpo.appendChild(fila);
+  } else {
+    cuerpo.appendChild(el('span', claseEstado(p.estado), p.estado));
+  }
   cuerpo.appendChild(el('h3', 'cr-titulo', p.titulo));
   cuerpo.appendChild(el('span', 'cr-sub', p.subtitulo));
   const tags = el('span', 'cr-tags');
@@ -101,6 +114,25 @@ function tarjeta(p) {
   return li;
 }
 
+// Bloque fijo bajo las tarjetas: explica la colaboración con IABusiness.
+function bloqueColaboracion() {
+  const col = COLABORADORES.iabusiness;
+  const caja = el('aside', 'cr-colab');
+  caja.setAttribute('aria-labelledby', 'cr-colab-t');
+  const txt = el('div', 'cr-colab-texto');
+  txt.appendChild(el('p', 'cr-colab-ante', 'En colaboración'));
+  const h = el('h3', 'cr-colab-titulo', 'Trabajo con ' + col.nombre);
+  h.id = 'cr-colab-t';
+  txt.appendChild(h);
+  txt.appendChild(el('p', 'cr-colab-desc', 'IABusiness es una empresa española de trabajadores digitales con IA: agentes de voz que atienden el teléfono, el CRM CiRaM, la bandeja de mensajería Textia y el control horario Fichaje. Colaboro con ellos en proyectos conjuntos e implanto y comercializo sus herramientas. Las creaciones con el sello «Con IABusiness» se han hecho en colaboración con ellos.'));
+  caja.appendChild(txt);
+  const a = el('a', 'btn btn-fantasma cr-colab-btn', 'Conocer IABusiness ');
+  a.href = col.web; a.target = '_blank'; a.rel = 'noopener';
+  a.appendChild(el('span', null, '↗')).setAttribute('aria-hidden', 'true');
+  caja.appendChild(a);
+  return caja;
+}
+
 export function montarCreaciones(contenedor) {
   contenedor.textContent = '';
   const c = el('div', 'contenedor');
@@ -120,6 +152,7 @@ export function montarCreaciones(contenedor) {
   prox.appendChild(caja);
   lista.appendChild(prox);
   c.appendChild(lista);
+  c.appendChild(bloqueColaboracion());
   contenedor.appendChild(c);
 
   // Aparición suave (propia: no depende de app.js)

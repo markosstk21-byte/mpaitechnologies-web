@@ -55,6 +55,17 @@ a.cr-tarjeta:hover .cr-ver span, a.cr-tarjeta:focus-visible .cr-ver span{transfo
 .cr-uso{color:var(--acento-brillo); background:var(--acento-tenue);}
 .cr-uso::before{box-shadow:0 0 0 0 currentColor; animation:latido 2.4s ease-out infinite;}
 .cr-obra{color:var(--oro); background:var(--oro-tenue);}           /* «En construcción» / «Diseño» */
+.cr-fila-estado{display:flex; flex-wrap:wrap; align-items:center; gap:8px;}
+.cr-colab-sello{display:inline-flex; align-items:center; gap:7px; font:500 11.5px/1 var(--mono); letter-spacing:.08em; padding:7px 11px; border-radius:var(--r-pildora); color:var(--texto); background:var(--acento-medio); border:1px solid var(--acento-linea);}
+a.cr-colab-sello{text-decoration:none; transition:border-color var(--d-media), background-color var(--d-media);}
+a.cr-colab-sello:hover{border-color:var(--borde-vivo); background:var(--acento-tenue);}
+.cr-colab-sello::before{content:"+"; font-weight:600; color:var(--acento-brillo);}
+.cr-colab{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px 32px; margin-top:var(--e-2); padding:28px clamp(22px, 4vw, 40px); border:1px solid var(--acento-linea); border-radius:var(--r-l); background:linear-gradient(120deg, var(--acento-tenue), transparent 70%);}
+.cr-colab-texto{flex:1 1 440px; min-width:0;}
+.cr-colab-ante{margin:0 0 8px; font:500 11.5px/1 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--acento-brillo);}
+.cr-colab-titulo{margin:0 0 10px; font-size:clamp(1.25rem, 1.15rem + .4vw, 1.45rem); line-height:1.22; font-weight:var(--p-titular); letter-spacing:-.02em; color:var(--texto);}
+.cr-colab-desc{margin:0; max-width:68ch; color:var(--texto-suave); font-size:var(--t-pequeno); line-height:1.6;}
+.cr-colab-btn{flex:0 0 auto;}
 .cr-pronto{color:var(--texto-suave); background:transparent; border-style:dashed;}
 .cr-pronto::before{background:transparent; border:1px solid currentColor;}
 .claro .cr-uso{color:var(--acento);}
