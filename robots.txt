@@ -1,4 +1,6 @@
+# Buscadores y asistentes de IA: acceso completo al contenido público.
 User-agent: *
 Allow: /
+Disallow: /_test-binario.b64
 
 Sitemap: https://mpaitechnologies.es/sitemap.xml
