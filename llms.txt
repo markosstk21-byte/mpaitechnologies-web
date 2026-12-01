@@ -8,12 +8,12 @@ Contacto: info@mpaitechnologies.es · WhatsApp +34 931 525 368 · trato directo:
 
 - [Página principal](https://mpaitechnologies.es/): qué se hace, escalera de valor, proceso de trabajo, preguntas frecuentes y aviso legal.
 - Escalera de servicios, de menos a más complejo: diagnóstico del proceso → automatización sin IA → clasificación o extracción de datos con un modelo → agente de IA con documentos (RAG) → agente con acciones en CRM o agenda → orquestador con subagentes.
-- Precios y condiciones: precios orientativos «desde», cerrados por escrito antes de empezar y cobrados por alcance, no por horas. Sin permanencia, los flujos, el código y las cuentas quedan a nombre del cliente, y se entrega documentación al terminar.
+- Precios y condiciones: no hay tarifas publicadas; el precio se da tras el diagnóstico, se cierra por escrito antes de empezar y se cobra por alcance, no por horas. Sin permanencia, los flujos, el código y las cuentas quedan a nombre del cliente, y se entrega documentación al terminar.
 - Estándar de producción: control de errores, validación de salida, escalado a una persona, registro de decisiones y entrega documentada en la cuenta del cliente.
 
 ## Páginas de servicio
 
-- [Consultoría de automatización con n8n y agentes de IA](https://mpaitechnologies.es/consultoria-n8n-agentes-ia/): qué incluye, criterio para decidir si hace falta un agente, estándar de producción y precios orientativos.
+- [Consultoría de automatización con n8n y agentes de IA](https://mpaitechnologies.es/consultoria-n8n-agentes-ia/): qué incluye, criterio para decidir si hace falta un agente, estándar de producción y escalera de servicios.
 - [Aplicaciones web, herramientas y páginas web](https://mpaitechnologies.es/desarrollo-apps-webs/): CRM y paneles a medida, herramientas internas y webs con reservas y panel de gestión, con proyectos reales de clientes.
 - [Automatización e IA para pymes en Barcelona](https://mpaitechnologies.es/automatizacion-ia-barcelona/): para pymes y despachos de Barcelona, el Vallès y el Maresme.
 
