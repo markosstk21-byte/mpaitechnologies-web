@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checklist de implantación segura — MPAI-Technologies</title>
+<meta name="description" content="Doce comprobaciones antes de poner una automatización o un agente de IA a funcionar sobre datos reales de un negocio.">
+<link rel="canonical" href="https://mpaitechnologies.es/checklist-implantacion-segura/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MPAI-Technologies">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://mpaitechnologies.es/checklist-implantacion-segura/">
+<meta property="og:title" content="Checklist de implantación segura — MPAI-Technologies">
+<meta property="og:description" content="Doce comprobaciones antes de poner una automatización o un agente de IA a funcionar sobre datos reales de un negocio.">
+<meta property="og:image" content="https://mpaitechnologies.es/og.png">
+<meta name="theme-color" content="#050a14">
+<link rel="icon" type="image/png" href="../img/logo-320.png">
+<link rel="stylesheet" href="../estilos.css">
+<link rel="stylesheet" href="../componentes/componentes.css">
+</head>
+<body class="pagina-interior">
+<header class="cabecera">
+  <a class="marca" href="../" aria-label="MPAI-Technologies, ir al inicio">
+    <img src="../img/logo-320.png" width="32" height="32" alt="">
+    <span>MPAI-Technologies</span>
+  </a>
+  <nav class="cabecera-acciones" aria-label="Principal">
+    <a class="btn btn-fantasma" href="../">← Inicio</a>
+    <a class="btn btn-principal" href="https://calendar.app.google/FuUqrQmMr9a8dP4J6" target="_blank" rel="noopener">Reservar llamada</a>
+  </nav>
+</header>
+<main>
+<section class="seccion">
+  <div class="contenedor">
+    <p class="antetitulo">MPAI-Technologies · Documento de trabajo</p>
+    <h1 class="int-titulo">Checklist de implantación segura</h1>
+    <p class="int-frase">Doce comprobaciones antes de poner una automatización o un agente de IA a funcionar sobre datos reales de un negocio. Si alguna queda sin marcar, el sistema no está listo para producción.</p>
+    <p class="nota chk-aviso">Este documento es una guía profesional de uso interno. No sustituye el asesoramiento jurídico: las obligaciones concretas en materia de protección de datos dependen de cada tratamiento.</p>
+    <p class="int-botones no-imprimir" style="margin-bottom:var(--bloque)"><button class="btn btn-fantasma" type="button" id="chk-imprimir">Imprimir o guardar en PDF</button><span class="chk-cuenta" id="chk-cuenta" aria-live="polite">0 de 12 marcadas</span></p>
+<section class="chk-bloque"><h2><small>Bloque 1 de 4</small>Antes de construir</h2><ul class="chk-lista"><li class="chk-item"><label><input type="checkbox"><span><strong>El proceso está escrito, con sus excepciones</strong>Quién hace hoy cada paso, con qué dato de entrada y qué ocurre en los casos raros. Un proceso que nadie ha puesto por escrito no se puede automatizar: se automatiza una suposición.</span></label></li><li class="chk-item"><label><input type="checkbox"><span><strong>Está decidido qué NO se automatiza</strong>El límite explícito, por escrito y aceptado por quien decide. Sin él, cualquier resultado inesperado parecerá un incumplimiento.</span></label></li><li class="chk-item"><label><input type="checkbox"><span><strong>Se ha comprobado que hace falta un modelo de IA</strong>Si las reglas se pueden escribir, una automatización sin IA es más barata, más rápida y no tiene margen de invención. El modelo se justifica cuando la entrada es texto libre, hay documentación que consultar o excepciones frecuentes.</span></label></li><li class="chk-item"><label><input type="checkbox"><span><strong>Hay una medición de partida</strong>Horas por proceso, número de errores manuales o tiempo de respuesta, medidos antes de tocar nada. Sin línea base no se puede demostrar el retorno después.</span></label></li></ul></section>
+<section class="chk-bloque"><h2><small>Bloque 2 de 4</small>Datos y cumplimiento</h2><ul class="chk-lista"><li class="chk-item"><label><input type="checkbox"><span><strong>Contrato de encargado del tratamiento firmado</strong>Conforme al artículo 28 del Reglamento General de Protección de Datos, firmado antes de que el sistema acceda a un solo dato personal, y con la lista de subencargados (proveedores de modelo, alojamiento, mensajería) identificada.</span></label></li><li class="chk-item"><label><input type="checkbox"><span><strong>El sistema accede solo a los campos que necesita</strong>Minimización efectiva: nunca la base de datos completa. El acceso se concede por tarea, no por comodidad de desarrollo.</span></label></li><li class="chk-item"><label><input type="checkbox"><span><strong>Plazo de conservación definido y justificado</strong>Cuánto tiempo se guardan las conversaciones, los registros y los datos intermedios, y qué los borra automáticamente cuando venza el plazo.</span></label></li><li class="chk-item"><label><input type="checkbox"><span><strong>Las personas afectadas están informadas</strong>Si un sistema automático atiende, escribe o decide, quien está al otro lado debe saberlo, y debe existir una vía practicable para hablar con una persona.</span></label></li></ul></section>
+<section class="chk-bloque"><h2><small>Bloque 3 de 4</small>Construcción</h2><ul class="chk-lista"><li class="chk-item"><label><input type="checkbox"><span><strong>Control de errores en cada rama</strong>Ningún paso queda sin salida de fallo. Un flujo que se detiene en silencio es peor que un flujo que avisa.</span></label></li><li class="chk-item"><label><input type="checkbox"><span><strong>Validación de salida y límite de iteraciones</strong>La respuesta del modelo se comprueba contra el formato esperado antes de usarse, y el agente tiene un número máximo de vueltas para evitar que se quede dando ciclos y consumiendo coste.</span></label></li><li class="chk-item"><label><input type="checkbox"><span><strong>Escalado a una persona, definido de antemano</strong>Qué condiciones obligan a parar y avisar a alguien: baja confianza, importe por encima de un umbral, cliente enfadado, dato que no cuadra. Las decisiones con consecuencias para una persona no se cierran solas.</span></label></li><li class="chk-item"><label><input type="checkbox"><span><strong>Registro de decisiones y coste por ejecución</strong>Cada ejecución deja traza de qué se decidió y con qué dato, y hay una estimación del coste unitario antes de abrir el volumen real.</span></label></li></ul></section>
+<section class="chk-bloque"><h2><small>Bloque 4 de 4</small>Antes de dar el sistema por bueno</h2><ul class="chk-lista"><li class="chk-item"><label><input type="checkbox"><span><strong>Batería de casos de prueba superada, incluidos los raros</strong>Casos normales, casos límite y casos de mala fe. Un sistema que solo se ha probado con el ejemplo bonito fallará el primer día.</span></label></li><li class="chk-item"><label><input type="checkbox"><span><strong>El sistema vive en la cuenta del cliente, documentado</strong>Credenciales, flujos y código en poder del negocio, con documentación suficiente para que otro profesional pueda continuar. La dependencia de un proveedor no es una característica.</span></label></li><li class="chk-item"><label><input type="checkbox"><span><strong>Hay un plan de vuelta atrás</strong>Cómo se desconecta y cómo se retoma el proceso a mano si algo se rompe, probado al menos una vez.</span></label></li><li class="chk-item"><label><input type="checkbox"><span><strong>Alguien del equipo sabe usarlo y vigilarlo</strong>Una persona formada, con acceso al registro y con criterio para distinguir un aviso rutinario de un problema real.</span></label></li></ul></section>
+  </div>
+</section>
+<section class="seccion claro">
+  <div class="contenedor int-final">
+    <h2 class="titulo-seccion">¿Alguna casilla sin marcar?</h2>
+    <p class="subtitulo" style="margin-left:auto;margin-right:auto">El diagnóstico inicial del proceso es gratuito y sin compromiso.</p>
+    <p class="int-botones"><a class="btn btn-principal" href="https://calendar.app.google/FuUqrQmMr9a8dP4J6" target="_blank" rel="noopener">Reservar llamada — 20 min, gratis</a><a class="btn btn-fantasma" href="https://wa.me/34931525368" target="_blank" rel="noopener">Escribir por WhatsApp</a></p>
+  </div>
+</section>
+</main>
+<footer class="pie">
+  <div class="contenedor pie-int">
+    <img src="../img/logo-320.png" width="48" height="48" alt="MPAI-Technologies">
+    <p class="pie-marca">MPAI-Technologies — IA para negocios</p>
+    <p>Consultoría de automatización y agentes de IA para pymes españolas.</p>
+    <nav class="pie-enlaces" aria-label="Pie">
+      <a href="../#que-hago">Qué hago</a><a href="../#creaciones">Creaciones</a><a href="../#sectores">Sectores</a><a href="../#precios">Precios</a><a href="../#contacto">Contacto</a><a href="./">Checklist de implantación</a><a href="../consultoria-n8n-agentes-ia/">Consultoría n8n y agentes de IA</a><a href="../desarrollo-apps-webs/">Apps y páginas web</a><a href="../automatizacion-ia-barcelona/">IA para pymes en Barcelona</a>
+    </nav>
+    <p class="pie-contacto"><a href="https://wa.me/34931525368" target="_blank" rel="noopener">WhatsApp — 931 525 368</a> &middot; <a href="mailto:info@mpaitechnologies.es">info@mpaitechnologies.es</a> &middot; Sant Fost de Campsentelles, Barcelona</p>
+    <p class="pie-legal">Marco Pavón Cobo &middot; NIF 46717689C &middot; <a href="../#aviso-legal">Aviso legal</a> &middot; <a href="../privacidad/">Privacidad</a> &middot; <a href="../cookies/">Cookies</a></p>
+  </div>
+</footer>
+<a class="wa-flotante" href="https://wa.me/34931525368" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al 931 525 368"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.85 9.85 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.03c-.25.7-1.24 1.28-2.02 1.45-.55.11-1.26.2-3.66-.79-3.07-1.27-5.05-4.4-5.2-4.6-.15-.2-1.24-1.65-1.24-3.15s.78-2.23 1.06-2.53c.26-.28.58-.35.77-.35h.55c.18 0 .42-.03.65.5.25.6.85 2.08.92 2.23.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.18-.31.4-.44.53-.15.15-.31.31-.13.6.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.47.13.65-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.67-.15.28.1 1.75.82 2.05.97.3.15.5.23.57.35.08.13.08.73-.17 1.43z"/></svg></a>
+<script>
+(function(){const c=document.querySelectorAll('.chk-item input'),o=document.getElementById('chk-cuenta');
+function a(){const n=[...c].filter(x=>x.checked).length;o.textContent=n+' de 12 marcadas';}
+c.forEach(x=>x.addEventListener('change',a));document.getElementById('chk-imprimir').addEventListener('click',()=>window.print());})();
+</script>
+</body>
+</html>
