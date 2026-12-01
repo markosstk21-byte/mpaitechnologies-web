@@ -486,3 +486,13 @@ html.js .rev.ve:hover{transition-delay:0s;}
   .btn,.tarjeta,.diff,.obj,.peldano,.puntos button::after,.tabla tbody tr{transition:none;}
   .btn:hover,.btn:active,.btn-principal:hover,.btn-blanco:hover{transform:none;}
 }
+
+/* Precios: de qué depende y condiciones */
+.rejilla-precio{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--hueco); margin-top:var(--e-6);}
+.lista-precio{margin:4px 0 0; padding-left:1.25em; display:grid; gap:10px; color:var(--texto-suave); font-size:var(--t-pequeno); line-height:1.6;}
+.lista-precio li::marker{color:var(--acento-brillo); font-family:var(--mono);}
+.lista-garantias{list-style:none; padding-left:0;}
+.lista-garantias li{padding-left:16px; border-left:2px solid var(--acento-linea);}
+.lista-precio strong{color:var(--texto); font-weight:var(--p-fuerte);}
+.tarjeta .precio-cierre{margin-top:16px; padding-top:14px; border-top:1px solid var(--borde); color:var(--texto);}
+@media (max-width:760px){ .rejilla-precio{grid-template-columns:minmax(0,1fr);} }
