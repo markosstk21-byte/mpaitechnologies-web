@@ -496,3 +496,4 @@ html.js .rev.ve:hover{transition-delay:0s;}
 .lista-precio strong{color:var(--texto); font-weight:var(--p-fuerte);}
 .tarjeta .precio-cierre{margin-top:16px; padding-top:14px; border-top:1px solid var(--borde); color:var(--texto);}
 @media (max-width:760px){ .rejilla-precio{grid-template-columns:minmax(0,1fr);} }
+.tarjeta .precio-intro{margin:0 0 12px;}
