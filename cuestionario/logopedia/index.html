@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="../../img/logo-320.png">
+<meta name="description" content="Cuestionario inicial para crear tu página web profesional de logopedia.">
+<title>Tu nueva web empieza aquí | MPAI Technologies</title>
+<style>
+:root{
+ --ink:#23343a;--muted:#66777b;--teal:#287c78;--teal-dark:#1d625f;
+ --mint:#eaf4f1;--cream:#fbfaf7;--line:#dce6e2;--white:#fff;
+ --gold:#c69a55;--shadow:0 18px 50px rgba(35,52,58,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}
+.hero{background:linear-gradient(135deg,#eaf4f1 0%,#f7f4ec 100%);padding:56px 22px 48px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:340px;height:340px;border:1px solid rgba(40,124,120,.16);border-radius:50%;right:-100px;top:-150px;box-shadow:0 0 0 35px rgba(40,124,120,.035),0 0 0 75px rgba(40,124,120,.025)}
+.wrap{max-width:900px;margin:auto;position:relative;z-index:1}
+.brand{font-size:13px;font-weight:800;letter-spacing:.16em;color:var(--teal-dark);text-transform:uppercase}
+.eyebrow{margin:34px 0 8px;color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,7vw,62px);line-height:1.04;font-weight:500;max-width:700px;margin:0 0 18px;letter-spacing:-.03em}
+.hero p{max-width:650px;color:#52666a;font-size:17px;margin:0}
+.hero-note{display:inline-flex;align-items:center;gap:9px;margin-top:24px;padding:9px 14px;border:1px solid rgba(40,124,120,.2);border-radius:30px;color:var(--teal-dark);font-size:13px;font-weight:650;background:rgba(255,255,255,.55)}
+main{max-width:900px;margin:36px auto 80px;padding:0 20px}
+.intro{background:white;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-bottom:22px;box-shadow:var(--shadow)}
+.intro strong{color:var(--teal-dark)}
+.progress-wrap{position:sticky;top:0;z-index:5;background:rgba(251,250,247,.94);backdrop-filter:blur(10px);padding:12px 0 14px;margin-bottom:18px}
+.progress-top{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:7px}
+.progress{height:5px;border-radius:20px;background:#e4ebe8;overflow:hidden}
+.progress span{display:block;width:0;height:100%;background:var(--teal);transition:width .2s}
+.section{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:28px;margin:18px 0;box-shadow:0 7px 24px rgba(35,52,58,.035)}
+.section-head{display:flex;gap:15px;align-items:flex-start;margin-bottom:23px}
+.num{flex:0 0 38px;height:38px;border-radius:12px;background:var(--mint);color:var(--teal-dark);display:grid;place-items:center;font-weight:800}
+h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:25px;line-height:1.2;margin:3px 0 5px}
+.section-head p{margin:0;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.field{min-width:0}
+.field.full{grid-column:1/-1}
+label,.legend{display:block;font-weight:700;font-size:14px;margin-bottom:7px}
+.hint{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:3px}
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=number],select,textarea{
+ width:100%;border:1px solid #d5e0dc;border-radius:10px;padding:12px 13px;background:#fff;color:var(--ink);outline:none;transition:border .15s,box-shadow .15s
+}
+textarea{min-height:100px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(40,124,120,.11)}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.choice{display:flex;gap:9px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;background:#fff}
+.choice:has(input:checked){border-color:var(--teal);background:#f1f8f6}
+.choice input{accent-color:var(--teal);margin-top:4px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}
+.btn{border:0;border-radius:999px;padding:13px 22px;font-weight:750;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.primary{background:var(--teal);color:white}.primary:hover{background:var(--teal-dark)}
+.secondary{background:#edf2ef;color:var(--ink)}
+.notice{background:#f5f2e9;border-left:3px solid var(--gold);padding:15px 17px;border-radius:8px;color:#5d5a50;font-size:13px;margin:20px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 20px 45px}
+footer strong{color:var(--teal-dark);letter-spacing:.1em}
+.required{color:#b35b4c}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#4d5f63;margin:6px 0 0}
+.consent input{accent-color:var(--teal);margin-top:4px;flex:0 0 auto}
+.consent a,.notice a{color:var(--teal-dark)}
+.estado{margin:4px 0 0;font-size:14px;min-height:1.4em}
+.estado.error{color:#b35b4c}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+.gracias{display:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px 28px;box-shadow:var(--shadow);text-align:center}
+.gracias h2{font-size:30px;margin:6px 0 10px}
+.gracias p{color:var(--muted);max-width:560px;margin:0 auto 10px}
+.enviado .gracias{display:block}.enviado #brief,.enviado .progress-wrap,.enviado .intro{display:none}
+@media(max-width:640px){.hero{padding:42px 20px 38px}.section{padding:21px 17px}.grid,.choices{grid-template-columns:1fr}.section-head{gap:11px}main{padding:0 14px;margin-top:22px}.intro{padding:18px}}
+@media print{body{background:#fff}.hero{padding:25px 0;background:#fff}.hero:after,.progress-wrap,.actions,.hero-note{display:none!important}main{margin:0;max-width:none;padding:0}.section,.intro{box-shadow:none;break-inside:avoid;border:1px solid #ccc}.section{padding:18px;margin:12px 0}input,textarea,select{border:1px solid #aaa!important}footer{padding:15px}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <div class="brand">MPAI Technologies</div>
+  <div class="eyebrow">Cuestionario de proyecto · Web profesional</div>
+  <h1>Tu nueva web empieza aquí.</h1>
+  <p>Queremos conocer tu trabajo, tu manera de acompañar a las personas y lo que te gustaría conseguir. Con tus respuestas podremos diseñar una página web que te represente y te ayude a llegar a nuevos pacientes.</p>
+  <div class="hero-note">✦ Tiempo aproximado: 10–15 minutos</div>
+ </div>
+</header>
+<main>
+ <div class="intro"><strong>¡Bienvenida!</strong><br>Este cuestionario es el primer paso para dar forma a tu presencia digital como logopeda. No hace falta que tengas todas las respuestas: completa lo que sepas y deja en blanco aquello que todavía no tengas decidido.</div>
+ <div class="progress-wrap">
+  <div class="progress-top"><span>Tu cuestionario</span><span id="progressText">0% completado</span></div>
+  <div class="progress"><span id="progressBar"></span></div>
+ </div>
+ <form id="brief">
+  <section class="section">
+   <div class="section-head"><div class="num">01</div><div><h2>Sobre ti y tu profesión</h2><p>Tu experiencia, formación y personalidad profesional.</p></div></div>
+   <div class="grid">
+    <div class="field"><label>Nombre y apellidos <span class="required">*</span></label><input name="Nombre y apellidos" type="text" required></div>
+    <div class="field"><label>Nombre profesional o marca</label><input name="Nombre profesional o marca" type="text" placeholder="Si utilizas uno"></div>
+    <div class="field"><label>Correo electrónico <span class="required">*</span></label><input name="Correo electrónico" type="email" required></div>
+    <div class="field"><label>Teléfono de contacto</label><input name="Teléfono" type="tel"></div>
+    <div class="field"><label>¿Cuántos años llevas ejerciendo?</label><input name="Años de experiencia" type="text"></div>
+    <div class="field"><label>Estudios y titulación</label><input name="Estudios y titulación" type="text"></div>
+    <div class="field full"><label>Formación complementaria, másteres o especializaciones</label><textarea name="Formación complementaria"></textarea></div>
+    <div class="field full"><label>¿Cómo describirías tu forma de trabajar y qué te diferencia?</label><textarea name="Forma de trabajar y diferenciación" placeholder="Por ejemplo: trato cercano, intervención individualizada, trabajo coordinado con familias..."></textarea></div>
+   </div>
+  </section>
+  <section class="section">
+   <div class="section-head"><div class="num">02</div><div><h2>Servicios y especialidades</h2><p>Qué haces y a quién ayudas.</p></div></div>
+   <div class="field">
+    <span class="legend">¿Con qué grupos de edad trabajas?</span>
+    <div class="choices">
+     <label class="choice"><input type="checkbox" name="Edades" value="Primera infancia">Primera infancia</label>
+     <label class="choice"><input type="checkbox" name="Edades" value="Niños">Niños</label>
+     <label class="choice"><input type="checkbox" name="Edades" value="Adolescentes">Adolescentes</label>
+     <label class="choice"><input type="checkbox" name="Edades" value="Adultos">Adultos</label>
+     <label class="choice"><input type="checkbox" name="Edades" value="Personas mayores">Personas mayores</label>
+    </div>
+   </div>
+   <div class="field" style="margin-top:20px">
+    <span class="legend">¿Qué áreas trabajas? Marca todas las que correspondan.</span>
+    <div class="choices">
+     <label class="choice"><input type="checkbox" name="Especialidades" value="Lenguaje y comunicación">Lenguaje y comunicación</label>
+     <label class="choice"><input type="checkbox" name="Especialidades" value="Habla y pronunciación">Habla y pronunciación</label>
+     <label class="choice"><input type="checkbox" name="Especialidades" value="Dislexia y aprendizaje">Dislexia y aprendizaje</label>
+     <label class="choice"><input type="checkbox" name="Especialidades" value="Voz">Voz</label>
+     <label class="choice"><input type="checkbox" name="Especialidades" value="Tartamudez">Tartamudez</label>
+     <label class="choice"><input type="checkbox" name="Especialidades" value="Deglución y motricidad orofacial">Deglución y motricidad orofacial</label>
+     <label class="choice"><input type="checkbox" name="Especialidades" value="Atención temprana">Atención temprana</label>
+     <label class="choice"><input type="checkbox" name="Especialidades" value="Otras">Otras</label>
+    </div>
+   </div>
+   <div class="grid" style="margin-top:20px">
+    <div class="field full"><label>Otros servicios o especialidades</label><textarea name="Otros servicios o especialidades"></textarea></div>
+    <div class="field full"><label>¿Qué servicio te gustaría potenciar o dar más a conocer?</label><textarea name="Servicio a potenciar"></textarea></div>
+    <div class="field"><label>Modalidad de atención</label><div class="choices"><label class="choice"><input type="checkbox" name="Modalidad" value="Presencial">Presencial</label><label class="choice"><input type="checkbox" name="Modalidad" value="Online">Online</label><label class="choice"><input type="checkbox" name="Modalidad" value="A domicilio">A domicilio</label></div></div>
+    <div class="field"><label>Tipo de colaboración</label><div class="choices"><label class="choice"><input type="checkbox" name="Colaboración" value="Particulares">Particulares</label><label class="choice"><input type="checkbox" name="Colaboración" value="Centros y consultas">Centros y consultas</label><label class="choice"><input type="checkbox" name="Colaboración" value="Mutuas">Mutuas</label><label class="choice"><input type="checkbox" name="Colaboración" value="Centros educativos">Centros educativos</label></div></div>
+   </div>
+  </section>
+  <section class="section">
+   <div class="section-head"><div class="num">03</div><div><h2>Consultas y zonas de trabajo</h2><p>Información para que las personas sepan dónde pueden encontrarte.</p></div></div>
+   <div class="grid">
+    <div class="field full"><label>¿En qué consultas o centros trabajas? Indica nombre, localidad y dirección.</label><textarea name="Consultas y direcciones" placeholder="Centro / localidad / dirección / días de atención, si lo sabes"></textarea></div>
+    <div class="field"><label>Localidades donde atiendes</label><input name="Localidades" type="text"></div>
+    <div class="field"><label>Idiomas de atención</label><input name="Idiomas" type="text" placeholder="Castellano, catalán..."></div>
+    <div class="field full"><label>¿Quieres mostrar todos los centros en la web?</label><div class="choices"><label class="choice"><input type="radio" name="Mostrar centros" value="Sí, todos">Sí, todos</label><label class="choice"><input type="radio" name="Mostrar centros" value="Solo algunos">Solo algunos</label><label class="choice"><input type="radio" name="Mostrar centros" value="Prefiero valorarlo">Prefiero valorarlo</label></div></div>
+    <div class="field full"><label>Horarios o disponibilidad que quieras comunicar</label><textarea name="Horarios y disponibilidad"></textarea></div>
+   </div>
+  </section>
+  <section class="section">
+   <div class="section-head"><div class="num">04</div><div><h2>Pacientes y objetivos</h2><p>A quién quieres llegar y qué quieres conseguir.</p></div></div>
+   <div class="grid">
+    <div class="field full"><label>¿Qué tipo de pacientes o familias te gustaría atraer?</label><textarea name="Público objetivo"></textarea></div>
+    <div class="field full"><label>¿Qué necesidades o dificultades suelen llevarles a buscar ayuda?</label><textarea name="Necesidades de pacientes"></textarea></div>
+    <div class="field full"><label>¿Qué te gustaría que una persona sintiera al visitar tu web?</label><textarea name="Sensación que debe transmitir"></textarea></div>
+    <div class="field full"><label>¿Cuál sería para ti el principal objetivo de la web?</label><div class="choices">
+     <label class="choice"><input type="checkbox" name="Objetivos" value="Conseguir nuevos pacientes">Conseguir nuevos pacientes</label>
+     <label class="choice"><input type="checkbox" name="Objetivos" value="Dar visibilidad a mi trabajo">Dar visibilidad a mi trabajo</label>
+     <label class="choice"><input type="checkbox" name="Objetivos" value="Promocionar especialidades">Promocionar especialidades</label>
+     <label class="choice"><input type="checkbox" name="Objetivos" value="Reforzar mi imagen profesional">Reforzar mi imagen profesional</label>
+     <label class="choice"><input type="checkbox" name="Objetivos" value="Recibir solicitudes de cita">Recibir solicitudes de cita</label>
+     <label class="choice"><input type="checkbox" name="Objetivos" value="Colaborar con otros profesionales">Colaborar con otros profesionales</label>
+    </div></div>
+   </div>
+  </section>
+  <section class="section">
+   <div class="section-head"><div class="num">05</div><div><h2>Imagen y estilo visual</h2><p>Cómo te gustaría que se viera y se sintiera tu página.</p></div></div>
+   <div class="grid">
+    <div class="field full"><label>¿Tienes logotipo o identidad visual?</label><div class="choices"><label class="choice"><input type="radio" name="Logotipo" value="Sí">Sí</label><label class="choice"><input type="radio" name="Logotipo" value="No">No</label><label class="choice"><input type="radio" name="Logotipo" value="Necesito actualizarlo">Necesito actualizarlo</label></div></div>
+    <div class="field full"><label>¿Qué estilo te representa más?</label><div class="choices">
+     <label class="choice"><input type="checkbox" name="Estilo" value="Elegante y profesional">Elegante y profesional</label>
+     <label class="choice"><input type="checkbox" name="Estilo" value="Cercano, cálido y familiar">Cercano, cálido y familiar</label>
+     <label class="choice"><input type="checkbox" name="Estilo" value="Moderno y minimalista">Moderno y minimalista</label>
+     <label class="choice"><input type="checkbox" name="Estilo" value="Infantil y divertido">Infantil y divertido</label>
+     <label class="choice"><input type="checkbox" name="Estilo" value="Natural y sencillo">Natural y sencillo</label>
+    </div></div>
+    <div class="field"><label>Colores que te gustan o quieres evitar</label><input name="Colores" type="text"></div>
+    <div class="field"><label>Enlace a alguna web que te guste</label><input name="Web de referencia" type="url" placeholder="https://"></div>
+    <div class="field full"><label>¿Tienes fotografías profesionales, logotipo o materiales para utilizar?</label><textarea name="Material disponible" placeholder="Describe qué tienes y dónde lo puedes compartir. No incluyas datos de pacientes."></textarea></div>
+   </div>
+  </section>
+  <section class="section">
+   <div class="section-head"><div class="num">06</div><div><h2>Qué quieres incluir en tu web</h2><p>Selecciona los apartados y funcionalidades que te interesan.</p></div></div>
+   <div class="field">
+    <span class="legend">Apartados de la página</span>
+    <div class="choices">
+     <label class="choice"><input type="checkbox" name="Apartados" value="Inicio">Inicio</label>
+     <label class="choice"><input type="checkbox" name="Apartados" value="Sobre mí">Sobre mí</label>
+     <label class="choice"><input type="checkbox" name="Apartados" value="Servicios y especialidades">Servicios y especialidades</label>
+     <label class="choice"><input type="checkbox" name="Apartados" value="Centros y ubicaciones">Centros y ubicaciones</label>
+     <label class="choice"><input type="checkbox" name="Apartados" value="Contacto">Contacto</label>
+     <label class="choice"><input type="checkbox" name="Apartados" value="Preguntas frecuentes">Preguntas frecuentes</label>
+     <label class="choice"><input type="checkbox" name="Apartados" value="Blog y consejos">Blog y consejos</label>
+     <label class="choice"><input type="checkbox" name="Apartados" value="Opiniones">Opiniones</label>
+     <label class="choice"><input type="checkbox" name="Apartados" value="Recursos para familias">Recursos para familias</label>
+    </div>
+   </div>
+   <div class="field" style="margin-top:20px">
+    <span class="legend">Funciones que te gustaría ofrecer</span>
+    <div class="choices">
+     <label class="choice"><input type="checkbox" name="Funciones" value="Botón de WhatsApp">Botón de WhatsApp</label>
+     <label class="choice"><input type="checkbox" name="Funciones" value="Formulario de contacto">Formulario de contacto</label>
+     <label class="choice"><input type="checkbox" name="Funciones" value="Solicitud o reserva de cita">Solicitud o reserva de cita</label>
+     <label class="choice"><input type="checkbox" name="Funciones" value="Mapa de ubicaciones">Mapa de ubicaciones</label>
+     <label class="choice"><input type="checkbox" name="Funciones" value="Blog">Blog</label>
+     <label class="choice"><input type="checkbox" name="Funciones" value="Versión en varios idiomas">Varios idiomas</label>
+    </div>
+   </div>
+  </section>
+  <section class="section">
+   <div class="section-head"><div class="num">07</div><div><h2>Redes sociales y visibilidad</h2><p>Tu presencia actual y cómo podemos impulsarla.</p></div></div>
+   <div class="grid">
+    <div class="field full"><label>Enlaces a tus redes sociales</label><textarea name="Redes sociales" placeholder="Instagram, Facebook, LinkedIn, TikTok..."></textarea></div>
+    <div class="field"><label>¿Tienes ficha de empresa en Google?</label><select name="Ficha Google"><option value="">Selecciona</option><option>Sí</option><option>No</option><option>No lo sé</option></select></div>
+    <div class="field"><label>¿Tienes dominio web?</label><input name="Dominio" type="text" placeholder="Ej. tunombre.com / todavía no"></div>
+    <div class="field full"><label>¿Te gustaría compartir consejos, artículos o vídeos para darte a conocer?</label><div class="choices"><label class="choice"><input type="radio" name="Contenido" value="Sí">Sí</label><label class="choice"><input type="radio" name="Contenido" value="No por ahora">No por ahora</label><label class="choice"><input type="radio" name="Contenido" value="Me gustaría recibir orientación">Me gustaría recibir orientación</label></div></div>
+    <div class="field full"><label>¿Qué te gustaría conseguir con Google y las redes?</label><textarea name="Objetivos de visibilidad"></textarea></div>
+   </div>
+  </section>
+  <section class="section">
+   <div class="section-head"><div class="num">08</div><div><h2>Organización y próximos pasos</h2><p>Algunos detalles para poder preparar una propuesta realista.</p></div></div>
+   <div class="grid">
+    <div class="field"><label>¿Tienes alojamiento web contratado?</label><select name="Alojamiento web"><option value="">Selecciona</option><option>Sí</option><option>No</option><option>No lo sé</option></select></div>
+    <div class="field"><label>¿Cuándo te gustaría tener la web?</label><input name="Fecha deseada" type="text" placeholder="Ej. En los próximos dos meses"></div>
+    <div class="field full"><label>¿Tienes un presupuesto orientativo para este proyecto?</label><input name="Presupuesto orientativo" type="text" placeholder="Opcional"></div>
+    <div class="field full"><label>¿Hay algo que te preocupe o que quieras evitar?</label><textarea name="Preocupaciones"></textarea></div>
+    <div class="field full"><label>Imagina que tu web lleva seis meses funcionando: ¿qué te gustaría haber conseguido?</label><textarea name="Objetivo a seis meses"></textarea></div>
+    <div class="field full"><label>¿Hay algo más que debamos saber?</label><textarea name="Información adicional"></textarea></div>
+   </div>
+  </section>
+  <div class="notice"><strong>Privacidad:</strong> este cuestionario recoge información profesional sobre tu proyecto. No incluyas nombres, historiales, diagnósticos ni ningún dato de pacientes. Al pulsar «Enviar mis respuestas», estas llegan a MPAI Technologies (Marco Pavón Cobo), que las usará solo para preparar tu propuesta y tu web. Se guardan en una base de datos alojada en la Unión Europea y se conservan hasta 12 meses si no llegamos a trabajar juntos. Puedes pedir verlas, corregirlas o borrarlas en <a href="mailto:info@mpaitechnologies.es">info@mpaitechnologies.es</a>. Más información en la <a href="../../privacidad/" target="_blank" rel="noopener">política de privacidad</a>.</div>
+  <label class="consent"><input type="checkbox" id="consentimiento" required> He leído la información de privacidad y acepto que MPAI Technologies trate estas respuestas para preparar mi propuesta. <span class="required">*</span></label>
+  <p class="estado" id="estado" role="status" aria-live="polite"></p>
+  <div class="actions">
+   <button class="btn primary" type="submit" id="enviarBtn">Enviar mis respuestas ↗</button>
+   <button class="btn secondary" type="button" id="printBtn">Imprimir cuestionario</button>
+   <button class="btn secondary" type="reset">Borrar respuestas</button>
+  </div>
+ </form>
+ <div class="gracias" id="gracias" tabindex="-1">
+  <div class="eyebrow" style="margin-top:0">Respuestas recibidas</div>
+  <h2>¡Gracias! Ya tengo tus respuestas.</h2>
+  <p>Las revisaré con calma y me pondré en contacto contigo para comentar la propuesta de tu web.</p>
+  <p>Si quieres, puedes guardar una copia para ti:</p>
+  <div class="actions" style="justify-content:center;margin-bottom:0"><button class="btn secondary" type="button" id="copiaBtn">Descargar una copia</button></div>
+ </div>
+</main>
+<footer><strong>MPAI TECHNOLOGIES</strong><br>Soluciones digitales para impulsar tu proyecto profesional.</footer>
+<script>
+const form=document.getElementById('brief');
+const bar=document.getElementById('progressBar');
+const progressText=document.getElementById('progressText');
+function updateProgress(){
+ const controls=[...form.querySelectorAll('input:not([type=checkbox]):not([type=radio]),textarea,select')];
+ const answered=controls.filter(el=>el.value.trim()).length;
+ const checks=[...form.querySelectorAll('input[type=checkbox]:checked,input[type=radio]:checked')].length;
+ const total=controls.length+form.querySelectorAll('input[type=checkbox],input[type=radio]').length;
+ const pct=Math.round(((answered+checks)/total)*100);
+ bar.style.width=pct+'%';progressText.textContent=pct+'% completado';
+}
+form.addEventListener('input',updateProgress);
+form.addEventListener('change',updateProgress);
+document.getElementById('printBtn').addEventListener('click',()=>window.print());
+form.addEventListener('reset',()=>setTimeout(updateProgress,0));
+const SUPABASE_URL='https://bmcklsizyhhsvmztnvwh.supabase.co';
+const SUPABASE_KEY='sb_publishable_PPPSOCroA2MeXXvHUDUNPA_VK1TaOGF';
+const FORMULARIO='web-logopedia';
+const estado=document.getElementById('estado');
+const enviarBtn=document.getElementById('enviarBtn');
+let ultimoTexto='';
+function recoger(){
+ const data=new FormData(form);const grouped={};
+ for(const [key,value] of data.entries()){
+  const v=String(value).trim(); if(!v) continue;
+  grouped[key]=grouped[key]?grouped[key]+', '+v:v;
+ }
+ return grouped;
+}
+function comoTexto(grouped){
+ let out='CUESTIONARIO WEB PROFESIONAL — MPAI TECHNOLOGIES\n';
+ out+='Fecha: '+new Date().toLocaleDateString('es-ES')+'\n\n';
+ for(const [k,v] of Object.entries(grouped)) out+=k+':\n'+v+'\n\n';
+ return out;
+}
+function descargar(texto){
+ const blob=new Blob([texto],{type:'text/plain;charset=utf-8'});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');
+ a.href=url;a.download='respuestas-proyecto-web-logopedia.txt';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!form.reportValidity()) return;
+ const grouped=recoger();ultimoTexto=comoTexto(grouped);
+ enviarBtn.disabled=true;estado.className='estado';estado.textContent='Enviando…';
+ try{
+  const r=await fetch(SUPABASE_URL+'/rest/v1/cuestionarios',{
+   method:'POST',
+   headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Prefer':'return=minimal'},
+   body:JSON.stringify({formulario:FORMULARIO,nombre:grouped['Nombre y apellidos']||'',email:grouped['Correo electrónico']||'',respuestas:grouped,consentimiento:true})
+  });
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  document.body.classList.add('enviado');
+  window.scrollTo({top:document.querySelector('main').offsetTop-10,behavior:'smooth'});
+  document.getElementById('gracias').focus({preventScroll:true});
+ }catch(err){
+  estado.className='estado error';
+  estado.innerHTML='No se han podido enviar las respuestas. Vuelve a intentarlo en un momento o <a href="#" id="descargaError">descarga tus respuestas</a> y envíalas a info@mpaitechnologies.es.';
+  document.getElementById('descargaError').addEventListener('click',ev=>{ev.preventDefault();descargar(ultimoTexto);});
+ }finally{enviarBtn.disabled=false;}
+});
+document.getElementById('copiaBtn').addEventListener('click',()=>descargar(ultimoTexto));
+updateProgress();
+</script>
+</body>
+</html>

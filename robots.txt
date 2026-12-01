@@ -2,5 +2,6 @@
 User-agent: *
 Allow: /
 Disallow: /_test-binario.b64
+Disallow: /cuestionario/
 
 Sitemap: https://mpaitechnologies.es/sitemap.xml
