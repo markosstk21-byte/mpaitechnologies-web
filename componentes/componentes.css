@@ -346,6 +346,7 @@ a.cr-colab-sello:hover{border-color:var(--borde-vivo); background:var(--acento-t
 .int-final{text-align:center;}
 .int-final .titulo-seccion{margin-left:auto; margin-right:auto;}
 .int-final .int-botones{justify-content:center;}
+.int-final .subtitulo{margin-left:auto; margin-right:auto;}
 
 /* Texto legal largo */
 .texto-legal{max-width:760px;}
