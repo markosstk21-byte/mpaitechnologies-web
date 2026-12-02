@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="../../img/logo-320.png">
+<meta name="description" content="Cuestionario inicial para crear la página web de tu empresa constructora.">
+<title>La web de tu constructora empieza aquí | MPAI Technologies</title>
+<style>
+:root{
+ --ink:#14202e;--muted:#5d6b7b;--blue:#1f5fbf;--blue-dark:#17488f;
+ --tint:#eaf1fb;--bg:#f6f8fb;--line:#d9e2ee;--white:#fff;--navy:#0d1b2e;
+ --shadow:0 18px 50px rgba(13,27,46,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}
+.hero{background:linear-gradient(135deg,#0d1b2e 0%,#17325a 100%);color:#fff;padding:56px 22px 48px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:340px;height:340px;border:1px solid rgba(120,170,240,.22);border-radius:50%;right:-100px;top:-150px;box-shadow:0 0 0 35px rgba(120,170,240,.05),0 0 0 75px rgba(120,170,240,.035)}
+.wrap{max-width:900px;margin:auto;position:relative;z-index:1}
+.brand{font-size:13px;font-weight:800;letter-spacing:.16em;color:#9cc2f5;text-transform:uppercase}
+.eyebrow{margin:34px 0 8px;color:#7fb0f0;font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+h1{font-size:clamp(34px,6.5vw,58px);line-height:1.06;font-weight:750;max-width:720px;margin:0 0 18px;letter-spacing:-.03em}
+.hero p{max-width:650px;color:#c3d3e8;font-size:17px;margin:0}
+.hero-note{display:inline-flex;align-items:center;gap:9px;margin-top:24px;padding:9px 14px;border:1px solid rgba(156,194,245,.35);border-radius:30px;color:#dce9fb;font-size:13px;font-weight:650;background:rgba(255,255,255,.06)}
+main{max-width:900px;margin:36px auto 80px;padding:0 20px}
+.intro{background:white;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-bottom:22px;box-shadow:var(--shadow)}
+.intro strong{color:var(--blue-dark)}
+.progress-wrap{position:sticky;top:0;z-index:5;background:rgba(246,248,251,.94);backdrop-filter:blur(10px);padding:12px 0 14px;margin-bottom:18px}
+.progress-top{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:7px}
+.progress{height:5px;border-radius:20px;background:#dfe7f1;overflow:hidden}
+.progress span{display:block;width:0;height:100%;background:var(--blue);transition:width .2s}
+.section{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:28px;margin:18px 0;box-shadow:0 7px 24px rgba(13,27,46,.04)}
+.section-head{display:flex;gap:15px;align-items:flex-start;margin-bottom:23px}
+.num{flex:0 0 38px;height:38px;border-radius:12px;background:var(--tint);color:var(--blue-dark);display:grid;place-items:center;font-weight:800}
+h2{font-weight:700;font-size:23px;line-height:1.2;margin:3px 0 5px;letter-spacing:-.01em}
+.section-head p{margin:0;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.field{min-width:0}
+.field.full{grid-column:1/-1}
+label,.legend{display:block;font-weight:700;font-size:14px;margin-bottom:7px}
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=number],select,textarea{
+ width:100%;border:1px solid #cfdae8;border-radius:10px;padding:12px 13px;background:#fff;color:var(--ink);outline:none;transition:border .15s,box-shadow .15s
+}
+textarea{min-height:100px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,95,191,.13)}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.choice{display:flex;gap:9px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;background:#fff}
+.choice:has(input:checked){border-color:var(--blue);background:#eef4fd}
+.choice input{accent-color:var(--blue);margin-top:4px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}
+.btn{border:0;border-radius:999px;padding:13px 22px;font-weight:750;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.primary{background:var(--blue);color:white}.primary:hover{background:var(--blue-dark)}
+.secondary{background:#e9eef5;color:var(--ink)}
+.notice{background:#eef3fa;border-left:3px solid var(--blue);padding:15px 17px;border-radius:8px;color:#44546a;font-size:13px;margin:20px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 20px 45px}
+footer strong{color:var(--blue-dark);letter-spacing:.1em}
+.required{color:#c0453a}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#44546a;margin:6px 0 0}
+.consent input{accent-color:var(--blue);margin-top:4px;flex:0 0 auto}
+.consent a,.notice a{color:var(--blue-dark)}
+.estado{margin:4px 0 0;font-size:14px;min-height:1.4em}
+.estado.error{color:#c0453a}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+.gracias{display:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px 28px;box-shadow:var(--shadow);text-align:center}
+.gracias h2{font-size:30px;margin:6px 0 10px}
+.gracias .eyebrow{color:var(--blue)}
+.gracias p{color:var(--muted);max-width:560px;margin:0 auto 10px}
+.enviado .gracias{display:block}.enviado #brief,.enviado .progress-wrap,.enviado .intro{display:none}
+@media(max-width:640px){.hero{padding:42px 20px 38px}.section{padding:21px 17px}.grid,.choices{grid-template-columns:1fr}.section-head{gap:11px}main{padding:0 14px;margin-top:22px}.intro{padding:18px}}
+@media print{body{background:#fff}.hero{padding:25px 0;background:#fff;color:#000}.hero p,.brand,.eyebrow{color:#333}.hero:after,.progress-wrap,.actions,.hero-note{display:none!important}main{margin:0;max-width:none;padding:0}.section,.intro{box-shadow:none;break-inside:avoid;border:1px solid #ccc}.section{padding:18px;margin:12px 0}input,textarea,select{border:1px solid #aaa!important}footer{padding:15px}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <div class="brand">MPAI Technologies</div>
+  <div class="eyebrow">Cuestionario de proyecto · Web para constructoras</div>
+  <h1>La web de tu constructora empieza aquí.</h1>
+  <p>Queremos conocer vuestra empresa, las obras de las que estáis orgullosos y los clientes a los que queréis llegar. Con vuestras respuestas diseñaremos una página que transmita confianza y os traiga solicitudes de presupuesto.</p>
+  <div class="hero-note">✦ Tiempo aproximado: 15 minutos</div>
+ </div>
+</header>
+<main>
+ <div class="intro"><strong>¡Hola!</strong><br>Este cuestionario es el primer paso para dar forma a la presencia digital de vuestra empresa. No hace falta que tengáis todas las respuestas: completad lo que sepáis y dejad en blanco lo que todavía no esté decidido.</div>
+ <div class="progress-wrap">
+  <div class="progress-top"><span>Vuestro cuestionario</span><span id="progressText">0% completado</span></div>
+  <div class="progress"><span id="progressBar"></span></div>
+ </div>
+ <form id="brief">
+  <section class="section">
+   <div class="section-head"><div class="num">01</div><div><h2>Sobre la empresa</h2><p>Quiénes sois, desde cuándo y qué os hace distintos.</p></div></div>
+   <div class="grid">
+    <div class="field"><label>Nombre de la empresa <span class="required">*</span></label><input name="Empresa" type="text" required></div>
+    <div class="field"><label>Persona de contacto <span class="required">*</span></label><input name="Persona de contacto" type="text" required></div>
+    <div class="field"><label>Correo electrónico <span class="required">*</span></label><input name="Correo electrónico" type="email" required></div>
+    <div class="field"><label>Teléfono de contacto</label><input name="Teléfono" type="tel"></div>
+    <div class="field"><label>Año de fundación o años de trayectoria</label><input name="Trayectoria" type="text"></div>
+    <div class="field"><label>Tamaño del equipo</label><input name="Equipo" type="text" placeholder="Ej. 12 personas propias y subcontratas habituales"></div>
+    <div class="field full"><label>Cuéntanos la historia de la empresa en pocas líneas</label><textarea name="Historia de la empresa"></textarea></div>
+    <div class="field full"><label>¿Qué os diferencia de otras constructoras? ¿Por qué os eligen?</label><textarea name="Diferenciación" placeholder="Por ejemplo: cumplimos plazos, trato directo, una sola empresa para todo, garantía propia..."></textarea></div>
+    <div class="field full"><label>Certificaciones, clasificaciones, seguros o garantías</label><textarea name="Certificaciones" placeholder="Clasificación de contratista, ISO, prevención de riesgos, seguro de responsabilidad civil, garantía de obra..."></textarea></div>
+   </div>
+  </section>
+  <section class="section">
+   <div class="section-head"><div class="num">02</div><div><h2>Servicios y tipos de obra</h2><p>Qué construís y para quién.</p></div></div>
+   <div class="field"><span class="legend">¿Qué tipos de obra realizáis? Marca todas las que correspondan.</span><div class="choices"><label class="choice"><input type="checkbox" name="Servicios" value="Obra nueva y vivienda unifamiliar">Obra nueva y vivienda unifamiliar</label><label class="choice"><input type="checkbox" name="Servicios" value="Reformas integrales">Reformas integrales</label><label class="choice"><input type="checkbox" name="Servicios" value="Reformas de cocina y baño">Reformas de cocina y baño</label><label class="choice"><input type="checkbox" name="Servicios" value="Rehabilitación y fachadas">Rehabilitación y fachadas</label><label class="choice"><input type="checkbox" name="Servicios" value="Cubiertas e impermeabilización">Cubiertas e impermeabilización</label><label class="choice"><input type="checkbox" name="Servicios" value="Naves y obra industrial">Naves y obra industrial</label><label class="choice"><input type="checkbox" name="Servicios" value="Locales y obra comercial">Locales y obra comercial</label><label class="choice"><input type="checkbox" name="Servicios" value="Obra civil y urbanización">Obra civil y urbanización</label><label class="choice"><input type="checkbox" name="Servicios" value="Instalaciones (fontanería, electricidad, clima)">Instalaciones (fontanería, electricidad, clima)</label><label class="choice"><input type="checkbox" name="Servicios" value="Proyectos llave en mano">Proyectos llave en mano</label><label class="choice"><input type="checkbox" name="Servicios" value="Mantenimiento de edificios">Mantenimiento de edificios</label><label class="choice"><input type="checkbox" name="Servicios" value="Otros">Otros</label></div></div>
+   <div class="field" style="margin-top:20px"><span class="legend">¿Para qué tipo de cliente trabajáis?</span><div class="choices"><label class="choice"><input type="checkbox" name="Clientes" value="Particulares">Particulares</label><label class="choice"><input type="checkbox" name="Clientes" value="Comunidades de propietarios">Comunidades de propietarios</label><label class="choice"><input type="checkbox" name="Clientes" value="Promotores">Promotores</label><label class="choice"><input type="checkbox" name="Clientes" value="Empresas e industria">Empresas e industria</label><label class="choice"><input type="checkbox" name="Clientes" value="Administración pública">Administración pública</label><label class="choice"><input type="checkbox" name="Clientes" value="Arquitectos y estudios">Arquitectos y estudios</label></div></div>
+   <div class="grid" style="margin-top:20px">
+    <div class="field full"><label>¿Qué servicio os gustaría potenciar o dar más a conocer?</label><textarea name="Servicio a potenciar"></textarea></div>
+    <div class="field full"><label>Otros servicios que no aparezcan arriba</label><textarea name="Otros servicios"></textarea></div>
+    <div class="field"><label>Zonas donde trabajáis (localidades, comarcas, provincias)</label><input name="Zona de trabajo" type="text"></div>
+    <div class="field"><label>Tamaño de obra habitual</label><input name="Tamaño de obra" type="text" placeholder="Ej. reformas de 10.000 a 80.000 €"></div>
+    <div class="field full"><label>¿Trabajáis con proyecto y dirección de obra propios o de terceros?</label><div class="choices"><label class="choice"><input type="checkbox" name="Proyecto y dirección" value="Con arquitecto propio">Con arquitecto propio</label><label class="choice"><input type="checkbox" name="Proyecto y dirección" value="Con arquitectos externos">Con arquitectos externos</label><label class="choice"><input type="checkbox" name="Proyecto y dirección" value="Sin proyecto (obra menor)">Sin proyecto (obra menor)</label></div></div>
+   </div>
+  </section>
+  <section class="section">
+   <div class="section-head"><div class="num">03</div><div><h2>Vuestras obras</h2><p>El material que mejor os representa. No incluyáis datos personales de clientes.</p></div></div>
+   <div class="grid">
+    <div class="field full"><label>¿Qué obras son las que más os enorgullecen? Descríbelas brevemente.</label><textarea name="Obras destacadas" placeholder="Tipo de obra, localidad, qué se hizo, año..."></textarea></div>
+    <div class="field full"><label>¿De qué material disponéis?</label><div class="choices"><label class="choice"><input type="checkbox" name="Material de obra" value="Fotos de obras terminadas">Fotos de obras terminadas</label><label class="choice"><input type="checkbox" name="Material de obra" value="Fotos del antes y después">Fotos del antes y después</label><label class="choice"><input type="checkbox" name="Material de obra" value="Fotos del proceso de obra">Fotos del proceso de obra</label><label class="choice"><input type="checkbox" name="Material de obra" value="Vídeos">Vídeos</label><label class="choice"><input type="checkbox" name="Material de obra" value="Imágenes de dron">Imágenes de dron</label><label class="choice"><input type="checkbox" name="Material de obra" value="Planos o renders">Planos o renders</label></div></div>
+    <div class="field full"><label>¿Podemos mostrar el nombre y la localidad de las obras?</label><div class="choices"><label class="choice"><input type="radio" name="Mostrar obras" value="Sí">Sí</label><label class="choice"><input type="radio" name="Mostrar obras" value="Solo en algunas">Solo en algunas</label><label class="choice"><input type="radio" name="Mostrar obras" value="Mejor sin nombres">Mejor sin nombres</label><label class="choice"><input type="radio" name="Mostrar obras" value="Hay que consultarlo con los clientes">Hay que consultarlo con los clientes</label></div></div>
+    <div class="field full"><label>¿Tenéis opiniones, testimonios o clientes de referencia que podamos mencionar?</label><textarea name="Testimonios" placeholder="Solo con permiso de la persona o empresa"></textarea></div>
+   </div>
+  </section>
+  <section class="section">
+   <div class="section-head"><div class="num">04</div><div><h2>Clientes y objetivos</h2><p>A quién queréis llegar y qué queréis conseguir.</p></div></div>
+   <div class="grid">
+    <div class="field full"><label>¿Cuál es vuestro cliente ideal y qué obras os gustaría conseguir más?</label><textarea name="Cliente ideal"></textarea></div>
+    <div class="field full"><label>¿Cómo os llegan hoy los clientes?</label><textarea name="Origen actual de clientes" placeholder="Boca a boca, arquitectos, portales, redes, licitaciones..."></textarea></div>
+    <div class="field full"><label>¿Qué dudas o miedos suelen tener antes de contratar una obra?</label><textarea name="Dudas de los clientes" placeholder="Plazos, sobrecostes, mala calidad, falta de información..."></textarea></div>
+    <div class="field full"><label>¿Cuáles son los principales objetivos de la web?</label><div class="choices"><label class="choice"><input type="checkbox" name="Objetivos" value="Recibir solicitudes de presupuesto">Recibir solicitudes de presupuesto</label><label class="choice"><input type="checkbox" name="Objetivos" value="Mejorar la imagen de la empresa">Mejorar la imagen de la empresa</label><label class="choice"><input type="checkbox" name="Objetivos" value="Mostrar obras realizadas">Mostrar obras realizadas</label><label class="choice"><input type="checkbox" name="Objetivos" value="Captar promotores y arquitectos">Captar promotores y arquitectos</label><label class="choice"><input type="checkbox" name="Objetivos" value="Generar confianza frente a la competencia">Generar confianza frente a la competencia</label><label class="choice"><input type="checkbox" name="Objetivos" value="Atraer profesionales (empleo)">Atraer profesionales (empleo)</label><label class="choice"><input type="checkbox" name="Objetivos" value="Aparecer mejor en Google">Aparecer mejor en Google</label></div></div>
+    <div class="field full"><label>¿Qué te gustaría que sintiera alguien al visitar vuestra web?</label><textarea name="Sensación que debe transmitir"></textarea></div>
+   </div>
+  </section>
+  <section class="section">
+   <div class="section-head"><div class="num">05</div><div><h2>Imagen y estilo visual</h2><p>Cómo queréis que se vea y se sienta la página.</p></div></div>
+   <div class="grid">
+    <div class="field full"><label>¿Tenéis logotipo e identidad visual?</label><div class="choices"><label class="choice"><input type="radio" name="Logotipo" value="Sí">Sí</label><label class="choice"><input type="radio" name="Logotipo" value="No">No</label><label class="choice"><input type="radio" name="Logotipo" value="Necesita actualizarse">Necesita actualizarse</label></div></div>
+    <div class="field full"><label>¿Qué estilo os representa más?</label><div class="choices"><label class="choice"><input type="checkbox" name="Estilo" value="Sólido y profesional">Sólido y profesional</label><label class="choice"><input type="checkbox" name="Estilo" value="Moderno y minimalista">Moderno y minimalista</label><label class="choice"><input type="checkbox" name="Estilo" value="Cercano y familiar">Cercano y familiar</label><label class="choice"><input type="checkbox" name="Estilo" value="Robusto e industrial">Robusto e industrial</label><label class="choice"><input type="checkbox" name="Estilo" value="Premium y de diseño">Premium y de diseño</label></div></div>
+    <div class="field"><label>Colores que os gustan o que queréis evitar</label><input name="Colores" type="text"></div>
+    <div class="field"><label>Enlace a alguna web que os guste (de vuestro sector o de cualquiera)</label><input name="Web de referencia" type="url" placeholder="https://"></div>
+    <div class="field full"><label>¿Qué os parece la web de vuestra competencia? ¿Hay algo que queráis superar?</label><textarea name="Competencia"></textarea></div>
+    <div class="field full"><label>Dónde podéis compartir logotipo, fotos y vídeos</label><textarea name="Material disponible" placeholder="Indica qué tenéis y cómo lo podéis enviar (correo, enlace, nube...)"></textarea></div>
+   </div>
+  </section>
+  <section class="section">
+   <div class="section-head"><div class="num">06</div><div><h2>Qué incluir en la web</h2><p>Selecciona los apartados y funciones que os interesan.</p></div></div>
+   <div class="field"><span class="legend">Apartados de la página</span><div class="choices"><label class="choice"><input type="checkbox" name="Apartados" value="Inicio">Inicio</label><label class="choice"><input type="checkbox" name="Apartados" value="Quiénes somos">Quiénes somos</label><label class="choice"><input type="checkbox" name="Apartados" value="Servicios">Servicios</label><label class="choice"><input type="checkbox" name="Apartados" value="Obras realizadas">Obras realizadas</label><label class="choice"><input type="checkbox" name="Apartados" value="Antes y después">Antes y después</label><label class="choice"><input type="checkbox" name="Apartados" value="Cómo trabajamos (proceso)">Cómo trabajamos (proceso)</label><label class="choice"><input type="checkbox" name="Apartados" value="Certificaciones y garantías">Certificaciones y garantías</label><label class="choice"><input type="checkbox" name="Apartados" value="Equipo">Equipo</label><label class="choice"><input type="checkbox" name="Apartados" value="Opiniones de clientes">Opiniones de clientes</label><label class="choice"><input type="checkbox" name="Apartados" value="Preguntas frecuentes">Preguntas frecuentes</label><label class="choice"><input type="checkbox" name="Apartados" value="Blog y noticias">Blog y noticias</label><label class="choice"><input type="checkbox" name="Apartados" value="Trabaja con nosotros">Trabaja con nosotros</label><label class="choice"><input type="checkbox" name="Apartados" value="Contacto">Contacto</label></div></div>
+   <div class="field" style="margin-top:20px"><span class="legend">Funciones que os gustaría ofrecer</span><div class="choices"><label class="choice"><input type="checkbox" name="Funciones" value="Formulario de solicitud de presupuesto">Formulario de solicitud de presupuesto</label><label class="choice"><input type="checkbox" name="Funciones" value="Botón de WhatsApp">Botón de WhatsApp</label><label class="choice"><input type="checkbox" name="Funciones" value="Botón de llamada">Botón de llamada</label><label class="choice"><input type="checkbox" name="Funciones" value="Mapa de zona de trabajo">Mapa de zona de trabajo</label><label class="choice"><input type="checkbox" name="Funciones" value="Galería de obras con filtros">Galería de obras con filtros</label><label class="choice"><input type="checkbox" name="Funciones" value="Descarga de dossier de empresa (PDF)">Descarga de dossier de empresa (PDF)</label><label class="choice"><input type="checkbox" name="Funciones" value="Calculadora orientativa de presupuesto">Calculadora orientativa de presupuesto</label><label class="choice"><input type="checkbox" name="Funciones" value="Varios idiomas">Varios idiomas</label><label class="choice"><input type="checkbox" name="Funciones" value="Área privada para seguimiento de obra">Área privada para seguimiento de obra</label></div></div>
+  </section>
+  <section class="section">
+   <div class="section-head"><div class="num">07</div><div><h2>Visibilidad y presencia actual</h2><p>Dónde estáis ya y cómo podemos impulsaros.</p></div></div>
+   <div class="grid">
+    <div class="field full"><label>Enlaces a vuestras redes sociales</label><textarea name="Redes sociales" placeholder="Instagram, Facebook, LinkedIn, YouTube..."></textarea></div>
+    <div class="field"><label>¿Tenéis ficha de empresa en Google?</label><select name="Ficha Google"><option value="">Selecciona</option><option>Sí</option><option>No</option><option>No lo sé</option></select></div>
+    <div class="field"><label>¿Tenéis reseñas de clientes?</label><select name="Reseñas"><option value="">Selecciona</option><option>Sí, muchas</option><option>Sí, pocas</option><option>No</option><option>No lo sé</option></select></div>
+    <div class="field"><label>¿Tenéis dominio web?</label><input name="Dominio" type="text" placeholder="Ej. vuestraempresa.com / todavía no"></div>
+    <div class="field"><label>¿Tenéis correo corporativo con vuestro dominio?</label><input name="Correo corporativo" type="text" placeholder="Sí / No"></div>
+    <div class="field"><label>¿Estáis en portales de reformas o directorios? ¿Cuáles?</label><input name="Portales" type="text" placeholder="Habitissimo, Houzz, otros..."></div>
+    <div class="field full"><label>¿Para qué búsquedas en Google os gustaría aparecer?</label><textarea name="Búsquedas objetivo" placeholder="Ej. «reformas integrales en Barcelona», «constructora de naves»..."></textarea></div>
+   </div>
+  </section>
+  <section class="section">
+   <div class="section-head"><div class="num">08</div><div><h2>Organización y próximos pasos</h2><p>Detalles para preparar una propuesta realista.</p></div></div>
+   <div class="grid">
+    <div class="field"><label>¿Tenéis alojamiento web contratado?</label><select name="Alojamiento web"><option value="">Selecciona</option><option>Sí</option><option>No</option><option>No lo sé</option></select></div>
+    <div class="field"><label>¿Cuándo os gustaría tener la web?</label><input name="Fecha deseada" type="text" placeholder="Ej. antes de la campaña de primavera"></div>
+    <div class="field"><label>¿Quién decidirá y revisará el proyecto por parte de la empresa?</label><input name="Decisor" type="text" placeholder="Nombre y cargo"></div>
+    <div class="field"><label>¿Tenéis un presupuesto orientativo para este proyecto?</label><input name="Presupuesto orientativo" type="text" placeholder="Opcional"></div>
+    <div class="field"><label>¿Quién aportará los textos y las fotos?</label><input name="Contenidos" type="text" placeholder="Vosotros / lo hacemos nosotros a partir de una entrevista"></div>
+    <div class="field full"><label>¿Hay algo que os preocupe o que queráis evitar?</label><textarea name="Preocupaciones"></textarea></div>
+    <div class="field full"><label>Imagina que la web lleva seis meses funcionando: ¿qué os gustaría haber conseguido?</label><textarea name="Objetivo a seis meses"></textarea></div>
+    <div class="field full"><label>¿Hay algo más que debamos saber?</label><textarea name="Información adicional"></textarea></div>
+   </div>
+  </section>
+  <div class="notice"><strong>Privacidad:</strong> este cuestionario recoge información profesional sobre vuestro proyecto. No incluyáis datos personales de clientes (nombres, direcciones, teléfonos). Al pulsar «Enviar mis respuestas», estas llegan a MPAI Technologies (Marco Pavón Cobo), que las usará solo para preparar vuestra propuesta y vuestra web. Recibiréis una copia por correo. Se guardan en una base de datos alojada en la Unión Europea y se conservan hasta 12 meses si no llegamos a trabajar juntos. Podéis pedir verlas, corregirlas o borrarlas en <a href="mailto:info@mpaitechnologies.es">info@mpaitechnologies.es</a>. Más información en la <a href="../../privacidad/" target="_blank" rel="noopener">política de privacidad</a>.</div>
+  <label class="consent"><input type="checkbox" id="consentimiento" required> He leído la información de privacidad y acepto que MPAI Technologies trate estas respuestas para preparar la propuesta. <span class="required">*</span></label>
+  <p class="estado" id="estado" role="status" aria-live="polite"></p>
+  <div class="actions">
+   <button class="btn primary" type="submit" id="enviarBtn">Enviar mis respuestas ↗</button>
+   <button class="btn secondary" type="button" id="printBtn">Imprimir cuestionario</button>
+   <button class="btn secondary" type="reset">Borrar respuestas</button>
+  </div>
+ </form>
+ <div class="gracias" id="gracias" tabindex="-1">
+  <div class="eyebrow" style="margin-top:0">Respuestas recibidas</div>
+  <h2>¡Gracias! Ya tengo vuestras respuestas.</h2>
+  <p>Las revisaré con calma y me pondré en contacto para comentar la propuesta de vuestra web.</p>
+  <p>En unos minutos os llegará un correo con una copia de las respuestas. Si no lo veis, revisad la carpeta de spam. También podéis descargarla ahora:</p>
+  <div class="actions" style="justify-content:center;margin-bottom:0"><button class="btn secondary" type="button" id="copiaBtn">Descargar una copia</button></div>
+ </div>
+</main>
+<footer><strong>MPAI TECHNOLOGIES</strong><br>Soluciones digitales para impulsar tu proyecto profesional.</footer>
+<script>
+const form=document.getElementById('brief');
+const bar=document.getElementById('progressBar');
+const progressText=document.getElementById('progressText');
+function updateProgress(){
+ const controls=[...form.querySelectorAll('input:not([type=checkbox]):not([type=radio]),textarea,select')];
+ const answered=controls.filter(el=>el.value.trim()).length;
+ const checks=[...form.querySelectorAll('input[type=checkbox]:checked,input[type=radio]:checked')].length;
+ const total=controls.length+form.querySelectorAll('input[type=checkbox],input[type=radio]').length;
+ const pct=Math.round(((answered+checks)/total)*100);
+ bar.style.width=pct+'%';progressText.textContent=pct+'% completado';
+}
+form.addEventListener('input',updateProgress);
+form.addEventListener('change',updateProgress);
+document.getElementById('printBtn').addEventListener('click',()=>window.print());
+form.addEventListener('reset',()=>setTimeout(updateProgress,0));
+const SUPABASE_URL='https://bmcklsizyhhsvmztnvwh.supabase.co';
+const SUPABASE_KEY='sb_publishable_PPPSOCroA2MeXXvHUDUNPA_VK1TaOGF';
+const FORMULARIO='web-constructora';
+const estado=document.getElementById('estado');
+const enviarBtn=document.getElementById('enviarBtn');
+let ultimoTexto='';
+function recoger(){
+ const data=new FormData(form);const grouped={};
+ for(const [key,value] of data.entries()){
+  const v=String(value).trim(); if(!v) continue;
+  grouped[key]=grouped[key]?grouped[key]+', '+v:v;
+ }
+ return grouped;
+}
+function comoTexto(grouped){
+ let out='CUESTIONARIO WEB CONSTRUCTORA — MPAI TECHNOLOGIES\n';
+ out+='Fecha: '+new Date().toLocaleDateString('es-ES')+'\n\n';
+ for(const [k,v] of Object.entries(grouped)) out+=k+':\n'+v+'\n\n';
+ return out;
+}
+function descargar(texto){
+ const blob=new Blob([texto],{type:'text/plain;charset=utf-8'});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');
+ a.href=url;a.download='respuestas-proyecto-web-constructora.txt';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!form.reportValidity()) return;
+ const grouped=recoger();ultimoTexto=comoTexto(grouped);
+ enviarBtn.disabled=true;estado.className='estado';estado.textContent='Enviando…';
+ try{
+  const r=await fetch(SUPABASE_URL+'/rest/v1/cuestionarios',{
+   method:'POST',
+   headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Prefer':'return=minimal'},
+   body:JSON.stringify({formulario:FORMULARIO,nombre:grouped['Persona de contacto']||'',email:grouped['Correo electrónico']||'',respuestas:grouped,consentimiento:true})
+  });
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  document.body.classList.add('enviado');
+  window.scrollTo({top:document.querySelector('main').offsetTop-10,behavior:'smooth'});
+  document.getElementById('gracias').focus({preventScroll:true});
+ }catch(err){
+  estado.className='estado error';
+  estado.innerHTML='No se han podido enviar las respuestas. Vuelve a intentarlo en un momento o <a href="#" id="descargaError">descarga tus respuestas</a> y envíalas a info@mpaitechnologies.es.';
+  document.getElementById('descargaError').addEventListener('click',ev=>{ev.preventDefault();descargar(ultimoTexto);});
+ }finally{enviarBtn.disabled=false;}
+});
+document.getElementById('copiaBtn').addEventListener('click',()=>descargar(ultimoTexto));
+updateProgress();
+</script>
+</body>
+</html>
