@@ -123,7 +123,7 @@ nav a{text-decoration:none;color:var(--ink)}nav a:hover{color:var(--gold-dark)}
 .rev{background:var(--beige);padding:96px 0}
 .rev .eyebrow{color:var(--gold-dark)}
 .rev .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:22px;margin-top:36px}
-.rev .q{background:var(--white);border-radius:22px;padding:30px;min-height:170px;border:2px dashed var(--gold);color:var(--muted);display:flex;align-items:center;justify-content:center;text-align:center}
+.rev .q{background:var(--white);border-radius:22px;padding:30px;margin:0;color:var(--ink);display:flex;flex-direction:column;gap:14px;border-bottom:5px solid var(--gold);box-shadow:0 10px 30px rgba(30,59,47,.08)}.rev .q .st{color:var(--gold-dark);letter-spacing:3px;font-size:18px}.rev .q blockquote{margin:0;font-size:16px;line-height:1.65;color:var(--muted);flex:1}.rev .q figcaption{display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--muted)}.rev .q figcaption b{color:var(--green);font-size:16px}.rev .src{margin:10px 0 0;color:var(--muted)}
 /* faq */
 .faq{padding:100px 0}
 .faq .wrap{max-width:900px}.faq .eyebrow{color:var(--gold-dark)}
@@ -211,7 +211,7 @@ footer p{margin:4px 0}
   <div class="g"><img src="img/barcelona-teknon-1.jpg" alt="Escalinata y edificio del Centro Médico Teknon, Barcelona" loading="lazy"><img src="img/consulta-1.jpg" alt="Sala de espera luminosa" loading="lazy"><img src="img/barcelona-teknon-2.jpg" alt="Fuente de los jardines del Centro Médico Teknon" loading="lazy"><img src="img/consulta-2.jpg" alt="Sala de espera" loading="lazy"><img src="img/lenguaje-comunicacion-2.jpg" alt="Juguetes de madera y ositos de peluche" loading="lazy"></div></div></section>
 
 <section id="opinions" class="rev"><div class="wrap"><span class="eyebrow" data-t="reEy"></span><h2 class="h2" style="color:var(--green)" data-t="reT"></h2>
-  <div class="g"><div class="q" data-t="reN"></div><div class="q" data-t="reN"></div><div class="q" data-t="reN"></div></div></div></section>
+  <p class="src" data-t="reSrc"></p><div class="g"><figure class="q"><div class="st" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>Ariadna ha sido un encanto con mi hija, la está tratando con muchísimo cariño y paciencia. Se nota que le gusta su trabajo y que tiene mucha mano con los niños. Mi hija sale feliz de la consulta y con ganas de hacer los ejercicios. Yo agradezco también lo bien que te explica el problema para entenderlo y ver cómo corregirlo. ¡Mil gracias!</blockquote><figcaption><b>Sandra</b><span>29/10/2025 · Doctoralia</span></figcaption></figure><figure class="q"><div class="st" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>Poder comptar amb l’Ariadna Vílchez és una sort. És una professional impecable, molt treballadora i amb una implicació que es nota en cada sessió. Però el que més agraeixo és la seva empatia i proximitat; té una sensibilitat especial per entendre el que necessites més enllà de les paraules. M’està ajudant a recuperar la veu amb una paciència infinita. Gràcies, Ariadna, per la teva generositat i per ser pura llum en aquest camí.</blockquote><figcaption><b>Salazar Martínez</b><span>24/01/2026 · Doctoralia</span></figcaption></figure><figure class="q"><div class="st" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>Es una grandísima profesional. Nos ayudó mucho con nuestro hijo. Para nosotros ha sido un ángel caído del cielo. Tengo mucho que agradecerle. Aparte de profesional tiene empatía y corazón con sus pacientes. Es una gran persona.</blockquote><figcaption><b>Laura</b><span>19/01/2026 · Doctoralia</span></figcaption></figure><figure class="q"><div class="st" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>Tuvimos la primera visita de nuestro hijo con Ariadna y la verdad que salimos muy contentos. Profesional, con ganas de trabajar y se nota que le gusta su trabajo. Con el niño interactuó desde el primer momento, se lo hizo suyo, se interesó por su historia, nos explicó claramente todo. Y lo más importante es que el niño se sentía cómodo con ella.</blockquote><figcaption><b>A.R</b><span>25/01/2026 · Doctoralia</span></figcaption></figure><figure class="q"><div class="st" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>Ariadna es una profesional excelente, estoy muy contenta de haber acudido a ella, las explicaciones que da y su dedicación son admirables y te da plena confianza para solucionar el motivo de la consulta.</blockquote><figcaption><b>Nuria H.D</b><span>05/11/2025 · Doctoralia</span></figcaption></figure><figure class="q"><div class="st" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>Muy buena experiencia, el tratamiento me fue muy bien y siempre me sentí acompañada con explicaciones claras y cercanas.</blockquote><figcaption><b>Maria</b><span>03/05/2026 · Doctoralia</span></figcaption></figure></div></div></section>
 
 <section id="faq" class="faq"><div class="wrap"><span class="eyebrow" data-t="faqEy"></span><h2 class="h2" style="color:var(--green);margin:10px 0 30px" data-t="faqEy"></h2><div id="faq"></div></div></section>
 
@@ -337,7 +337,7 @@ const CONTENT = [
   "gaT": "La consulta",
   "reEy": "Opiniones",
   "reT": "Lo que dicen los pacientes.",
-  "reN": "[Espacio reservado: aquí irán opiniones reales de pacientes]",
+  "reSrc": "Opiniones de pacientes publicadas en Doctoralia.",
   "faqEy": "Preguntas frecuentes",
   "faq": [
    {
@@ -536,7 +536,7 @@ const CONTENT = [
   "gaT": "La consulta",
   "reEy": "Opinions",
   "reT": "El que diuen els pacients.",
-  "reN": "[Espai reservat: aquí aniran opinions reals de pacients]",
+  "reSrc": "Opinions de pacients publicades a Doctoralia.",
   "faqEy": "Preguntes freqüents",
   "faq": [
    {
@@ -735,7 +735,7 @@ const CONTENT = [
   "gaT": "The clinic",
   "reEy": "Reviews",
   "reT": "What patients say.",
-  "reN": "[Reserved space: real patient reviews will go here]",
+  "reSrc": "Patient reviews published on Doctoralia (shown in their original language).",
   "faqEy": "Frequently asked questions",
   "faq": [
    {
