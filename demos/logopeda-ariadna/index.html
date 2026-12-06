@@ -152,12 +152,13 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-col
 .ok{display:none;background:var(--beige);border-radius:14px;padding:16px;color:var(--green);font-weight:500}
 footer{background:var(--green);color:#CFDDD4;padding:34px 0;text-align:center;font-size:14px}
 footer p{margin:4px 0}
-@media (max-width:760px){.wrap{padding:0 22px}nav a:not(.btn){display:none}.hero .in{padding-top:64px}.about .ph img{height:460px}}
+.burger{display:none;background:none;border:1px solid var(--beige-2);border-radius:10px;width:44px;height:44px;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0}.burger span{display:block;width:20px;height:2px;background:var(--ink);transition:transform .25s,opacity .25s}header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}header.open .burger span:nth-child(2){opacity:0}header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:760px){.wrap{padding:0 22px}nav a:not(.btn){display:none}.burger{display:flex}header.open nav{flex-direction:column;align-items:flex-start;width:100%;gap:2px;padding:6px 0 10px}header.open nav a:not(.btn){display:block;padding:9px 0;font-size:17px;width:100%;border-bottom:1px solid var(--beige-2)}header.open nav .btn{margin-top:10px}.hero .in{padding-top:64px}.about .ph img{height:460px}}
 </style>
 </head>
 <body id="top">
 <div class="top"><div class="wrap"><span data-t="top"></span><div class="lang" id="lang"></div><a href="https://wa.me/34694219858" style="text-decoration:none;font-weight:700">WhatsApp · +34 694 219 858</a></div></div>
-<header><div class="wrap"><a class="brand" href="#top">Ariadna Vilchez Gassó</a><nav id="nav"></nav></div></header>
+<header><div class="wrap"><a class="brand" href="#top">Ariadna Vilchez Gassó</a><button class="burger" type="button" aria-label="Menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button><nav id="nav"></nav></div></header>
 
 <section class="hero" aria-label="Inicio">
   <div id="heroImgs"></div><div class="shade"></div>
@@ -871,6 +872,7 @@ function next(){cur=(cur+1)%CONTENT[li].services.length;paint()}
 function setLang(i){li=i;cur=0;render()}
 $('form').addEventListener('submit',e=>{e.preventDefault();$('ok').style.display='block'});
 render();timer=setInterval(next,6500);
+(function(){const h=document.querySelector('header'),b=h.querySelector('.burger');b.addEventListener('click',()=>{const o=h.classList.toggle('open');b.setAttribute('aria-expanded',o)});$('nav').addEventListener('click',e=>{if(e.target.closest('a')){h.classList.remove('open');b.setAttribute('aria-expanded',false)}})})();
 </script>
 </body>
 </html>
