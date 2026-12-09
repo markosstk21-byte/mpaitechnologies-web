@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autodiagnóstico gratis: ¿tu proceso necesita IA? | MPAI-Technologies</title>
+<meta name="description" content="Siete preguntas sobre un proceso de tu negocio y te digo si encaja una automatización sin IA, un paso con modelo, un agente con documentos… o si no compensa. Gratis y sin registro para ver el resultado.">
+<link rel="canonical" href="https://mpaitechnologies.es/diagnostico/">
+<link rel="icon" type="image/png" href="../img/logo-320.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="MPAI-Technologies">
+<meta property="og:title" content="¿Tu proceso necesita IA, una automatización… o nada?">
+<meta property="og:description" content="Autodiagnóstico gratuito de siete preguntas para pymes y despachos.">
+<meta property="og:url" content="https://mpaitechnologies.es/diagnostico/"><meta property="og:image" content="https://mpaitechnologies.es/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Autodiagnóstico gratuito de siete preguntas para pymes españolas. Dices qué proceso te quita tiempo y te indica si conviene una automatización sin IA, un paso con modelo, un agente con documentos o directamente no automatizar. Fondo azul marino oscuro con acento azul eléctrico y dorado; incluye escalera de seis peldaños y cálculo orientativo de horas al año.">
+<style>
+@font-face{font-family:"Archivo";src:url("../fuentes/archivo.woff2") format("woff2-variations"),url("../fuentes/archivo.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+/* VOICE: técnico cercano que dice "esto no te hace falta" cuando es verdad.
+   IDEA: cuestionario de ficha técnica; la escalera de valor de MPAI es el resultado.
+   PICTURE: la escalera de seis peldaños, con el peldaño recomendado iluminado.
+   COLOUR and TYPE: azul marino #0a1930, azul eléctrico, dorado fino; pila de sistema.
+   LAYOUT: móvil en una columna; desde 1024 px promesa y escalera a la izquierda, cuestionario a la derecha. */
+:root{
+  color-scheme:dark;
+  --bg:#0a1930;--bg-2:#0d1b2e;--surface:#11233f;--surface-2:#16294a;--line:#2a4166;
+  --ink:#f5f8fc;--muted:#a9b8cc;--accent:#4fa8ff;--accent-ink:#0a1930;--gold:#c9a24b;--warn:#ffb4b4;--ok:#8fe0b0;
+  --font:"Archivo",ui-sans-serif,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --fs-s:14px;--fs-m:16px;--fs-l:18px;--fs-xl:clamp(28px,6vw,46px);--fs-num:clamp(28px,7vw,40px);
+  --lh-tight:1.1;--lh-body:1.55;--fw-m:600;--fw-b:800;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;
+  --r-s:8px;--r-m:14px;--r-l:20px;--bw:1px;--bw-focus:3px;--tap:48px;--measure:64ch;--page:1160px;
+  --shadow:0 18px 40px rgba(0,0,0,.35);--dur:.2s;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:var(--s5)}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-m)/var(--lh-body) var(--font);overflow-x:clip}
+h1,h2,h3,p,ol,ul,fieldset{margin:0;padding:0;border:0}
+h1,h2,h3{line-height:var(--lh-tight);text-wrap:balance}
+a{color:var(--accent)}
+:focus-visible{outline:var(--bw-focus) solid var(--gold);outline-offset:var(--s1)}
+[tabindex="-1"]:focus{outline:none}
+.sr{position:absolute;width:var(--bw);height:var(--bw);overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.page{max-width:var(--page);margin:0 auto;padding:var(--s5) max(5vw,var(--s4)) var(--s7);display:grid;gap:var(--s6);grid-template-columns:minmax(0,1fr)}
+.brand{display:flex;gap:var(--s3);align-items:center;color:var(--muted);font-size:var(--fs-s)}
+.volver{display:inline-flex;align-items:center;gap:var(--s2);min-height:var(--tap);text-decoration:none}
+.brand b{color:var(--gold);font-weight:var(--fw-b);letter-spacing:.02em}
+h1{font-size:var(--fs-xl);font-weight:var(--fw-b);margin-top:var(--s4)}
+.lead{color:var(--muted);font-size:var(--fs-l);max-width:var(--measure);margin-top:var(--s4)}
+.pitch ul{list-style:none;display:grid;gap:var(--s2);margin-top:var(--s5);color:var(--muted)}
+.pitch li::before{content:"";display:inline-block;width:var(--s2);height:var(--s2);border-radius:99px;background:var(--gold);margin-inline-end:var(--s3)}
+.ladder{list-style:none;display:grid;gap:var(--s2);margin-top:var(--s5);counter-reset:l -1}
+.ladder li{counter-increment:l;display:flex;gap:var(--s3);align-items:center;padding:var(--s3) var(--s4);border:var(--bw) solid var(--line);border-radius:var(--r-m);background:var(--surface);color:var(--muted);transition:background var(--dur),border-color var(--dur)}
+.ladder li::before{content:counter(l);flex:none;display:grid;place-items:center;width:var(--s6);height:var(--s6);border-radius:var(--s2);background:var(--bg);color:var(--gold);font-weight:var(--fw-b)}
+.ladder li[aria-current=step]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:var(--fw-m)}
+.ladder li[aria-current=step]::before{background:var(--accent-ink);color:var(--accent)}
+.ladder small{display:block;font-weight:400}
+.card{background:var(--surface);border:var(--bw) solid var(--line);border-radius:var(--r-l);padding:clamp(var(--s4),4vw,var(--s6));box-shadow:var(--shadow)}
+.prog{display:flex;justify-content:space-between;color:var(--muted);font-size:var(--fs-s)}
+.bar{height:var(--s2);background:var(--bg);border-radius:99px;margin:var(--s2) 0 var(--s5);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transition:width var(--dur)}
+h2{font-size:clamp(22px,4.4vw,28px);font-weight:var(--fw-b)}
+.help{color:var(--muted);margin-top:var(--s2)}
+.opts{display:grid;gap:var(--s3);margin-top:var(--s5)}
+.opt{position:relative;display:flex;gap:var(--s3);align-items:flex-start;min-height:var(--tap);padding:var(--s3) var(--s4);background:var(--bg-2);border:var(--bw) solid var(--line);border-radius:var(--r-m);cursor:pointer}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt .dot{flex:none;width:var(--s5);height:var(--s5);margin-top:var(--s1);border:var(--bw-focus) solid var(--muted);border-radius:99px}
+.opt:has(input:checked){border-color:var(--accent);background:var(--surface-2)}
+.opt:has(input:checked) .dot{border-color:var(--accent);background:radial-gradient(var(--accent) 45%,transparent 50%)}
+.opt:has(input:focus-visible){outline:var(--bw-focus) solid var(--gold);outline-offset:var(--s1)}
+.fields{display:grid;gap:var(--s4);margin-top:var(--s5)}
+label.f{display:grid;gap:var(--s2);font-weight:var(--fw-m)}
+label.f span.h{color:var(--muted);font-weight:400;font-size:var(--fs-s)}
+input[type=number],input[type=text],input[type=email],input[type=tel]{width:100%;min-height:var(--tap);padding:var(--s2) var(--s4);font:inherit;color:var(--ink);background:var(--bg-2);border:var(--bw) solid var(--line);border-radius:var(--r-m)}
+.err{color:var(--warn);margin-top:var(--s3);font-weight:var(--fw-m)}
+.err:empty{display:none}
+.row{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s5)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:var(--tap);padding:var(--s2) var(--s5);font:inherit;font-weight:var(--fw-b);text-decoration:none;color:var(--accent-ink);background:var(--accent);border:var(--bw) solid var(--accent);border-radius:99px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.gold{background:var(--gold);border-color:var(--gold)}
+.verdict{display:inline-block;padding:var(--s1) var(--s3);border-radius:99px;font-size:var(--fs-s);font-weight:var(--fw-b);border:var(--bw) solid var(--gold);color:var(--gold)}
+.verdict.go{border-color:var(--ok);color:var(--ok)}
+.res h2{margin-top:var(--s3)}
+.res p{max-width:var(--measure);margin-top:var(--s3);color:var(--muted)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);margin-top:var(--s5)}
+.num{background:var(--bg-2);border-radius:var(--r-m);padding:var(--s4)}
+.num b{display:block;font-size:var(--fs-num);line-height:var(--lh-tight);color:var(--ink);font-variant-numeric:tabular-nums}
+.num span{color:var(--muted);font-size:var(--fs-s)}
+.flags{display:grid;gap:var(--s3);margin-top:var(--s5);list-style:none}
+.flags li{padding:var(--s3) var(--s4);border-inline-start:var(--s1) solid var(--gold);background:var(--bg-2);border-radius:var(--s1) var(--r-m) var(--r-m) var(--s1)}
+.small{font-size:var(--fs-s);color:var(--muted);margin-top:var(--s4)}
+.next{margin-top:var(--s6);padding-top:var(--s5);border-top:var(--bw) solid var(--line)}
+.chk{display:flex;gap:var(--s3);align-items:flex-start;font-size:var(--fs-s);color:var(--muted)}
+.chk input{flex:none;width:var(--s5);height:var(--s5);margin:0;accent-color:var(--accent)}
+.toast{position:fixed;inset:auto var(--s4) var(--s4) var(--s4);max-width:var(--measure);margin:0 auto;padding:var(--s3) var(--s4);background:var(--gold);color:var(--accent-ink);font-weight:var(--fw-b);border-radius:var(--r-m);box-shadow:var(--shadow)}
+.toast:empty{display:none}
+.capa{margin-top:var(--s4);font-size:var(--fs-s);color:var(--muted)}
+.capa summary{cursor:pointer;min-height:var(--tap);display:flex;align-items:center;color:var(--accent)}
+.capa ul{display:grid;gap:var(--s2);list-style:none;padding-bottom:var(--s2)}
+.trampa{position:absolute;inset-inline-start:-9999px}
+footer{color:var(--muted);font-size:var(--fs-s);max-width:var(--measure)}
+@media(min-width:560px){.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:700px){.fields.three{grid-template-columns:repeat(3,minmax(0,1fr))}.nums{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1024px){.page{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:var(--s8);align-items:start}.page>header,.page>footer{grid-column:1/-1}.pitch{position:sticky;top:var(--s5)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="brand"><a class="volver" href="../" aria-label="Volver a la web de MPAI-Technologies"><img src="../img/logo-320.png" width="32" height="32" alt=""><b>MPAI-Technologies</b></a><span>Herramienta gratuita · automatización e IA para pymes</span></header>
+  <section class="pitch" aria-labelledby="t">
+    <h1 id="t">¿Ese proceso necesita IA, una automatización… o nada?</h1>
+    <p class="lead">Siete preguntas sobre un proceso de tu negocio. Te digo en qué peldaño de la escalera encaja y, si no compensa, te lo digo igual. El resultado lo ves sin dejar ningún dato.</p>
+    <ol class="ladder" id="ladder" aria-label="Escalera de valor"></ol>
+  </section>
+  <main id="stage" class="card" aria-live="off"></main>
+  <footer>Orientativo: no es un presupuesto ni un ahorro garantizado. El precio de cualquier proyecto se cierra por escrito después del diagnóstico. Herramienta de Marco Pavón Cobo (MPAI-Technologies). <a href="../privacidad/">Privacidad</a> · <a href="../cookies/">Cookies</a> · <a href="../#aviso-legal">Aviso legal</a> · <a href="../">Volver a la web</a>.</footer>
+</div>
+<div id="live" class="sr" role="status" aria-live="polite"></div>
+<p id="toast" class="toast" role="status"></p>
+<script>
+{
+/* ========== Configuración (lo único que se toca al publicar) ========== */
+const CONFIG={
+  reserva:'https://calendar.app.google/FuUqrQmMr9a8dP4J6',
+  whatsapp:'34931525368',
+  correo:'info@mpaitechnologies.es',
+  privacidad:'../privacidad/',
+  /* Los datos van a la tabla "cuestionarios" de Supabase (UE, Irlanda), la misma de los cuestionarios de proyecto.
+     La clave es la publicable: está pensada para ir en el navegador y la tabla solo admite INSERT con consentimiento. */
+  supabaseUrl:'https://bmcklsizyhhsvmztnvwh.supabase.co',
+  supabaseKey:'sb_publishable_PPPSOCroA2MeXXvHUDUNPA_VK1TaOGF',
+  formulario:'diagnostico-proceso',
+  retencion:'12 meses'
+};
+/* ========== Datos ========== */
+const LEVELS=[
+  ['Diagnóstico del proceso','Siempre el primer paso'],['Automatización sin IA','Reglas fijas, datos ordenados'],
+  ['Clasificar o extraer con un modelo','Un paso puntual de IA'],['Agente con documentos (RAG)','Responde con tu información'],
+  ['Agente con acciones','Escribe en tus programas'],['Orquestador con subagentes','Solo si lo anterior no basta']];
+const STEPS=[
+  {id:'tipo',q:'¿Qué proceso te come más tiempo?',help:'Elige el que más se parezca. Si tienes varios, empieza por el peor.',two:1,opts:[
+    ['correos','Correos o formularios que llegan y hay que repartir'],['facturas','Facturas o documentos de los que hay que copiar datos'],
+    ['consultas','Preguntas repetidas de clientes: precios, plazos, requisitos'],['citas','Citas, recordatorios y avisos'],
+    ['informes','Pasar datos de un programa a otro o montar informes'],['otro','Otro proceso repetitivo']]},
+  {id:'volumen',q:'¿Cuánto tiempo se va en eso?',help:'Pon tus números, aunque sean aproximados. Los de partida son solo un ejemplo.',fields:[
+    ['personas','Personas que lo hacen','personas',1,50,1],['horas','Horas a la semana por persona','horas',0.5,40,0.5],['coste','Coste por hora','€/h',1,200,1]]},
+  {id:'entrada',q:'¿Qué llega al proceso?',opts:[['estructurado','Datos ordenados: un formulario, un Excel, campos fijos'],
+    ['libre','Texto libre o documentos: correos, PDF, facturas distintas de cada proveedor'],['consultas','Preguntas de personas que hay que contestar con información tuya']]},
+  {id:'reglas',q:'¿Las reglas para resolverlo son siempre las mismas?',opts:[['fijas','Sí: si pasa A, se hace B'],
+    ['excepciones','Casi siempre, con excepciones que decide una persona'],['criterio','No: cada caso necesita criterio profesional']]},
+  {id:'escribe',q:'¿Hay que crear o cambiar algo en otro programa?',opts:[['no','No, basta con preparar, clasificar o avisar'],
+    ['si','Sí: escribir en el CRM, la agenda o la facturación']]},
+  {id:'error',q:'¿Qué pasa si se equivoca una vez?',opts:[['leve','Se corrige después sin más'],['caro','Tiene consecuencia económica, fiscal o con un cliente']]},
+  {id:'programas',q:'¿Los programas que intervienen se pueden conectar entre sí?',opts:[['api','Sí, tienen integración o API'],
+    ['archivos','Solo exportan e importan archivos'],['nose','No lo sé']]}];
+const TEXTO={
+  0:['Criterio, no automatización','Esta decisión no la automatizaría. Sí lo que la rodea: reunir la información, preparar el expediente y avisar. La decisión se queda con la persona.'],
+  1:['Automatización sin IA','Las reglas son fijas y los datos llegan ordenados: un flujo clásico lo resuelve más barato, más rápido y sin respuestas inventadas. Meter un modelo aquí sería vender de más.'],
+  2:['Un paso con modelo dentro de un flujo normal','Hay texto libre o documentos, pero las reglas se mantienen. La IA entra solo en un paso (leer y etiquetar, extraer campos) y el resto sigue siendo un flujo con la salida validada.'],
+  3:['Agente con documentos (RAG)','Son preguntas repetidas que se contestan con información tuya. El agente busca el fragmento exacto, cita de dónde lo saca y, si no lo encuentra, pasa el caso a una persona.'],
+  4:['Agente con acciones','Además de responder hay que escribir en tus programas. Es el escalón con más riesgo: límites, validación y revisión humana antes de tocar datos reales. Antes de plantearlo conviene comprobar que el escalón anterior no basta.']};
+const SEMANAS=47; /* mismo cálculo que la calculadora de la web: horas × personas × 47 semanas laborables */
+/* ========== Estado ========== */
+const S={step:0,view:'quiz',a:{personas:2,horas:5,coste:20},err:'',lead:{}};
+/* ========== Dominio (funciones puras, sin DOM) ========== */
+function numeros(a){const sem=a.personas*a.horas,anual=sem*SEMANAS;return{sem,anual,coste:anual*a.coste}}
+function recomendar(a){
+  const n=numeros(a),flags=[];let nivel,tono='go',titulo;
+  if(a.reglas==='criterio'){nivel=0;tono='review'}
+  else if(a.entrada==='consultas')nivel=a.escribe==='si'?4:3;
+  else if(a.entrada==='libre')nivel=2;else nivel=1;
+  if(nivel===1&&a.escribe==='si'&&a.reglas==='excepciones')flags.push('Las excepciones las decide una persona: el flujo las aparta y te las pasa, no las resuelve solo.');
+  if(a.reglas==='excepciones'&&nivel!==0)flags.push('Hay excepciones: el sistema debe saber cuándo parar y pasar el caso a una persona.');
+  if(a.entrada==='libre'&&a.escribe==='si')flags.push('El modelo solo propone; el flujo valida la salida antes de escribir en tus programas.');
+  if(a.error==='caro')flags.push('Un fallo tiene consecuencias: una persona revisa lo importante antes de que salga o se registre.');
+  if(a.programas==='archivos')flags.push('Sin conexión directa, solo con exportaciones: es más frágil y suele encarecer el proyecto.');
+  if(a.programas==='nose')flags.push('Falta saber si los programas se pueden conectar. Se comprueba en el diagnóstico, antes de dar precio.');
+  if(['correos','facturas','consultas','citas'].includes(a.tipo))flags.push('Si el proceso toca datos personales de tus clientes, hace falta un contrato de encargado del tratamiento (art. 28 RGPD) antes de que el sistema acceda a ellos.');
+  if(n.sem<2){tono='no';titulo='Ahora mismo, probablemente no compensa'}
+  else if(n.sem<6&&nivel>=3){tono='review';titulo='Compensa solo si empiezas por algo pequeño'}
+  const [t0,txt]=TEXTO[nivel];
+  return{nivel,tono,titulo:titulo||t0,texto:txt,flags,n,lblNivel:LEVELS[nivel][0]};
+}
+function resumen(a,r){
+  const o=STEPS[0].opts.find(x=>x[0]===a.tipo);
+  return ['Autodiagnóstico de proceso — MPAI-Technologies','Proceso: '+(o?o[1]:'—'),
+    `Tiempo: ${a.personas} persona(s) × ${a.horas} h/semana → ${fmt(r.n.anual)} h/año (≈ ${fmt(r.n.coste)} € a ${a.coste} €/h)`,
+    'Resultado: '+r.titulo+(r.nivel>0?` (peldaño ${r.nivel}: ${r.lblNivel})`:''),
+    ...r.flags.map(f=>'· '+f),'Quiero comentarlo en una llamada de 20 minutos.'].join('\n');
+}
+function validar(i,a){
+  const s=STEPS[i];
+  if(s.opts)return a[s.id]?'':'Elige una opción para continuar.';
+  for(const [k,nom,u,min,max] of s.fields){const v=a[k];
+    if(v===''||v==null||Number.isNaN(Number(v)))return `Falta ${nom.toLowerCase()}.`;
+    if(Number(v)<min||Number(v)>max)return `${nom}: escribe un valor entre ${min} y ${max} ${u}.`;
+    if(k==='personas'&&!Number.isInteger(Number(v)))return 'Personas: escribe un número entero.';}
+  return '';
+}
+function validarLead(l){
+  if(!l.nombre||l.nombre.trim().length<2)return 'Falta tu nombre.';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(l.email||''))return 'El correo no parece válido: revisa que lleve @ y dominio.';
+  if(l.tel&&!/^[+\d][\d\s]{8,16}$/.test(l.tel))return 'El teléfono debe tener entre 9 y 15 cifras.';
+  if(!l.ok)return 'Para enviarte el resultado necesito que marques la casilla de consentimiento.';
+  return '';
+}
+const fmt=n=>Math.round(n).toLocaleString('es-ES');
+/* ========== Utilidades de DOM ========== */
+function h(tag,attrs,...kids){const e=document.createElement(tag);
+  for(const [k,v] of Object.entries(attrs||{})){if(v===false||v==null)continue;e.setAttribute(k,v===true?'':v)}
+  for(const k of kids.flat())if(k!=null&&k!==false)e.append(k.nodeType?k:document.createTextNode(k));return e}
+const $=id=>document.getElementById(id);
+function anunciar(t){$('live').textContent='';requestAnimationFrame(()=>{$('live').textContent=t})}
+let tt;function aviso(t){const e=$('toast');e.textContent=t;clearTimeout(tt);tt=setTimeout(()=>{e.textContent=''},3500)}
+/* ========== Vistas ========== */
+function pintarEscalera(nivel){
+  const ol=$('ladder');ol.replaceChildren(...LEVELS.map((l,i)=>h('li',{'aria-current':i===nivel?'step':false},h('span',null,l[0],h('small',null,l[1])))));
+}
+function vistaPregunta(){
+  const s=STEPS[S.step],n=STEPS.length;
+  const cabecera=[h('div',{class:'prog'},h('span',null,`Pregunta ${S.step+1} de ${n}`),h('span',null,'2 minutos')),
+    h('div',{class:'bar','aria-hidden':'true'},h('i',{style:`width:${((S.step+1)/n)*100}%`})),
+    h('h2',{id:'q',tabindex:'-1'},s.q),s.help&&h('p',{class:'help'},s.help)];
+  let cuerpo;
+  if(s.opts){cuerpo=h('fieldset',{class:'opts'+(s.two?' two':''),'aria-labelledby':'q'},s.opts.map(([v,t])=>
+    h('label',{class:'opt'},h('input',{type:'radio',name:s.id,value:v,'data-field':s.id,checked:S.a[s.id]===v}),h('span',{class:'dot','aria-hidden':'true'}),h('span',null,t))));}
+  else{cuerpo=h('div',{class:'fields three'},s.fields.map(([k,nom,u,min,max,st])=>
+    h('label',{class:'f'},nom,h('input',{type:'number',inputmode:'decimal','data-field':k,value:S.a[k],min,max,step:st}),h('span',{class:'h'},'Unidad: '+u))));}
+  return[...cabecera,cuerpo,h('p',{class:'err',role:'alert'},S.err),
+    h('div',{class:'row'},S.step>0&&h('button',{class:'btn alt',type:'button','data-action':'back'},'Atrás'),
+      h('button',{class:'btn',type:'button','data-action':'next'},S.step===n-1?'Ver el resultado':'Siguiente'))];
+}
+function vistaResultado(){
+  const r=recomendar(S.a);pintarEscalera(r.nivel);
+  const etiqueta={go:'Encaja',review:'Con matices',no:'Sin prisa'}[r.tono];
+  return[h('div',{class:'res'},h('span',{class:'verdict '+(r.tono==='go'?'go':'')},etiqueta),
+    h('h2',{id:S.view==='sent'?false:'q',tabindex:'-1'},r.titulo),
+    h('p',null,r.tono==='no'?`Son ${fmt(r.n.sem)} h a la semana en total: lo normal es que montar algo cueste más de lo que devuelve. Si cambia el volumen, vuelve a probar. Si algún día compensa, el peldaño sería: ${r.lblNivel}.`:r.texto)),
+    h('div',{class:'nums'},
+      h('div',{class:'num'},h('b',null,fmt(r.n.sem)),h('span',null,'horas a la semana')),
+      h('div',{class:'num'},h('b',null,fmt(r.n.anual)),h('span',null,'horas al año')),
+      h('div',{class:'num'},h('b',null,fmt(r.n.coste)+' €'),h('span',null,'en tiempo, con tus números')),
+      h('div',{class:'num'},h('b',null,r.nivel>0?String(r.nivel):'—'),h('span',null,'peldaño de la escalera'))),
+    h('p',{class:'small'},`Cálculo: personas × horas × ${SEMANAS} semanas laborables × coste por hora. Es el tiempo que hoy se dedica, no lo que se ahorraría: eso depende del proceso y se mide en el diagnóstico.`),
+    r.flags.length?h('ul',{class:'flags'},r.flags.map(f=>h('li',null,f))):null,
+    vistaSiguiente(r)];
+}
+function vistaSiguiente(r){
+  const txt=resumen(S.a,r),wa=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(txt)}`;
+  const acciones=h('div',{class:'row'},h('a',{class:'btn gold',href:CONFIG.reserva,target:'_blank',rel:'noopener'},'Reservar llamada — 20 min, gratis'),
+    h('a',{class:'btn alt',href:wa,target:'_blank',rel:'noopener'},'Enviar el resumen por WhatsApp'),
+    h('button',{class:'btn alt',type:'button','data-action':'copy'},'Copiar resumen'),
+    h('button',{class:'btn alt',type:'button','data-action':'restart'},'Probar otro proceso'));
+  const base=[h('h3',null,'Siguiente paso: hablarlo 20 minutos'),h('p',{class:'help'},'En la llamada miro tu proceso real y te digo si merece la pena. Si no, te lo digo ahí mismo.')];
+  if(!CONFIG.supabaseUrl)return h('div',{class:'next'},...base,acciones,h('p',{class:'small'},`Esta herramienta no guarda ni envía ningún dato por su cuenta. También puedes escribir a ${CONFIG.correo}.`));
+  if(S.view==='sent')return h('div',{class:'next'},h('h3',{id:'q',tabindex:'-1'},'Recibido'),h('p',{class:'help'},'Te llegará un correo con el resultado. Si no lo ves en unos minutos, mira en spam. Si prefieres no esperar, reserva la llamada directamente.'),acciones);
+  const capa=h('details',{class:'capa'},h('summary',null,'Información básica sobre protección de datos'),
+    h('ul',null,h('li',null,h('b',null,'Responsable: '),'Marco Pavón Cobo (MPAI-Technologies), NIF 46717689C, C/ Mirador 8, 08105 Sant Fost de Campsentelles (Barcelona). Contacto: '+CONFIG.correo+'.'),
+      h('li',null,h('b',null,'Finalidad: '),'enviarte este resultado por correo y contactar contigo para proponerte una llamada sobre tu proceso. No se usan tus datos para otra publicidad.'),
+      h('li',null,h('b',null,'Base jurídica: '),'tu consentimiento (art. 6.1.a RGPD), que puedes retirar cuando quieras.'),
+      h('li',null,h('b',null,'Destinatarios: '),'solo los proveedores que lo hacen posible (base de datos en la UE y envío de correo), como indica la política de privacidad. No se ceden a terceros ni hay decisiones automatizadas.'),
+      h('li',null,h('b',null,'Conservación: '),'hasta '+CONFIG.retencion+' desde el último contacto, y después se borran.'),
+      h('li',null,h('b',null,'Derechos: '),'acceso, rectificación, supresión, limitación, portabilidad y oposición escribiendo al correo anterior. Puedes reclamar ante la AEPD (aepd.es).')));
+  const f=(k,nom,tipo,ph)=>h('label',{class:'f'},nom,h('input',{type:tipo,'data-lead':k,value:S.lead[k]||'',autocomplete:ph}));
+  return h('form',{class:'next','data-form':'lead',novalidate:true},...base,
+    h('div',{class:'fields'},h('div',{class:'trampa','aria-hidden':'true'},h('label',null,'No rellenes este campo',h('input',{type:'text',tabindex:'-1',autocomplete:'off','data-lead':'web'}))),f('nombre','Nombre','text','name'),f('empresa','Empresa (opcional)','text','organization'),f('email','Correo','email','email'),f('tel','Teléfono (opcional)','tel','tel')),
+    capa,
+    h('label',{class:'chk',style:'margin-top:var(--s4)'},h('input',{type:'checkbox','data-lead':'ok',checked:!!S.lead.ok}),
+      h('span',null,'Acepto que Marco Pavón Cobo (MPAI-Technologies) use mi nombre y mi correo para enviarme este resultado y contactar conmigo sobre una llamada. Más información en la ',h('a',{href:CONFIG.privacidad,target:'_blank',rel:'noopener'},'política de privacidad'),'.')),
+    h('p',{class:'err',role:'alert'},S.err),
+    h('div',{class:'row'},h('button',{class:'btn',type:'submit'},'Enviarme el resultado'),h('a',{class:'btn gold',href:CONFIG.reserva,target:'_blank',rel:'noopener'},'Reservar llamada directamente')));
+}
+function render(foco=true){
+  const st=$('stage');
+  if(S.view==='quiz'){pintarEscalera(-1);st.replaceChildren(...vistaPregunta())}
+  else st.replaceChildren(...vistaResultado());
+  if(foco){const q=$('q');if(q){q.focus({preventScroll:false});anunciar(S.view==='quiz'?`Pregunta ${S.step+1} de ${STEPS.length}. ${q.textContent}`:'Resultado: '+q.textContent)}}
+}
+/* ========== Eventos ========== */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-action]');if(!b)return;const a=b.dataset.action;
+  if(a==='next'){const m=validar(S.step,S.a);S.err=m;if(m){render(false);$('stage').querySelector('.err').focus?.();return}
+    if(S.step===STEPS.length-1)S.view='result';else S.step++;render()}
+  if(a==='back'){S.err='';S.step=Math.max(0,S.step-1);render()}
+  if(a==='restart'){S.step=0;S.view='quiz';S.err='';render()}
+  if(a==='copy'){const t=resumen(S.a,recomendar(S.a));
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>aviso('Resumen copiado'),()=>aviso('No se pudo copiar. Selecciona el texto a mano.'))}
+});
+document.addEventListener('input',e=>{
+  const k=e.target.dataset;
+  if(k.field){const s=STEPS[S.step];S.a[k.field]=s.fields?e.target.value:e.target.value;if(S.err){S.err='';const er=$('stage').querySelector('.err');if(er)er.textContent=''}}
+  if(k.lead){S.lead[k.lead]=e.target.type==='checkbox'?e.target.checked:e.target.value}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&S.view==='quiz'&&e.target.matches('input[type=number]')){e.preventDefault();document.querySelector('[data-action=next]').click()}});
+document.addEventListener('submit',async e=>{
+  if(e.target.dataset.form!=='lead')return;e.preventDefault();
+  if(S.lead.web){S.view='sent';render();return} /* trampa antispam: un robot rellena el campo oculto */
+  const m=validarLead(S.lead);S.err=m;if(m){render(false);return}
+  const r=recomendar(S.a),o=STEPS[0].opts.find(x=>x[0]===S.a.tipo),q=new URLSearchParams(location.search);
+  const origen=['utm_source','utm_medium','utm_campaign'].map(k=>q.get(k)).filter(Boolean).join(' / ')||'directo';
+  const respuestas={'Resultado':r.titulo,'Peldaño de la escalera':r.nivel>0?`${r.nivel} · ${r.lblNivel}`:'Sin peldaño: decisión que se queda con una persona',
+    'Proceso':o?o[1]:'','Personas':S.a.personas,'Horas por persona y semana':S.a.horas,'Coste por hora (€)':S.a.coste,
+    'Horas al año':Math.round(r.n.anual),'Coste anual en tiempo (€)':Math.round(r.n.coste),'Avisos':r.flags.join(' · ')||'—',
+    'Empresa':S.lead.empresa||'—','Teléfono':S.lead.tel||'—','Origen':origen,'Condiciones':'Orientativo; no es presupuesto'};
+  const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;
+  try{
+    const res=await fetch(CONFIG.supabaseUrl+'/rest/v1/cuestionarios',{method:'POST',
+      headers:{apikey:CONFIG.supabaseKey,Authorization:'Bearer '+CONFIG.supabaseKey,'Content-Type':'application/json',Prefer:'return=minimal'},
+      body:JSON.stringify({formulario:CONFIG.formulario,nombre:S.lead.nombre.trim(),email:S.lead.email.trim(),respuestas,consentimiento:true})});
+    if(!res.ok)throw new Error(String(res.status));
+    /* El aviso a Marco y la copia por correo los lanza el disparador de la base (cuestionarios_aviso_correo). */
+    S.view='sent';S.err='';S.lead={};render();
+  }catch(_){S.err='No se pudo enviar ahora. Reserva la llamada con el botón o escribe a '+CONFIG.correo+'.';btn.disabled=false;render(false)}
+});
+/* ========== Arranque ========== */
+render(false);
+}
+</script>
+</body>
+</html>
