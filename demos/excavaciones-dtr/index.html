@@ -142,6 +142,8 @@ section.blk{padding:84px 0}
 .tr h3{font-size:22px;font-weight:800;margin:44px 0 14px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
 .tile{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card);cursor:zoom-in;padding:0;display:block;width:100%}
+.tiles.p{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.tiles.p .tile{aspect-ratio:2/3}
 .tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
 .tile:hover img{transform:scale(1.04)}
 .lb{position:fixed;inset:0;z-index:50;background:rgba(5,8,9,.94);display:none;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
@@ -154,6 +156,13 @@ section.blk{padding:84px 0}
     <h2>Obras hechas, a la vista</h2>
     <p class="lead">Toca una foto para verla grande.</p>
 
+    <h3>Muros de piedra y escollera</h3>
+    <div class="tiles p">
+      <button class="tile" type="button"><img src="muro-a.jpg" alt="Muro de escollera de gran bloque junto a una carretera" loading="lazy"></button>
+      <button class="tile" type="button"><img src="muro-b.jpg" alt="Muros de escollera blanca junto a un viñedo" loading="lazy"></button>
+      <button class="tile" type="button"><img src="muro-c.jpg" alt="Muros de piedra en bancales junto a una calle" loading="lazy"></button>
+    </div>
+
     <h3>Excavación y rebajes</h3>
     <div class="tiles">
       <button class="tile" type="button"><img src="rebaje-maquina.jpg" alt="Excavadora verde rebajando una ladera de roca" loading="lazy"></button>
@@ -163,13 +172,6 @@ section.blk{padding:84px 0}
     <h3>Cimentación y pozos</h3>
     <div class="tiles">
       <button class="tile" type="button"><img src="pozo.jpg" alt="Excavación con un pozo circular al fondo" loading="lazy"></button>
-    </div>
-
-    <h3>Muros de piedra y escollera</h3>
-    <div class="tiles">
-      <button class="tile" type="button"><img src="muro-1.jpg" alt="Muro de escollera terminado junto a un camino" loading="lazy"></button>
-      <button class="tile" type="button"><img src="muro-2.jpg" alt="Escollera de gran bloque junto a una carretera" loading="lazy"></button>
-      <button class="tile" type="button"><img src="muro-4.jpg" alt="Muros de piedra en bancales junto a una calle" loading="lazy"></button>
     </div>
   </div>
 </section>
