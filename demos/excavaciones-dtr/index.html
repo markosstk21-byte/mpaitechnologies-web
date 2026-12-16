@@ -258,12 +258,18 @@ html{scroll-padding-top:var(--nh,62px)}
 }
 </style>
 <style>
+.ret{position:fixed;left:14px;bottom:18px;z-index:30;border:0;border-radius:999px;background:#1a2327f2;color:#fff;border:1px solid var(--ac);font:inherit;font-weight:800;font-size:15px;padding:13px 20px;cursor:pointer;box-shadow:0 10px 30px #000a;backdrop-filter:blur(8px)}
+.ret:hover{background:var(--ac);color:#032226}
+.ret[hidden]{display:none}
+.ret .lg{display:none}
+@media(min-width:761px){.ret .lg{display:inline}}
 .svc.go{cursor:pointer}
 .svc .ver{display:block;margin-top:12px;color:var(--ac);font-weight:800;font-size:14px;transition:transform .25s}
 .svc.go:hover .ver,.svc.go:focus-visible .ver{transform:translateX(5px)}
 .svc.go:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 @media(max-width:760px){.svc .ver{font-size:12px;margin-top:8px}}
 </style>
+<button type="button" class="ret" id="ret" hidden aria-label="Volver a donde estabas">↑ Volver<span class="lg"> a donde estabas</span></button>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada">
   <button class="lbx" type="button" aria-label="Cerrar visor"><b>×</b> Cerrar</button>
   <button class="lbn pv" type="button" aria-label="Foto anterior">‹</button>
@@ -650,10 +656,13 @@ section[id]{scroll-margin-top:60px}
     var ab2=fb.filter(function(b){return b.dataset.f===f})[0],fl=document.getElementById('filt');if(ab2)fl.scrollTo({left:ab2.offsetLeft-(fl.clientWidth-ab2.offsetWidth)/2,behavior:rm?'auto':'smooth'});
     if(scroll){var y=document.getElementById('filt').getBoundingClientRect().top+window.pageYOffset-((parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nh'))||62)+4);window.scrollTo({top:y,behavior:rm?'auto':'smooth'})}
   }
-  fb.forEach(function(b){b.addEventListener('click',function(){setF(b.classList.contains('on')&&b.dataset.f!=='all'?'all':b.dataset.f,true)})});
-  document.getElementById('back').addEventListener('click',function(){setF('all',true)});
+  var ret=null,rb=document.getElementById('ret');
+  function goBack(){var y=ret;ret=null;rb.hidden=true;setF('all',false);window.scrollTo({top:y,behavior:rm?'auto':'smooth'})}
+  rb.addEventListener('click',goBack);
+  fb.forEach(function(b){b.addEventListener('click',function(){ret=null;rb.hidden=true;setF(b.classList.contains('on')&&b.dataset.f!=='all'?'all':b.dataset.f,true)})});
+  document.getElementById('back').addEventListener('click',function(){if(ret!==null)goBack();else setF('all',true)});
   $('.svc.go').forEach(function(c){
-    function go(){var f=c.dataset.f;if(f==='maq'){document.getElementById('maquinaria').scrollIntoView({behavior:rm?'auto':'smooth'});return}setF(f,true)}
+    function go(){var f=c.dataset.f;if(f==='maq'){document.getElementById('maquinaria').scrollIntoView({behavior:rm?'auto':'smooth'});return}ret=window.pageYOffset;rb.hidden=false;setF(f,true)}
     c.addEventListener('click',go);c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
   });
 
