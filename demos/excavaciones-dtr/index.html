@@ -303,13 +303,14 @@ html{scroll-padding-top:var(--nh,62px)}
       <li>Martillo hidráulico</li>
       <li>Cazo, pinza y otros accesorios</li>
     </ul>
-    <p class="lead" style="margin-top:28px">La máquina en obra, haciendo de todo:</p>
+    <p class="disp"><i></i>Todas las máquinas están disponibles</p>
+    <p class="lead" style="margin-top:14px">La máquina en obra, haciendo de todo:</p>
     <div class="car">
       <button class="cbtn p" type="button" aria-label="Anterior">‹</button>
       <div class="track" id="trk" tabindex="0">
-        <figure class="slide"><img src="maquina.jpg" alt="Excavadora verde moviendo tierra en una obra" loading="lazy"><span>Movimiento de tierras</span></figure>
-        <figure class="slide"><img src="maquina-8t.jpg" alt="Miniexcavadora roja de 8 toneladas trabajando junto a un muro" loading="lazy"><span>Miniexcavadora de 8 t</span></figure>
-        <figure class="slide"><img src="hormigon.jpg" alt="Excavadora verde junto a un camión hormigonera de noche" loading="lazy"><span>Cimentación, también de noche</span></figure>
+        <figure class="slide"><img src="maquina.jpg" alt="Excavadora verde moviendo tierra en una obra" loading="lazy"><em class="av">Disponible</em><span>Movimiento de tierras</span></figure>
+        <figure class="slide"><img src="maquina-8t.jpg" alt="Miniexcavadora roja de 8 toneladas trabajando junto a un muro" loading="lazy"><em class="av">Disponible</em><span><b class="t8">8T</b> Miniexcavadora</span></figure>
+        <figure class="slide"><img src="hormigon.jpg" alt="Excavadora verde junto a un camión hormigonera de noche" loading="lazy"><em class="av">Disponible</em><span>Cimentación, también de noche</span></figure>
       </div>
       <button class="cbtn n" type="button" aria-label="Siguiente">›</button>
     </div>
@@ -705,6 +706,15 @@ section[id]{scroll-margin-top:60px}
 .hero .wrap{padding-top:max(404px,61svh);padding-bottom:40px}
 .hero h1{font-size:clamp(34px,10vw,44px)}
 }
+</style>
+<style>
+.disp{display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:#25d36622;border:1px solid #25d36688;color:#7df0a8;font-weight:800;font-size:16px;padding:10px 18px;border-radius:999px}
+.disp i{width:10px;height:10px;border-radius:50%;background:#25d366;box-shadow:0 0 0 0 #25d366aa;animation:pl 2s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 10px #25d36600}100%{box-shadow:0 0 0 0 #25d36600}}
+.slide .av{position:absolute;left:12px;top:12px;z-index:2;font-style:normal;font-weight:800;font-size:13px;color:#06240f;background:#25d366;border-radius:999px;padding:5px 12px 5px 22px}
+.slide .av::before{content:"";position:absolute;left:9px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#06240f}
+.slide .t8{background:var(--ac);color:#032226;border-radius:6px;padding:1px 8px;margin-right:4px;font-weight:900}
+@media(prefers-reduced-motion:reduce){.disp i{animation:none}}
 </style>
 </body>
 </html>
