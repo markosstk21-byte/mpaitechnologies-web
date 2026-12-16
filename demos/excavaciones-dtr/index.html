@@ -159,19 +159,34 @@ section.blk{padding:84px 0}
     <h2>Obras hechas, a la vista</h2>
     <p class="lead">Toca una foto para verla grande.</p>
 
-    <h3>Muros de piedra y escollera</h3>
+    <div class="filt" id="filt" role="tablist" aria-label="Filtrar trabajos por especialidad">
+      <button type="button" class="on" data-f="all" role="tab" aria-selected="true">Todo</button>
+      <button type="button" data-f="muros" role="tab" aria-selected="false">Muros y escolleras</button>
+      <button type="button" data-f="canal" role="tab" aria-selected="false">Canalización</button>
+      <button type="button" data-f="exca" role="tab" aria-selected="false">Excavación</button>
+      <button type="button" data-f="parc" role="tab" aria-selected="false">Parcelas y rellenos</button>
+      <button type="button" data-f="cime" role="tab" aria-selected="false">Cimentación</button>
+    </div>
+
+    <div class="grps" id="grps">
+    <section class="grp" data-g="muros" aria-label="Muros de piedra y escollera">
+      <div class="gh"><h3>Muros de piedra y escollera</h3><span class="gc"></span></div>
     <div class="tiles p">
       <button class="tile" type="button" data-cap="Escollera de gran bloque"><img src="muro-a.jpg" alt="Muro de escollera de gran bloque junto a una carretera" loading="lazy"></button>
       <button class="tile" type="button" data-cap="Escollera junto a viñedo"><img src="muro-b.jpg" alt="Muros de escollera blanca junto a un viñedo" loading="lazy"></button>
       <button class="tile" type="button" data-cap="Muros de piedra en bancales"><img src="muro-c.jpg" alt="Muros de piedra en bancales junto a una calle" loading="lazy"></button>
     </div>
+    </section>
 
-    <h3>Canalización y zanjas</h3>
+    <section class="grp" data-g="canal" aria-label="Canalización y zanjas">
+      <div class="gh"><h3>Canalización y zanjas</h3><span class="gc"></span></div>
     <div class="tiles p">
       <button class="tile" type="button" data-cap="Zanja de canalización en casco urbano"><img src="zanjas.jpg" alt="Zanja abierta para canalización en una calle de la ciudad con vallas de obra" loading="lazy"></button>
     </div>
+    </section>
 
-    <h3>Excavación y rebajes</h3>
+    <section class="grp" data-g="exca" aria-label="Excavación y rebajes">
+      <div class="gh"><h3>Excavación y rebajes</h3><span class="gc"></span></div>
     <div class="tiles">
       <button class="tile" type="button" data-cap="Rebaje de ladera"><img src="rebaje-maquina.jpg" alt="Excavadora verde rebajando una ladera de roca" loading="lazy"></button>
       <button class="tile" type="button" data-cap="Limpieza de parcela"><img src="parcela.jpg" alt="Parcela limpiada y nivelada con acopios de material al fondo" loading="lazy"></button>
@@ -179,25 +194,56 @@ section.blk{padding:84px 0}
     <div class="tiles p">
       <button class="tile" type="button" data-cap="Equipo trabajando en el fondo de la excavación"><img src="obra-fondo.jpg" alt="Trabajadores armando hierro en el fondo de una excavación, vista desde la cabina de la excavadora" loading="lazy"></button>
     </div>
+    </section>
 
-    <h3>Parcelas, rellenos y nivelado</h3>
+    <section class="grp" data-g="parc" aria-label="Parcelas, rellenos y nivelado">
+      <div class="gh"><h3>Parcelas, rellenos y nivelado</h3><span class="gc"></span></div>
     <div class="tiles p">
       <button class="tile" type="button" data-cap="Limpieza de parcela junto a nave"><img src="parcela-nave.jpg" alt="Parcela limpia junto a una nave industrial con una excavadora y un contenedor" loading="lazy"></button>
       <button class="tile" type="button" data-cap="Nivelado de terreno junto a edificio"><img src="edificio-tierras.jpg" alt="Terreno nivelado con tierra compactada junto a un edificio de hormigón" loading="lazy"></button>
       <button class="tile" type="button" data-cap="Relleno de tierras bajo la estructura"><img src="bajo-forjado.jpg" alt="Tierras extendidas bajo una estructura de hormigón" loading="lazy"></button>
     </div>
+    </section>
 
-    <h3>Cimentación y pozos</h3>
+    <section class="grp" data-g="cime" aria-label="Cimentación y pozos">
+      <div class="gh"><h3>Cimentación y pozos</h3><span class="gc"></span></div>
     <div class="tiles">
       <button class="tile" type="button" data-cap="Excavación y pozo"><img src="pozo.jpg" alt="Excavación con un pozo circular al fondo" loading="lazy"></button>
     </div>
+    </section>
+    </div>
+    <button type="button" class="back" id="back">← Ver todos los trabajos</button>
   </div>
 </section>
+<style>
+/* filtro por especialidad y grupos con su espacio */
+.filt{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;position:sticky;top:60px;z-index:15;padding:14px 0;margin:26px 0 0;background:linear-gradient(var(--bg) 70%,transparent)}
+.filt::-webkit-scrollbar{display:none}
+.filt button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit;font-weight:700;font-size:15px;padding:10px 18px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .25s;display:flex;gap:8px;align-items:center}
+.filt button:hover{border-color:var(--ac);transform:translateY(-2px)}
+.filt button.on{background:var(--ac);border-color:var(--ac);color:#032226}
+.filt button i{font-style:normal;font-size:12px;font-weight:800;background:#ffffff1c;border-radius:999px;padding:2px 8px}
+.filt button.on i{background:#03222622}
+.grps{display:flex;flex-direction:column;gap:30px;margin-top:10px}
+.grp{background:linear-gradient(180deg,#ffffff06,transparent);border:1px solid var(--line);border-radius:20px;padding:24px}
+.grp[hidden]{display:none}
+.gh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
+.tr .grp h3{margin:0}
+.gc{color:var(--mut);font-weight:700;font-size:14px}
+.grp .tiles+.tiles{margin-top:12px}
+.grps.one .grp{border-color:transparent;background:none;padding:0}
+.grps.one .tiles.p{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.grp.pop .tile{animation:pop .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--n,0)*70ms)}
+@keyframes pop{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
+@media(max-width:760px){.grp{padding:16px;border-radius:16px}.filt{top:56px}}
+@media(prefers-reduced-motion:reduce){.grp.pop .tile{animation:none}}
+</style>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada">
-  <button class="lbx" type="button" aria-label="Cerrar">×</button>
+  <button class="lbx" type="button" aria-label="Cerrar visor"><b>×</b> Cerrar</button>
   <button class="lbn pv" type="button" aria-label="Foto anterior">‹</button>
   <figure><img alt=""><figcaption></figcaption></figure>
   <button class="lbn nx" type="button" aria-label="Foto siguiente">›</button>
+  <div class="lbh">Toca fuera de la foto, pulsa Esc o desliza hacia abajo para cerrar</div>
 </div>
 
 <style>
@@ -436,6 +482,13 @@ section[id]{scroll-margin-top:60px}
 .lbx{top:14px;right:14px;width:46px;height:46px;font-size:28px;line-height:1}
 .lbn{top:50%;width:52px;height:52px;margin-top:-26px;font-size:30px;line-height:1}
 .lbn.pv{left:14px}.lbn.nx{right:14px}
+.lbx{width:auto;height:46px;border-radius:999px;padding:0 18px 0 14px;font-size:16px;display:flex;align-items:center;gap:8px;z-index:3;background:#ffffff26}
+.lbx b{font-size:26px;line-height:1;font-weight:700}
+.lbh{position:absolute;left:0;right:0;bottom:8px;text-align:center;color:#9fb0b3;font-size:13px;pointer-events:none}
+.back{display:none;margin:20px auto 0;border:1px solid var(--ac);background:transparent;color:var(--ac);font:inherit;font-weight:800;font-size:16px;padding:12px 22px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s}
+.back:hover{background:var(--ac);color:#032226}
+.grps.one~.back{display:block}
+@media(max-width:760px){.lbh{display:none}}
 .lbn:hover{transform:scale(1.08)}
 @media(max-width:760px){.lbn{top:auto;bottom:18px;margin:0;width:46px;height:46px}.lbn.pv{left:calc(50% - 60px)}.lbn.nx{right:calc(50% - 60px)}.lb img{max-height:calc(100svh - 170px)}}
 
@@ -551,19 +604,37 @@ section[id]{scroll-margin-top:60px}
     function put(){li.src=im.currentSrc||im.src;li.alt=im.alt;cp.innerHTML=cap+'<small>'+(cur+1)+' / '+tiles.length+'</small>';li.classList.remove('sw')}
     if(first||rm){put()}else{li.classList.add('sw');setTimeout(put,180)}
   }
-  function open(i){show(i,true);lb.classList.add('on');document.body.style.overflow='hidden';lb.querySelector('.lbx').focus()}
-  function close(){lb.classList.remove('on');document.body.style.overflow='';if(tiles[cur])tiles[cur].focus({preventScroll:true})}
-  tiles.forEach(function(t,i){t.addEventListener('click',function(){open(i)})});
-  lb.querySelector('.lbx').addEventListener('click',close);
+  var hs=false;
+  function open(i){show(i,true);lb.classList.add('on');document.body.style.overflow='hidden';lb.querySelector('.lbx').focus();try{history.pushState({lb:1},'');hs=true}catch(e){}}
+  function close(fromPop){if(!lb.classList.contains('on'))return;lb.classList.remove('on');document.body.style.overflow='';if(tiles[cur])tiles[cur].focus({preventScroll:true});if(hs&&fromPop!==true){hs=false;try{history.back()}catch(e){}}else hs=false}
+  window.addEventListener('popstate',function(){close(true)});
+  $('.tile').forEach(function(t){t.addEventListener('click',function(){open(tiles.indexOf(t))})});
+  /* filtro por especialidad */
+  var fb=$('#filt button'),gs=$('.grp'),gw=document.getElementById('grps');
+  gs.forEach(function(g){var n=$('.tile',g).length;g.querySelector('.gc').textContent=n+(n===1?' foto':' fotos');var b=fb.filter(function(x){return x.dataset.f===g.dataset.g})[0];if(b){var c=document.createElement('i');c.textContent=n;b.appendChild(c)}});
+  var all0=$('.tile').length,ab=fb[0];var ci=document.createElement('i');ci.textContent=all0;ab.appendChild(ci);
+  function vis(){tiles=$('.tile').filter(function(t){return !t.closest('.grp').hidden})}
+  function setF(f,scroll){
+    fb.forEach(function(b){var on=b.dataset.f===f;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+    gw.classList.toggle('one',f!=='all');
+    gs.forEach(function(g){var show=f==='all'||g.dataset.g===f;g.hidden=!show;g.classList.remove('pop');
+      if(show){var k=0;$('.tile',g).forEach(function(t){t.style.setProperty('--n',k++);t.classList.add('in');t.style.opacity=''});void g.offsetWidth;g.classList.add('pop')}});
+    vis();
+    if(scroll){var y=document.getElementById('filt').getBoundingClientRect().top+window.pageYOffset-70;window.scrollTo({top:y,behavior:rm?'auto':'smooth'})}
+  }
+  fb.forEach(function(b){b.addEventListener('click',function(){setF(b.classList.contains('on')&&b.dataset.f!=='all'?'all':b.dataset.f,true)})});
+  document.getElementById('back').addEventListener('click',function(){setF('all',true)});
+
+  lb.querySelector('.lbx').addEventListener('click',function(){close()});
   lb.querySelector('.pv').addEventListener('click',function(e){e.stopPropagation();show(cur-1)});
   lb.querySelector('.nx').addEventListener('click',function(e){e.stopPropagation();show(cur+1)});
-  lb.addEventListener('click',function(e){if(e.target===lb||e.target.tagName==='FIGURE')close()});
+  lb.addEventListener('click',function(e){if(e.target!==li&&!e.target.closest('.lbn')&&!e.target.closest('.lbx'))close()});
   document.addEventListener('keydown',function(e){
     if(!lb.classList.contains('on'))return;
     if(e.key==='Escape')close();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);
   });
-  lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
-  lb.addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50)show(cur+(d<0?1:-1))},{passive:true});
+  var ty=0;lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+  lb.addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(d)>50&&Math.abs(d)>Math.abs(dy))show(cur+(d<0?1:-1));else if(dy>80&&dy>Math.abs(d))close()},{passive:true});
 
   /* puntos del carrusel y diapositiva activa */
   var trk=document.getElementById('trk'),sl=$('.slide',trk),dots=document.createElement('div');
