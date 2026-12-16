@@ -125,18 +125,18 @@ section.blk{padding:84px 0}
     <h2>Lo que hago</h2>
     <p class="lead">Desde una zanja hasta el vaciado de un solar. Dime qué necesitas y lo valoro.</p>
     <div class="grid">
-      <div class="svc"><small>Excavación</small><h3>Zanjas</h3></div>
-      <div class="svc"><small>Excavación</small><h3>Cimentaciones y sótanos</h3></div>
-      <div class="svc"><small>Excavación</small><h3>Piscinas y depósitos</h3></div>
-      <div class="svc"><small>Excavación</small><h3>Drenajes y saneamiento</h3></div>
-      <div class="svc"><small>Excavación</small><h3>Canalizaciones</h3><em>Agua, luz, gas y fibra</em></div>
-      <div class="svc"><small>Terreno</small><h3>Movimiento de tierras y explanaciones</h3></div>
-      <div class="svc"><small>Terreno</small><h3>Preparación de parcelas y desbroce</h3></div>
-      <div class="svc"><small>Terreno</small><h3>Caminos y accesos</h3></div>
-      <div class="svc"><small>Terreno</small><h3>Muros y escolleras</h3></div>
-      <div class="svc"><small>Derribo y retirada</small><h3>Demolición y derribos</h3></div>
-      <div class="svc"><small>Derribo y retirada</small><h3>Transporte y retirada de tierras y escombros</h3></div>
-      <div class="svc"><small>Alquiler</small><h3>Máquina con operario</h3></div>
+      <div class="svc go" data-f="canal" role="button" tabindex="0"><small>Excavación</small><h3>Zanjas</h3><span class="ver">Ver fotos →</span></div>
+      <div class="svc go" data-f="cime" role="button" tabindex="0"><small>Excavación</small><h3>Cimentaciones y sótanos</h3><span class="ver">Ver fotos →</span></div>
+      <div class="svc go" data-f="cime" role="button" tabindex="0"><small>Excavación</small><h3>Piscinas y depósitos</h3><span class="ver">Ver fotos →</span></div>
+      <div class="svc go" data-f="canal" role="button" tabindex="0"><small>Excavación</small><h3>Drenajes y saneamiento</h3><span class="ver">Ver fotos →</span></div>
+      <div class="svc go" data-f="canal" role="button" tabindex="0"><small>Excavación</small><h3>Canalizaciones</h3><em>Agua, luz, gas y fibra</em><span class="ver">Ver fotos →</span></div>
+      <div class="svc go" data-f="exca" role="button" tabindex="0"><small>Terreno</small><h3>Movimiento de tierras y explanaciones</h3><span class="ver">Ver fotos →</span></div>
+      <div class="svc go" data-f="parc" role="button" tabindex="0"><small>Terreno</small><h3>Preparación de parcelas y desbroce</h3><span class="ver">Ver fotos →</span></div>
+      <div class="svc go" data-f="parc" role="button" tabindex="0"><small>Terreno</small><h3>Caminos y accesos</h3><span class="ver">Ver fotos →</span></div>
+      <div class="svc go" data-f="muros" role="button" tabindex="0"><small>Terreno</small><h3>Muros y escolleras</h3><span class="ver">Ver fotos →</span></div>
+      <div class="svc go" data-f="exca" role="button" tabindex="0"><small>Derribo y retirada</small><h3>Demolición y derribos</h3><span class="ver">Ver fotos →</span></div>
+      <div class="svc go" data-f="parc" role="button" tabindex="0"><small>Derribo y retirada</small><h3>Transporte y retirada de tierras y escombros</h3><span class="ver">Ver fotos →</span></div>
+      <div class="svc go" data-f="maq" role="button" tabindex="0"><small>Alquiler</small><h3>Máquina con operario</h3><span class="ver">Ver la máquina →</span></div>
     </div>
   </div>
 </section>
@@ -237,6 +237,32 @@ section.blk{padding:84px 0}
 @keyframes pop{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
 @media(max-width:760px){.grp{padding:16px;border-radius:16px}.filt{top:56px}}
 @media(prefers-reduced-motion:reduce){.grp.pop .tile{animation:none}}
+</style>
+<style>
+/* móvil: menú con enlaces y servicios compactos */
+html{scroll-padding-top:var(--nh,62px)}
+.filt{top:var(--nh,60px)!important}
+@media(max-width:760px){
+.nav .wrap{flex-wrap:wrap;height:auto!important;padding-top:8px;padding-bottom:0;row-gap:4px}
+.nav ul{display:flex!important;order:3;flex:0 0 100%;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 0 8px}
+.nav ul::-webkit-scrollbar{display:none}
+.nav li{flex:none}
+.nav li a{display:block;padding:7px 13px;border:1px solid var(--line);border-radius:999px;font-size:14px;background:var(--card)}
+.nav li a::after{display:none}
+.nav li a.on{background:var(--ac);border-color:var(--ac);color:#032226}
+.grid{grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.svc{padding:14px}
+.svc h3{font-size:16px;margin-top:6px;line-height:1.2}
+.svc small{font-size:10px}
+.svc em{font-size:13px;margin-top:4px}
+}
+</style>
+<style>
+.svc.go{cursor:pointer}
+.svc .ver{display:block;margin-top:12px;color:var(--ac);font-weight:800;font-size:14px;transition:transform .25s}
+.svc.go:hover .ver,.svc.go:focus-visible .ver{transform:translateX(5px)}
+.svc.go:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media(max-width:760px){.svc .ver{font-size:12px;margin-top:8px}}
 </style>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada">
   <button class="lbx" type="button" aria-label="Cerrar visor"><b>×</b> Cerrar</button>
@@ -585,6 +611,7 @@ section[id]{scroll-margin-top:60px}
   onScroll();
 
   /* sección activa en el menú */
+  var nv=document.getElementById('nav');function nh(){document.documentElement.style.setProperty('--nh',nv.offsetHeight+'px')}nh();window.addEventListener('resize',nh);window.addEventListener('scroll',nh,{passive:true});
   var links=$('.nav li a'),secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
   if('IntersectionObserver' in window){
     var so=new IntersectionObserver(function(en){en.forEach(function(x){
@@ -620,10 +647,15 @@ section[id]{scroll-margin-top:60px}
     gs.forEach(function(g){var show=f==='all'||g.dataset.g===f;g.hidden=!show;g.classList.remove('pop');
       if(show){var k=0;$('.tile',g).forEach(function(t){t.style.setProperty('--n',k++);t.classList.add('in');t.style.opacity=''});void g.offsetWidth;g.classList.add('pop')}});
     vis();
-    if(scroll){var y=document.getElementById('filt').getBoundingClientRect().top+window.pageYOffset-70;window.scrollTo({top:y,behavior:rm?'auto':'smooth'})}
+    var ab2=fb.filter(function(b){return b.dataset.f===f})[0],fl=document.getElementById('filt');if(ab2)fl.scrollTo({left:ab2.offsetLeft-(fl.clientWidth-ab2.offsetWidth)/2,behavior:rm?'auto':'smooth'});
+    if(scroll){var y=document.getElementById('filt').getBoundingClientRect().top+window.pageYOffset-((parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nh'))||62)+4);window.scrollTo({top:y,behavior:rm?'auto':'smooth'})}
   }
   fb.forEach(function(b){b.addEventListener('click',function(){setF(b.classList.contains('on')&&b.dataset.f!=='all'?'all':b.dataset.f,true)})});
   document.getElementById('back').addEventListener('click',function(){setF('all',true)});
+  $('.svc.go').forEach(function(c){
+    function go(){var f=c.dataset.f;if(f==='maq'){document.getElementById('maquinaria').scrollIntoView({behavior:rm?'auto':'smooth'});return}setF(f,true)}
+    c.addEventListener('click',go);c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+  });
 
   lb.querySelector('.lbx').addEventListener('click',function(){close()});
   lb.querySelector('.pv').addEventListener('click',function(e){e.stopPropagation();show(cur-1)});
