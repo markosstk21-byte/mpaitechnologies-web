@@ -134,25 +134,31 @@ function bloqueColaboracion() {
 }
 
 export function montarCreaciones(contenedor) {
+  const tipo = contenedor.dataset.tipo === 'web' ? 'web' : 'herramienta';
+  const esWeb = tipo === 'web';
   contenedor.textContent = '';
   const c = el('div', 'contenedor');
-  c.appendChild(el('p', 'antetitulo', 'Creaciones'));
-  c.appendChild(el('h2', 'titulo-seccion', 'Lo que he construido'));
-  c.appendChild(el('p', 'subtitulo', 'Sistemas para clientes, herramientas propias y demostraciones. Cada uno tiene su página y va rotulado como lo que es.'));
+  c.appendChild(el('p', 'antetitulo', esWeb ? 'Webs y landings' : 'Creaciones'));
+  c.appendChild(el('h2', 'titulo-seccion', esWeb ? 'Webs que he hecho' : 'Lo que estoy construyendo'));
+  c.appendChild(el('p', 'subtitulo', esWeb
+    ? 'Páginas de presentación, cartas y reservas para negocios reales. Cada una tiene su página, con lo que incluye y un enlace a la demo en vivo.'
+    : 'Herramientas propias y sistemas a medida. Cada uno tiene su página, con lo que ya funciona y lo que todavía no.'));
 
   const lista = el('ul', 'cr-lista');
-  const ordenados = [...PROYECTOS].sort((a, b) => (b.destacado ? 1 : 0) - (a.destacado ? 1 : 0) || String(b.fecha).localeCompare(String(a.fecha)));
+  const ordenados = PROYECTOS.filter((p) => (p.tipo === 'web') === esWeb).sort((a, b) => (b.destacado ? 1 : 0) - (a.destacado ? 1 : 0) || String(b.fecha).localeCompare(String(a.fecha)));
   ordenados.forEach((p) => lista.appendChild(tarjeta(p)));
 
-  const prox = el('li', 'cr-item');
-  const caja = el('div', 'cr-tarjeta cr-pronto-caja');
-  caja.appendChild(el('span', 'cr-estado cr-pronto', 'Próximamente'));
-  caja.appendChild(el('h3', 'cr-titulo', 'Lo siguiente, en camino'));
-  caja.appendChild(el('span', 'cr-sub', 'Aquí irá lo próximo que construya. Sin fechas inventadas: cuando esté, tendrá su página.'));
-  prox.appendChild(caja);
-  lista.appendChild(prox);
+  if (!esWeb) {
+    const prox = el('li', 'cr-item');
+    const caja = el('div', 'cr-tarjeta cr-pronto-caja');
+    caja.appendChild(el('span', 'cr-estado cr-pronto', 'Próximamente'));
+    caja.appendChild(el('h3', 'cr-titulo', 'Lo siguiente, en camino'));
+    caja.appendChild(el('span', 'cr-sub', 'Aquí irá lo próximo que construya. Sin fechas inventadas: cuando esté, tendrá su página.'));
+    prox.appendChild(caja);
+    lista.appendChild(prox);
+  }
   c.appendChild(lista);
-  c.appendChild(bloqueColaboracion());
+  if (!esWeb) c.appendChild(bloqueColaboracion());
   contenedor.appendChild(c);
 
   // Aparición suave (propia: no depende de app.js)
