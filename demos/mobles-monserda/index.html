@@ -308,6 +308,13 @@ section.hero{min-height:calc(100svh - var(--alto-barra) - var(--alto-cab) - 1px)
   .servicios .titulo,.visita .titulo{font-size:clamp(1.6rem,4.6svh,var(--t-xl))}
 }
 
+/* portada: deja sitio a la flecha */
+.hero .contenedor{padding-block:clamp(.75rem,3svh,var(--e-6)) 6rem}
+.hero h1{font-size:clamp(1.65rem,min(7vw,5.2svh),3.75rem);margin-bottom:clamp(.5rem,1.6svh,var(--e-3))}
+.hero p.lead{font-size:clamp(.9rem,2.2svh,var(--t-m))}
+.hero .botones{gap:clamp(.5rem,1.4svh,var(--e-2))}
+@media (max-height:700px){.bajar.inicio .bajar-t{display:none}.hero .contenedor{padding-bottom:4.5rem}}
+
 /* ============ ANIMACIÓN ============ */
 .aparece{opacity:0;transform:translateY(1.25rem);transition:opacity var(--transicion),transform var(--transicion)}
 .aparece.visto{opacity:1;transform:none}
