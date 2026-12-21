@@ -476,7 +476,6 @@ section.hero{min-height:calc(100svh - var(--alto-barra) - var(--alto-cab) - 1px)
       <h1 data-i18n-html="h_tit">Muebles para una casa <em>con vida.</em></h1>
       <p class="lead" data-i18n="h_sub">Sofás, comedores, dormitorios y todo lo que convierte un piso en tu casa. Entra, mira con calma y te ayudamos a encontrar lo tuyo.</p>
       <div class="botones">
-        <a class="boton primario" href="https://wa.me/34630860121?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20informaci%C3%B3n%20sobre%20vuestros%20muebles." target="_blank" rel="noopener" data-i18n="h_wa">Escríbenos por WhatsApp</a>
         <a class="boton secundario" href="https://www.google.com/maps/dir/?api=1&amp;destination=Mobles+Monserd%C3%A0%2C+Av.+de+Jaume+I%2C+69%2C+Mollet+del+Vall%C3%A8s" target="_blank" rel="noopener" data-i18n="h_mapa">Cómo llegar</a>
       </div>
     </div>
@@ -803,6 +802,15 @@ aplicarIdioma('ca');
   });
   window.addEventListener('scroll',pide,{passive:true});window.addEventListener('resize',pide);frame();
 })();
+
+/* ============ SUBIR A LA PORTADA (salto directo, sin pasar página a página) ============ */
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href="#inicio"]');if(!a)return;
+  e.preventDefault();
+  var h=document.documentElement,previo=h.style.scrollBehavior;
+  h.style.scrollBehavior='auto';window.scrollTo(0,0);
+  requestAnimationFrame(function(){window.scrollTo(0,0);h.style.scrollBehavior=previo});
+});
 </script>
 </body>
 </html>
