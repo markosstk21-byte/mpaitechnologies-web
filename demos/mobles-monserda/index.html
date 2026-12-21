@@ -404,6 +404,36 @@ section.hero{min-height:calc(100svh - var(--alto-barra) - var(--alto-cab) - 1px)
   .caja-foto{min-height:30rem}
   .servicios .rejilla{grid-template-columns:repeat(4,1fr)}
 }
+
+.visita .ficha{margin-top:var(--e-3)}
+.visita-mapa .botones{margin-top:var(--e-3)}
+@media (max-width:899px){
+  .visita .ficha{margin-top:.6rem}
+  .visita .ficha .opinion{display:none}
+  .visita-mapa .botones{margin-top:.5rem}
+  .visita-mapa .mapa iframe,.visita-mapa .mapa-card{height:clamp(7.5rem,20svh,12rem);min-height:0}
+  .visita-mapa .mapa-info{padding:.5rem .8rem;gap:.2rem}
+  .visita-mapa .mapa-pin{width:26px;height:26px}
+  .visita-mapa .mapa-info .boton{min-height:2.5rem;padding:.35rem .9rem;font-size:.85rem}
+}
+@media (min-width:900px){.visita .contenedor{align-items:center}.visita-mapa .mapa iframe,.visita-mapa .mapa-card{height:24rem;min-height:0}}
+
+.visita .ficha .opinion{display:none}
+.visita .ficha{grid-template-columns:1fr 1fr;gap:var(--e-3);padding:.9rem 1rem}
+.visita .contenedor>div>p{display:none}
+@media (max-width:899px){
+  .visita .ficha{gap:.6rem;padding:.6rem .7rem}
+  .visita .ficha dt,.visita .ficha dd{font-size:.8rem;line-height:1.3}
+  .visita .titulo{font-size:clamp(1.3rem,3.4svh,var(--t-xl))}
+  .visita-mapa .mapa iframe,.visita-mapa .mapa-card{height:clamp(6.5rem,19svh,11rem)}
+  .visita-mapa .mapa-info strong{font-size:1rem}
+  .visita-mapa .mapa-pin{display:none}
+  .visita .botones{margin-top:.6rem}
+}
+@media (min-width:900px){
+  .visita-mapa .mapa iframe,.visita-mapa .mapa-card{height:clamp(15rem,40svh,24rem)}
+  .visita .botones{margin-top:var(--e-3)}
+}
 </style>
 </head>
 <body>
@@ -492,18 +522,15 @@ section.hero{min-height:calc(100svh - var(--alto-barra) - var(--alto-cab) - 1px)
         <a class="boton secundario" href="tel:+34935702043" data-i18n="v_ll">Llamar</a>
         <a class="boton secundario" href="mailto:mobles@monserda.com?subject=Consulta%20desde%20la%20web" data-i18n="v_mail">Escribir un correo</a>
       </div>
-    </div>
-    <div class="ficha">
-      <dl><dt data-i18n="v_dir">Dónde</dt><dd>Av. de Jaume I, 69-73<br>08100 Mollet del Vallès (Barcelona)</dd></dl>
-      <dl><dt data-i18n="v_hor">Horario</dt><dd><span data-i18n="v_h1">Lunes a viernes</span>: 9:30–13:30 y 16:30–20:30<br><span data-i18n="v_h2">Sábado y domingo: cerrado</span></dd></dl>
-      <p class="opinion" data-i18n="v_op">4,3 sobre 5 en Google, con 37 opiniones.</p>
-    </div>
-  </div>
-</section>
 
-<section class="mapa-sec" id="mapa" aria-label="Mapa">
-  <div class="contenedor">
-    <div class="mapa" id="mapa-caja">
+      <div class="ficha">
+        <dl><dt data-i18n="v_dir">Dónde</dt><dd>Av. de Jaume I, 69-73<br>08100 Mollet del Vallès (Barcelona)</dd></dl>
+        <dl><dt data-i18n="v_hor">Horario</dt><dd><span data-i18n="v_h1">Lunes a viernes</span>: 9:30–13:30 y 16:30–20:30<br><span data-i18n="v_h2">Sábado y domingo: cerrado</span></dd></dl>
+        <p class="opinion" data-i18n="v_op">4,3 sobre 5 en Google, con 37 opiniones.</p>
+      </div>
+    </div>
+    <div class="visita-mapa">
+      <div class="mapa" id="mapa-caja">
       <div class="mapa-card">
         <svg class="mapa-dibujo" viewBox="0 0 800 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="800" height="360" class="m-fondo"/><g class="m-manzanas"><rect x="20" y="20" width="200" height="110" rx="6"/><rect x="250" y="20" width="170" height="110" rx="6"/><rect x="450" y="20" width="140" height="110" rx="6"/><rect x="620" y="20" width="160" height="110" rx="6"/><rect x="20" y="160" width="150" height="180" rx="6"/><rect x="200" y="160" width="220" height="80" rx="6"/><rect x="200" y="270" width="220" height="70" rx="6"/><rect x="620" y="160" width="160" height="180" rx="6"/></g><g class="m-calles"><path d="M0 145 H800"/><path d="M435 0 V360"/><path d="M0 255 H800"/><path d="M605 0 V360"/><path d="M185 0 V360"/><path d="M0 330 L800 60"/></g></svg>
         <div class="mapa-info">
@@ -516,8 +543,10 @@ section.hero{min-height:calc(100svh - var(--alto-barra) - var(--alto-cab) - 1px)
     <div class="botones">
       <a class="boton primario" href="https://www.google.com/maps/dir/?api=1&amp;destination=Mobles+Monserd%C3%A0%2C+Av.+de+Jaume+I%2C+69%2C+Mollet+del+Vall%C3%A8s" target="_blank" rel="noopener" data-i18n="h_mapa">Cómo llegar</a>
     </div>
+    </div>
   </div>
 </section>
+
 
 </main>
 
