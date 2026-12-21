@@ -19,6 +19,8 @@
   --c-verde-claro:#e0e6d0;
   --c-madera:#7d3d1a;
   --c-marron-oscuro:#5a2a14;
+  --alto-cab:4.25rem;
+  --alto-barra:2.75rem;
   --c-beta:#3a1709;
   --c-veta-clara:#7a3b1b;
   --madera-fondo:
@@ -92,7 +94,7 @@ section{padding-block:var(--e-5);overflow-x:clip}
 .barra a:hover{text-decoration:underline}
 .barra svg{flex:none}
 .cabecera{position:sticky;top:0;z-index:20;background:var(--c-papel);border-bottom:var(--borde);box-shadow:var(--sombra)}
-.cabecera .contenedor{display:flex;align-items:center;justify-content:space-between;min-height:5.5rem;gap:var(--e-2)}
+.cabecera .contenedor{display:flex;align-items:center;justify-content:space-between;min-height:var(--alto-cab);gap:var(--e-2)}
 .marca{white-space:nowrap;font-size:1.05rem;font-weight:700;text-transform:uppercase;letter-spacing:.02em;text-decoration:none;color:var(--c-verde)}
 .marca b{font-weight:700}
 .barra .movil{display:none}
@@ -211,7 +213,6 @@ dialog .cerrar{position:absolute;right:0;top:-3.25rem;min-width:var(--alto-toque
 /* ============ SCROLL: MOVIMIENTO ============ */
 .progreso{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--c-madera);transform-origin:left center;transform:scaleX(var(--prog,0));will-change:transform}
 .cabecera .contenedor{transition:min-height .3s}
-.cabecera.compacta .contenedor{min-height:3.6rem}
 .cabecera.compacta{box-shadow:0 4px 18px -8px rgba(43,38,33,.35)}
 .nav a.activo{border-bottom-color:var(--c-madera);color:var(--c-madera)}
 .hero-foto img{transform:translate3d(0,var(--hero-y,0px),0) scale(1.14);will-change:transform}
@@ -267,6 +268,45 @@ html.js .rv.revela.visto img{clip-path:inset(0 0 0 0)}
 /* ============ PIE ============ */
 .pie{background:var(--c-verde-2);padding-block:var(--e-4);font-size:var(--t-xs);color:var(--c-arena)}
 .pie .contenedor{display:grid;gap:var(--e-1)}
+
+
+/* ============ PÁGINAS: scroll que salta de sección en sección ============ */
+html{scroll-snap-type:y mandatory;scroll-padding-top:calc(var(--alto-cab) + 1px)}
+.barra{scroll-snap-align:start}
+section:not(.hero){scroll-snap-align:start;scroll-snap-stop:always;min-height:calc(100svh - var(--alto-cab) - 1px);display:flex;flex-direction:column;justify-content:center}
+section.hero{min-height:calc(100svh - var(--alto-barra) - var(--alto-cab) - 1px)}
+.pie{scroll-snap-align:end}
+@media (prefers-reduced-motion:reduce){html{scroll-snap-type:y proximity}}
+
+/* flecha "siguiente" y puntos de página */
+.bajar{position:fixed;left:50%;bottom:var(--e-2);transform:translateX(-50%);z-index:30;display:flex;flex-direction:column;align-items:center;gap:.15rem;min-width:2.75rem;min-height:2.75rem;padding:.3rem .8rem .15rem;border:0;border-radius:var(--r-boton);background:var(--c-papel);color:var(--c-verde);box-shadow:0 2px 12px rgba(0,0,0,.28);font:600 var(--t-xs)/1 var(--fuente);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:opacity .35s,visibility .35s}
+.bajar:hover{background:var(--c-fondo)}
+.bajar svg{display:block;width:22px;height:22px}
+.bajar.fuera{opacity:0;visibility:hidden;pointer-events:none}
+.bajar .bajar-t{display:none}
+.bajar.inicio .bajar-t{display:block}
+@media (prefers-reduced-motion:no-preference){.bajar svg{animation:rebota 1.6s ease-in-out infinite}}
+@keyframes rebota{0%,100%{transform:translateY(0)}50%{transform:translateY(.35rem)}}
+.paginas{position:fixed;right:var(--e-2);top:50%;transform:translateY(-50%);z-index:30;display:none;flex-direction:column;gap:.35rem}
+.paginas button{width:2.75rem;height:1.5rem;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:flex-end}
+.paginas button::after{content:"";width:.6rem;height:.6rem;border-radius:var(--r-arco);background:var(--c-papel);border:2px solid var(--c-verde);box-shadow:0 0 0 1px rgba(255,255,255,.7);transition:height .3s,background .3s}
+.paginas button[aria-current="true"]::after{height:1.6rem;background:var(--c-verde)}
+@media (min-width:900px){.paginas{display:flex}}
+
+/* ajuste a pantalla en ordenador: cada página cabe entera */
+@media (min-width:900px){
+  section:not(.hero){padding-block:clamp(.75rem,3svh,var(--e-4)) clamp(3.5rem,8svh,4.5rem)}
+  .slide{aspect-ratio:auto;height:clamp(12rem,calc(100svh - var(--alto-cab) - 25rem),34rem)}
+  .ambientes .cabecera-seccion{margin-bottom:clamp(.75rem,2.5svh,var(--e-3))}
+  .presentacion .titulo{font-size:clamp(1.5rem,3.9svh,var(--t-xl))}
+  .caja-texto{padding:clamp(.75rem,2svh,var(--e-4)) var(--e-3);gap:clamp(.4rem,1svh,var(--e-2))}
+  .caja-texto .texto{gap:clamp(.4rem,1svh,var(--e-2))}
+  .caja-texto .texto p{font-size:clamp(.9rem,1.95svh,var(--t-m))}
+  .datos{margin-top:clamp(.25rem,1svh,var(--e-2))}
+  .datos li{padding-top:clamp(.35rem,1svh,var(--e-2))}
+  .caja-foto{min-height:0}
+  .servicios .titulo,.visita .titulo{font-size:clamp(1.6rem,4.6svh,var(--t-xl))}
+}
 
 /* ============ ANIMACIÓN ============ */
 .aparece{opacity:0;transform:translateY(1.25rem);transition:opacity var(--transicion),transform var(--transicion)}
@@ -455,6 +495,9 @@ html.js .rv.revela.visto img{clip-path:inset(0 0 0 0)}
 <a class="flota wa" href="https://wa.me/34630860121?text=Hola%%2C%%20me%%20gustar%%C3%%ADa%%20pedir%%20informaci%%C3%%B3n%%20sobre%%20vuestros%%20muebles." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" data-i18n-aria="f_wa"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.2 14.1c-.2.6-1.300 1.200-1.800 1.200-.5.1-1.100.1-1.800-.1-.4-.1-1-.3-1.700-.6-3-1.300-4.900-4.300-5.100-4.500-.1-.2-1.200-1.600-1.200-3s.8-2.100 1-2.400c.3-.3.600-.3.800-.3h.6c.2 0 .4 0 .6.500l.8 2c.1.2.1.4 0 .5l-.4.600-.3.400c-.1.100-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.100 1 2.100 1.300 2.400 1.500.3.100.5.100.7-.1l.9-1.100c.2-.3.400-.2.700-.1l1.900.9c.3.100.5.200.5.300.1.1.1.600-.1 1.200z" fill="currentColor"/></svg></a>
 <a class="flota arriba" href="#inicio" aria-label="Volver arriba" data-i18n-aria="f_up"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
+<button type="button" class="bajar inicio" id="sig" aria-label="Siguiente sección" data-i18n-aria="f_sig"><span class="bajar-t" data-i18n="f_sig_t">Desliza</span><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<nav class="paginas" id="paginas" aria-label="Secciones"></nav>
+
 <footer class="pie">
   <div class="contenedor">
     <p>© Mobles Monserdà · Av. de Jaume I, 69-73, Mollet del Vallès</p>
@@ -486,7 +529,7 @@ var T={
   p_t2:'Tres plantas de exposición, especialistas en sofás y con muebles para todo el hogar menos la cocina. Si no lo encuentras, lo diseñamos a tu medida y te lo instalamos en casa.',
   d1a:'3 plantas',d1b:'de exposición',d2a:'A medida',d2b:'diseño personalizado',d3a:'A domicilio',d3b:'entrega e instalación',
   a_eti:'Por dentro',a_tit:'Mira, imagina, <em>siéntate.</em>',a_sub:'Un paseo por la exposición: mesas, sillas, sofás, aparadores y mucho más.',
-  a_car:'Fotos de la tienda',m_ver:'Ver mapa interactivo',m_aviso:'¿No ves el mapa?',m_aviso_a:'Ábrelo en Google Maps',f_wa:'Escribir por WhatsApp',f_up:'Volver arriba',c_ant:'Foto anterior',c_sig:'Foto siguiente',c_ir:'Ir a la foto',g1:'La exposición',g2:'Aparadores y decoración',g3:'Escritorios',g4:'Un rincón de la exposición',g5:'Estanterías',g6:'Mesas y sillas',
+  a_car:'Fotos de la tienda',m_ver:'Ver mapa interactivo',m_aviso:'¿No ves el mapa?',m_aviso_a:'Ábrelo en Google Maps',f_wa:'Escribir por WhatsApp',f_up:'Volver arriba',f_sig:'Siguiente sección',f_sig_t:'Desliza',c_ant:'Foto anterior',c_sig:'Foto siguiente',c_ir:'Ir a la foto',g1:'La exposición',g2:'Aparadores y decoración',g3:'Escritorios',g4:'Un rincón de la exposición',g5:'Estanterías',g6:'Mesas y sillas',
   g1_alt:'Sala de exposición con mesa de comedor, sillas, sillones grises y estanterías al fondo',g2_alt:'Aparador blanco con cajones de madera, espejo dorado y lámpara',g3_alt:'Escritorio negro con cajones y silla de madera y metal',g4_alt:'Rincón de la exposición con mesas de madera, sillas, estanterías y vigas vistas',g5_alt:'Estantería grande de madera rojiza con decoración',g6_alt:'Mesa de comedor de madera con sillas tapizadas',
   s_eti:'Qué hacemos',s_tit:'Todo para que tu casa <em>se sienta tuya.</em>',
   s1t:'Sofás',s1p:'Nuestra especialidad. Para elegir sentado, que es como se eligen.',
@@ -506,7 +549,7 @@ var T={
   p_t2:'Tres plantes d\u2019exposició, especialistes en sofàs i amb mobles per a tota la llar, tret de la cuina. Si no ho trobes, ho dissenyem a la teva mida i t\u2019ho instal\u00b7lem a casa.',
   d1a:'3 plantes',d1b:'d\u2019exposició',d2a:'A mida',d2b:'disseny personalitzat',d3a:'A domicili',d3b:'lliurament i instal·lació',
   a_eti:'Per dins',a_tit:'Mira, imagina, <em>seu.</em>',a_sub:'Una volta per l\u2019exposició: taules, cadires, sofàs, aparadors i molt més.',
-  a_car:'Fotos de la botiga',m_ver:'Veure el mapa interactiu',m_aviso:'No veus el mapa?',m_aviso_a:'Obre’l a Google Maps',f_wa:'Escriure per WhatsApp',f_up:'Tornar amunt',c_ant:'Foto anterior',c_sig:'Foto següent',c_ir:'Ves a la foto',g1:'L\u2019exposició',g2:'Aparadors i decoració',g3:'Escriptoris',g4:'Un racó de l\u2019exposició',g5:'Prestatgeries',g6:'Taules i cadires',
+  a_car:'Fotos de la botiga',m_ver:'Veure el mapa interactiu',m_aviso:'No veus el mapa?',m_aviso_a:'Obre’l a Google Maps',f_wa:'Escriure per WhatsApp',f_up:'Tornar amunt',f_sig:'Secció següent',f_sig_t:'Llisca',c_ant:'Foto anterior',c_sig:'Foto següent',c_ir:'Ves a la foto',g1:'L\u2019exposició',g2:'Aparadors i decoració',g3:'Escriptoris',g4:'Un racó de l\u2019exposició',g5:'Prestatgeries',g6:'Taules i cadires',
   g1_alt:'Sala d\u2019exposició amb taula de menjador, cadires, butaques grises i prestatgeries al fons',g2_alt:'Aparador blanc amb calaixos de fusta, mirall daurat i làmpada',g3_alt:'Escriptori negre amb calaixos i cadira de fusta i metall',g4_alt:'Racó de l\u2019exposició amb taules de fusta, cadires, prestatgeries i bigues a la vista',g5_alt:'Prestatgeria gran de fusta rogenca amb decoració',g6_alt:'Taula de menjador de fusta amb cadires entapissades',
   s_eti:'Què fem',s_tit:'Tot perquè casa teva <em>se senti teva.</em>',
   s1t:'Sofàs',s1p:'La nostra especialitat. Per triar assegut, que és com es trien.',
@@ -668,6 +711,37 @@ document.addEventListener('click',function(e){
     var n=letras.length;letras.forEach(function(l,k){l.classList.toggle('llena',pr*1.05*n>k+.5)});
   }
   function pide(){if(!tick){tick=true;requestAnimationFrame(frame)}}
+  window.addEventListener('scroll',pide,{passive:true});window.addEventListener('resize',pide);frame();
+})();
+
+/* ---- páginas: flecha siguiente y puntos ---- */
+(function(){
+  var sig=document.getElementById('sig'),nav=document.getElementById('paginas');if(!sig||!nav)return;
+  var pags=[].slice.call(document.querySelectorAll('main > section')),pie=document.querySelector('.pie'),tick=false,act=-1;
+  var nombres=['inicio','casa','ambientes','servicios','visita','mapa'];
+  var botones=pags.map(function(s,i){
+    var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(i+1)+' / '+pags.length);
+    b.addEventListener('click',function(){ir(i)});nav.appendChild(b);return b;
+  });
+  function ir(i){var s=pags[Math.max(0,Math.min(pags.length-1,i))];if(s)s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
+  function actual(){
+    var corte=(parseFloat(getComputedStyle(document.documentElement).fontSize)||16)*5,k=0;
+    pags.forEach(function(s,i){if(s.getBoundingClientRect().top<=corte)k=i});return k;
+  }
+  function frame(){
+    tick=false;var k=actual(),fin=(window.innerHeight+window.scrollY)>=document.documentElement.scrollHeight-4;
+    if(fin)k=pags.length-1;
+    if(k!==act){act=k;botones.forEach(function(b,i){if(i===k)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
+    sig.classList.toggle('inicio',k===0&&window.scrollY<40);
+    sig.classList.toggle('fuera',fin||k===pags.length-1);
+  }
+  function pide(){if(!tick){tick=true;requestAnimationFrame(frame)}}
+  sig.addEventListener('click',function(){
+    var k=actual(),sg=pags[k+1];if(!sg){return}
+    var cab=(parseFloat(getComputedStyle(document.documentElement).fontSize)||16)*4.25+1,meta=sg.getBoundingClientRect().top-cab;
+    var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+    if(meta>window.innerHeight*1.05)window.scrollBy({top:window.innerHeight-cab-24,behavior:reduce});else ir(k+1);
+  });
   window.addEventListener('scroll',pide,{passive:true});window.addEventListener('resize',pide);frame();
 })();
 </script>
