@@ -424,7 +424,7 @@ async function arrancar() {
   iniciarEscena();
 
   // Componentes opcionales: si faltan o fallan, la página sigue igual
-  for (const [ruta, montar, id] of [['./componentes/creaciones.js', 'montarCreaciones', '#creaciones'], ['./componentes/noria.js', 'montarNoria', '#herramientas'], ['./componentes/demos.js', 'montarDemos', '#circuito']]) {
+  for (const [ruta, montar, id] of [['./componentes/creaciones.js', 'montarCreaciones', '#creaciones'], ['./componentes/noria.js', 'montarNoria', '#herramientas'], ['./componentes/creaciones.js', 'montarCreaciones', '#webs'], ['./componentes/demos.js', 'montarDemos', '#circuito']]) {
     const nodo = document.querySelector(id);
     try { const m = await import(ruta); m[montar](nodo); } catch (e) {}
     nodo?.setAttribute('data-listo', ''); // acabó el intento: se quita la reserva de altura si quedó vacío
