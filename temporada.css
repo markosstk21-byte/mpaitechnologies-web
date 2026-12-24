@@ -1,0 +1,42 @@
+/* Tema de temporada: solo azules y blanco, sin recursos externos. Lo carga temporada.js */
+.tp{--tp:#4fa8ff; --tp-claro:#9fd6ff;}
+.tp-cielo{position:fixed; inset:0; width:100%; height:100%; z-index:55; pointer-events:none;}
+.tp-guirnalda{position:fixed; left:0; right:0; top:var(--cab,64px); height:30px; z-index:56; overflow:hidden; pointer-events:none;}
+.tp-guirnalda path{fill:none; stroke:var(--tp); stroke-width:1.5; opacity:.8;}
+.tp-guirnalda circle{fill:var(--tp-claro); stroke:#1a63b5; stroke-width:1.5; filter:drop-shadow(0 0 5px var(--tp)); animation:tp-luz 1.8s ease-in-out infinite;}
+@keyframes tp-luz{50%{opacity:.3;}}
+.tp-viajero{position:fixed; left:0; bottom:2px; z-index:54; pointer-events:none; color:var(--tp); filter:drop-shadow(0 0 6px rgb(79 168 255 / .7)); transition:transform .25s linear; line-height:0;}
+.t-navidad .tp-viajero{opacity:.9;}
+.tp-estrella{position:fixed; right:14px; bottom:30px; z-index:54; pointer-events:none; color:var(--tp-claro); filter:drop-shadow(0 0 10px var(--tp)); animation:tp-luz 2.4s ease-in-out infinite; line-height:0;}
+.t-reyes .wa-flotante{margin-bottom:48px;}
+.t-navidad .wa-flotante{margin-bottom:40px;}
+
+.tp-marcador,.tp-quieto{position:fixed; left:12px; z-index:58; display:flex; align-items:center; gap:8px; min-height:44px; padding:0 14px; border:1px solid var(--tp); border-radius:999px; background:#060f1f; color:#f5f8fc; font:600 14px/1 "Archivo",system-ui,sans-serif; cursor:pointer;}
+.tp-marcador{bottom:64px;}
+.tp-marcador svg{width:22px; height:22px; color:var(--tp-claro);}
+.tp-quieto{bottom:12px; min-height:44px; font-weight:500; font-size:13px;}
+.t-reyes .tp-marcador{bottom:112px;}
+.t-reyes .tp-quieto{bottom:60px;}
+
+.tp-regalo{position:absolute; right:var(--margen,20px); top:-18px; z-index:3; width:52px; height:52px; display:grid; place-items:center; border:1px solid var(--tp); border-radius:14px; background:#0d2a52; color:#d9efff; box-shadow:0 0 22px -4px var(--tp); cursor:pointer; animation:tp-salto 2.6s ease-in-out infinite; transition:opacity .4s, scale .4s;}
+.tp-regalo.cogido{opacity:0; scale:1.8;}
+@keyframes tp-salto{50%{translate:0 -6px;}}
+
+.tp-aviso{position:fixed; z-index:59; right:16px; bottom:96px; width:min(320px, calc(100vw - 32px)); padding:16px 44px 16px 18px; border:1px solid var(--tp); border-radius:18px; background:#0a1930; color:#f5f8fc; box-shadow:0 20px 50px -20px #000; font:400 14px/1.45 "Archivo",system-ui,sans-serif; opacity:0; visibility:hidden; transform:translateY(8px); transition:.3s;}
+.tp-aviso.visible{opacity:1; visibility:visible; transform:none;}
+.tp-aviso strong{display:block; margin-bottom:4px; font-size:16px; color:var(--tp-claro);}
+.tp-aviso button{position:absolute; right:4px; top:4px; width:40px; height:40px; border:0; background:none; color:#f5f8fc; font-size:22px; cursor:pointer;}
+
+.tp-parado .tp-guirnalda circle,.tp-parado .tp-estrella,.tp-parado .tp-regalo{animation:none;}
+.tp-parado .tp-viajero{display:none;}
+@media (max-width:600px){
+  .tp-viajero svg{width:104px; height:auto;}
+  .tp-regalo{width:46px; height:46px; right:14px; top:-34px;}
+}
+@media (max-width:600px){
+  .tp-marcador,.t-reyes .tp-marcador{bottom:150px; left:8px; padding:0 10px;}
+  .tp-quieto,.t-reyes .tp-quieto{bottom:100px; left:8px; width:44px; padding:0; justify-content:center; overflow:hidden; white-space:nowrap; font-size:0;}
+  .tp-quieto::before{content:"❄"; font-size:18px;}
+  .tp-aviso{left:100px; right:8px; width:auto; bottom:100px;}
+}
+@media print{ .tp,.tp-regalo{display:none;} }
