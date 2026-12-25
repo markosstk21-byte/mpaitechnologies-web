@@ -26,6 +26,7 @@ Contacto: info@mpaitechnologies.es · WhatsApp +34 931 525 368 · trato directo:
 
 ## Creaciones
 
+- [CRM para el sector energético](https://mpaitechnologies.es/proyectos/crm-energia.html): suministros, contratos, facturas y comisiones para consultorías energéticas
 - [CRM interno](https://mpaitechnologies.es/proyectos/crm-interno.html)
 - [Redes en piloto automático](https://mpaitechnologies.es/proyectos/redes-piloto-automatico.html)
 
