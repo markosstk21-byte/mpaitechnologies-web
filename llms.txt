@@ -2,13 +2,11 @@
 
 > Consultoría de automatización y agentes de IA, y desarrollo de aplicaciones, herramientas y páginas web, para pymes y despachos profesionales españoles, con sede en Sant Fost de Campsentelles (Barcelona). La lleva Marco Pavón Cobo. Atiende a pymes de toda España. El primer paso es siempre un diagnóstico del proceso, y solo se propone un agente de IA cuando de verdad hace falta: muchas peticiones se resuelven mejor con automatización clásica.
 
-Contacto: info@mpaitechnologies.es · WhatsApp +34 931 525 368 · trato directo: marco@mpaitechnologies.es · reserva de llamada de 20 minutos sin coste: https://calendar.app.google/FuUqrQmMr9a8dP4J6
+Contacto: info@mpaitechnologies.es · WhatsApp +34 931 525 368 · trato directo: marco@mpaitechnologies.es
 
 ## Servicios
 
-- [Página principal](https://mpaitechnologies.es/): qué se hace, escalera de valor, proceso de trabajo, preguntas frecuentes y aviso legal.
-- Escalera de servicios, de menos a más complejo: diagnóstico del proceso → automatización sin IA → clasificación o extracción de datos con un modelo → agente de IA con documentos (RAG) → agente con acciones en CRM o agenda → orquestador con subagentes.
-- Precios y condiciones: no hay tarifas publicadas; el precio se da tras el diagnóstico, se cierra por escrito antes de empezar y se cobra por alcance, no por horas. El contrato fija antes de empezar el mantenimiento (duración y cómo se deja), a nombre de quién quedan los flujos, el código y las cuentas, y la documentación que se entrega al terminar.
+- [Página principal](https://mpaitechnologies.es/): qué se hace, sectores, autodiagnóstico, trabajos reales, herramientas, preguntas frecuentes y contacto.
 - Estándar de producción: control de errores, validación de salida, escalado a una persona, registro de decisiones y entrega documentada en la cuenta del cliente.
 
 ## Páginas de servicio

@@ -20,10 +20,14 @@
 <meta name="twitter:title" content="MPAI-Technologies — IA para negocios">
 <meta name="twitter:description" content="Automatizaciones y agentes de IA para pymes españolas. Y el criterio para no vendértelos de más.">
 <meta name="twitter:image" content="https://mpaitechnologies.es/og.png">
-<meta name="theme-color" content="#050a14">
+<meta name="theme-color" content="#D9DCDA">
 <link rel="icon" type="image/png" href="img/logo-320.png">
-<link rel="stylesheet" href="estilos.css">
-<link rel="stylesheet" href="componentes/componentes.css">
+<link rel="preload" href="portada/fuentes/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="portada/estilos.css">
+<link rel="stylesheet" href="portada/resto.css">
+<!-- Temática de fin de año: se quita sola el 1 de enero de 2027 a las 20:00 (Madrid) -->
+<script>if(Date.now()<Date.UTC(2027,0,1,19))document.documentElement.classList.add("nochevieja")</script>
+<link rel="stylesheet" href="portada/fin.css">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -136,7 +140,11 @@
     "availableLanguage": [
      "es"
     ]
-   }
+   },
+   "sameAs": [
+    "https://www.instagram.com/mpai.technologies/",
+    "https://www.linkedin.com/company/mpai-technologies"
+   ]
   },
   {
    "@type": "Person",
@@ -165,10 +173,18 @@
    "mainEntity": [
     {
      "@type": "Question",
+     "name": "¿Y si la IA se inventa cosas?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Busca el documento real antes de responder y comprueba que la respuesta tiene el formato esperado. Si no está segura, pasa el caso a una persona."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "¿Cuánto tarda en estar funcionando?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Depende del nivel. Una automatización sin IA puede estar en marcha en días; un agente con acciones necesita su batería de pruebas antes de tocar datos reales."
+      "text": "Depende de la tarea. Una automatización sin IA puede estar en marcha en días. Un agente que actúa en tus programas necesita pruebas antes de tocar datos reales."
      }
     },
     {
@@ -176,31 +192,23 @@
      "name": "¿Cómo sé si de verdad ahorro dinero?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Con indicadores de tu propio negocio: horas por proceso, errores manuales, tiempo de respuesta al cliente. Se mide antes de construir, en el diagnóstico."
+      "text": "Con números de tu negocio: horas que se van en la tarea, errores a mano y tiempo que tardas en responder a un cliente. Se miden en el diagnóstico, antes de construir."
      }
     },
     {
      "@type": "Question",
-     "name": "¿Qué garantiza que el sistema no se invente respuestas?",
+     "name": "¿Quién lo mantiene después?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "La forma en que está construido: busca el documento real antes de responder, comprueba que la respuesta tiene el formato esperado, y pasa el caso a una persona cuando no está seguro."
+      "text": "Se entrega documentado, así que puede mantenerlo tu equipo, otro proveedor o yo, con un mantenimiento opcional. En el contrato queda escrito a nombre de quién están las cuentas y los flujos."
      }
     },
     {
      "@type": "Question",
-     "name": "¿Quién mantiene el sistema después?",
+     "name": "¿Qué pasa con los datos de mis clientes?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Se entrega con documentación, así que puede mantenerlo tu equipo, otro proveedor, o yo mismo con el mantenimiento opcional. Quién lo mantiene, en qué condiciones y a nombre de quién quedan las cuentas se deja por escrito en el contrato antes de empezar."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "¿Qué pasa con mis datos confidenciales?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "El sistema nunca toca tus programas directamente: hay una capa intermedia controlada donde se fijan los límites de lo que puede leer y escribir."
+      "text": "El sistema solo accede a los campos que necesita. Antes de tocar un dato personal se firma un contrato de encargado del tratamiento, conforme al artículo 28 del RGPD, y cada decisión automática queda registrada."
      }
     },
     {
@@ -208,7 +216,7 @@
      "name": "¿Puedo empezar por algo pequeño?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Es justo lo que recomiendo: un solo proceso con retorno medible, y ampliar después sobre una base que ya funciona."
+      "text": "Es lo que recomiendo: un proceso, que se note, y ampliar después sobre algo que ya funciona."
      }
     }
    ]
@@ -216,546 +224,106 @@
  ]
 }
 </script>
-<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
 </head>
-<body class="en-0">
-
-<header class="cabecera">
-  <a class="marca" href="#recorrido" aria-label="MPAI-Technologies, ir al inicio">
-    <img src="img/logo-320.png" width="32" height="32" alt="">
-    <span>MPAI-Technologies</span>
-  </a>
-  <nav class="cabecera-acciones" aria-label="Principal">
-    <a class="btn btn-fantasma btn-menu" href="#creaciones">Creaciones</a>
-    <a class="btn btn-fantasma btn-menu" href="#webs">Webs</a>
-    <a class="btn btn-fantasma btn-menu" href="diagnostico/">Autodiagnóstico gratis</a>
-    <a class="btn btn-fantasma" href="#precios">Precios</a>
-    <a class="btn btn-principal" href="mailto:info@mpaitechnologies.es">Pedir diagnóstico</a>
-  </nav>
-</header>
-
-<main>
-
-<div id="recorrido" class="recorrido">
-  <div class="marcadores" aria-hidden="true"><span id="escena-0"></span><span id="escena-1"></span><span id="escena-2"></span><span id="escena-3"></span><span id="escena-4"></span><span id="escena-5"></span><span id="escena-6"></span><span id="escena-7"></span><span id="escena-8"></span><span id="escena-9"></span></div>
-  <div class="pantalla">
-    <div class="fondo-estatico" aria-hidden="true">
-      <div class="fe-malla"></div>
-      <div class="fe-nodos">
-        <i style="--x:62%;--y:30%;--d:0s"></i><i style="--x:74%;--y:22%;--d:.8s"></i>
-        <i style="--x:84%;--y:38%;--d:1.6s"></i><i style="--x:70%;--y:46%;--d:.4s"></i>
-        <i style="--x:58%;--y:50%;--d:2.1s"></i><i style="--x:88%;--y:56%;--d:1.2s"></i>
-        <i style="--x:78%;--y:62%;--d:2.6s"></i>
-      </div>
-    </div>
-    <img class="logo-estatico" src="img/logo-640.webp" width="640" height="640" loading="lazy" alt="" aria-hidden="true">
-    <canvas id="gl" aria-hidden="true"></canvas>
-    <div class="velo" aria-hidden="true"></div>
-
-    <div class="escenas">
-
-      <section class="escena" data-i="0" aria-labelledby="h-0">
-        <p class="ante e">MPAI-Technologies · IA para negocios</p>
-        <h1 id="h-0" class="titular e">Automatizaciones y agentes de IA que <em class="hl">funcionan de verdad.</em></h1>
-        <p class="parrafo e">Para pymes españolas. Y con un criterio poco habitual: te digo cuándo necesitas de verdad un agente.</p>
-        <p class="lema e">Consultoría · Automatización · Formación</p>
-        <p class="botones e">
-          <a class="btn btn-principal" href="mailto:info@mpaitechnologies.es">Pedir diagnóstico</a>
-          <a class="btn btn-fantasma" href="#que-hago" data-ir="1">Ver cómo trabajo <span aria-hidden="true">↓</span></a>
-        </p>
-      </section>
-
-      <section class="escena" data-i="1" aria-labelledby="h-1">
-        <p class="ante e">01 · Lo que hay hoy</p>
-        <h2 id="h-1" class="titular e">Correos, Excel y WhatsApp. <em class="hl">Y alguien copiando datos de uno a otro.</em></h2>
-        <p class="parrafo e">Cada día se pierden horas pasando a mano lo mismo de un programa a otro. Ahí empieza el trabajo.</p>
-      </section>
-
-      <section class="escena" data-i="2" aria-labelledby="h-2">
-        <p class="ante e">02 · Diagnóstico</p>
-        <h2 id="h-2" class="titular e">Antes de proponer nada, <em class="hl">se mira el proceso real.</em></h2>
-        <p class="parrafo e">El primer entregable no es una herramienta: es saber qué paso te come el tiempo y cuánto vale arreglarlo.</p>
-      </section>
-
-      <section class="escena" data-i="3" aria-labelledby="h-3">
-        <p class="ante e">03 · Automatización</p>
-        <h2 id="h-3" class="titular e">Lo conectamos. <em class="hl">Sin IA cuando no hace falta.</em></h2>
-        <p class="parrafo e">Correo, CRM, facturación y agenda hablando entre ellos. Más barato, más rápido y sin respuestas inventadas.</p>
-      </section>
-
-      <section class="escena" data-i="4" aria-labelledby="h-4">
-        <p class="ante e">04 · Criterio</p>
-        <h2 id="h-4" class="titular e">¿Hace falta un agente? <em class="hl">Casi nunca el primer día.</em></h2>
-        <p class="parrafo e">La mayoría de los pasos siguen reglas fijas. La IA entra solo en el que de verdad la necesita.</p>
-      </section>
-
-      <section class="escena" data-i="5" aria-labelledby="h-5">
-        <p class="ante e">05 · Agentes con documentos</p>
-        <h2 id="h-5" class="titular e">Responde con tus documentos. <em class="hl">Y cita de dónde lo saca.</em></h2>
-        <p class="parrafo e">Catálogo, normativa interna, preguntas frecuentes: el agente busca el fragmento exacto antes de contestar. A esto se le llama RAG.</p>
-      </section>
-
-      <section class="escena" data-i="6" aria-labelledby="h-6">
-        <p class="ante e">06 · Agentes con acciones</p>
-        <h2 id="h-6" class="titular e">Actúa en tus programas. <em class="hl">Y pide ayuda cuando duda.</em></h2>
-        <p class="parrafo e">Escribe en el CRM, agenda la cita o clasifica el caso. Con límites, validación de cada salida y paso a una persona si no está seguro.</p>
-      </section>
-
-      <section class="escena" data-i="7" aria-labelledby="h-7">
-        <p class="ante e">07 · Paneles</p>
-        <h2 id="h-7" class="titular e">Y lo que pasa en tu negocio, <em class="hl">en una sola pantalla.</em></h2>
-        <p class="parrafo e">Paneles a medida con lo que hoy está repartido entre un Excel, un WhatsApp y la cabeza de alguien.</p>
-      </section>
-
-      <section class="escena" data-i="8" aria-labelledby="h-8">
-        <p class="ante e">08 · Cómo se empieza</p>
-        <h2 id="h-8" class="titular e">Se empieza por lo aburrido y fiable. <em class="hl">Se sube cuando toca.</em></h2>
-        <p class="parrafo e">Diagnóstico, automatización, extracción con IA, agente con documentos, agente con acciones, orquestador. Seis peldaños, precio cerrado por alcance.</p>
-      </section>
-
-      <section class="escena" data-i="9" aria-labelledby="h-9">
-        <p class="ante e">Hablemos</p>
-        <h2 id="h-9" class="titular e">¿Qué proceso se está comiendo <em class="hl">las horas de tu equipo?</em></h2>
-        <p class="parrafo e">Una llamada breve y sin coste para verlo. Si no merece la pena automatizarlo, te lo digo así de claro.</p>
-        <p class="botones e">
-          <a class="btn btn-principal" href="mailto:info@mpaitechnologies.es">Pedir diagnóstico <span aria-hidden="true">→</span></a>
-          <a class="btn btn-fantasma" href="mailto:marco@mpaitechnologies.es">marco@mpaitechnologies.es</a>
-          <a class="enlace-bajo" href="#precios">Ver precios y detalles <span aria-hidden="true">↓</span></a>
-        </p>
-      </section>
-
-    </div>
-
-    <p id="contador" class="contador" hidden><span><b data-c="sinIA">0</b> sin IA</span> · <span><b data-c="conIA">0</b> con IA</span><small>en esta animación</small></p>
-    <div class="fundido" aria-hidden="true"></div>
-    <nav class="puntos" aria-label="Escenas del recorrido"></nav>
-    <button class="pista" type="button" data-ir="1"><span class="pista-icono" aria-hidden="true"><span class="raton"><i></i></span><span class="dedo"><i></i></span></span><span class="pista-texto"><span class="solo-raton">Desliza y entra en la experiencia</span><span class="solo-tactil">Desliza hacia arriba y entra en la experiencia</span></span></button>
-    <button class="intermitente" type="button" aria-label="Siguiente escena"><i></i><i></i><i></i></button>
-    <div class="barra" aria-hidden="true"><i></i></div>
-  </div>
+<body>
+<a class="salto" href="#guia">Saltar a las secciones</a>
+<div class="inicio" id="inicio">
+  <header>
+    <a class="marca" href="#inicio"><img src="img/logo-320.png" width="44" height="44" alt=""><span>MPAI-Technologies</span></a>
+    <button class="abre" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+    <nav id="menu" aria-label="Principal"></nav>
+  </header>
+  <main class="texto">
+    <h1>Automatizaciones y agentes de IA que funcionan de verdad.</h1>
+    <p>Tus correos, mensajes y facturas llegan solos a su sitio, sin que nadie los copie a mano.</p>
+    <div class="acc"><a class="b b1" href="#diagnostico">Haz el autodiagnóstico</a><a class="b b2" href="#guia">Ver secciones</a></div>
+  </main>
+  <div class="pieza"><video muted loop playsinline preload="auto" poster="portada/img/inicio.webp" aria-hidden="true"><source src="portada/img/inicio.mp4" type="video/mp4"><source src="portada/img/inicio.webm" type="video/webm"></video></div>
+  <section class="prueba" aria-labelledby="pt">
+    <div class="cabeza"><h2 id="pt">Elige qué llega y mira qué pasa</h2><button class="pausa" type="button">Pausar</button></div>
+    <div class="tareas" role="group" aria-label="Ejemplos"></div>
+    <div class="paso" id="paso-inicio" role="status"></div>
+  </section>
 </div>
-
-<section id="dolores" class="seccion claro">
-  <div class="contenedor">
-    <p class="antetitulo rev">¿Te suena?</p>
-    <h2 class="titulo-seccion rev">Las tareas que más me piden quitar de encima</h2>
-    <div class="dolores">
-      <article class="tarjeta dolor rev"><span class="num">01</span><h3>Correos que nadie clasifica</h3><p>Llegan mezclados con todo lo demás y alguien tiene que leerlos uno a uno para saber qué es urgente.</p></article>
-      <article class="tarjeta dolor rev"><span class="num">02</span><h3>Citas gestionadas por WhatsApp</h3><p>Cada cambio de hora es un mensaje más, y siempre hay uno que se pierde en la conversación.</p></article>
-      <article class="tarjeta dolor rev"><span class="num">03</span><h3>Facturas tecleadas a mano</h3><p>Copiar importes y conceptos de un PDF a tu programa, factura a factura, cada semana.</p></article>
-      <article class="tarjeta dolor rev"><span class="num">04</span><h3>Llamadas fuera de horario</h3><p>El cliente pregunta a las 23:40 y hasta el lunes no hay quien conteste.</p></article>
-      <article class="tarjeta dolor rev"><span class="num">05</span><h3>Contenido para redes que nunca sale</h3><p>Sabes que hay que publicar, pero entre el día a día nunca llega el momento.</p></article>
-      <article class="tarjeta dolor rev"><span class="num">06</span><h3>Un proceso que solo entiende una persona</h3><p>Si esa persona falta un día, el proceso se para con ella.</p></article>
-    </div>
-    <div class="dolores-remate rev">
-      <p><strong>¿Te has visto en dos o más?</strong> Son horas de tu equipo que se pueden recuperar cada semana.</p>
-      <a class="btn btn-principal" href="#calculadora">Calcula cuántas <span aria-hidden="true">→</span></a>
-      <a class="btn btn-secundario" href="diagnostico/">Autodiagnóstico gratis <span aria-hidden="true">→</span></a>
-    </div>
+<script src="portada/fin.js"></script>
+<nav class="guia" id="guia" aria-labelledby="gt"><h2 id="gt">¿Qué necesitas?</h2><div class="rutas"></div></nav>
+<section class="sector" id="asesorias" style="--c:var(--asesorias);--t:#fff" aria-labelledby="t-asesorias"><span class="ancla" id="sectores"></span>
+  <div class="dice">
+    <h2 id="t-asesorias">Asesorías</h2>
+    <p class="gorda">Facturas leídas y clasificadas. El asesor revisa y firma.</p>
+    <p>La automatización lee cada factura que llega por correo, extrae los datos y los deja preparados. La decisión sigue siendo tuya.</p>
+    <a class="mas" href="sectores/asesorias/">Ver qué se puede automatizar en una asesoría</a>
+    <div class="paso"></div>
   </div>
+  <div class="pieza"><video muted playsinline preload="metadata" poster="portada/img/asesorias.webp" aria-hidden="true"><source src="portada/img/asesorias.mp4" type="video/mp4"><source src="portada/img/asesorias.webm" type="video/webm"></video></div>
 </section>
-
-<section id="que-hago" class="seccion">
-  <div class="contenedor">
-    <p class="antetitulo rev">Qué hago</p>
-    <h2 class="titulo-seccion rev">Cuatro formas de aplicar IA a un negocio, de menos a más complejo</h2>
-    <p class="subtitulo rev">No todo problema necesita un agente. El primer trabajo es diagnosticar el proceso real del cliente y elegir la solución mínima que lo resuelve, no la más vistosa.</p>
-    <div class="rejilla-4">
-      <article class="tarjeta rev">
-        <span class="num">01</span>
-        <h3>Automatización de procesos</h3>
-        <p>Flujos construidos en <abbr title="Herramienta de automatización donde se conectan sistemas sin programar cada integración a mano">n8n</abbr> (la herramienta que conecta programas entre sí) que unen correo, CRM, facturación y agenda. Sin modelo de IA de por medio cuando no hace falta: más barato, más rápido, cero alucinaciones.</p>
-      </article>
-      <article class="tarjeta rev">
-        <span class="num">02</span>
-        <h3>Apps web y dashboards</h3>
-        <p>Paneles a medida para que el dueño o el equipo vean de un vistazo lo que hoy está repartido entre un Excel, un WhatsApp y la cabeza de alguien: reservas, pedidos, estado de un proceso, métricas del negocio.</p>
-      </article>
-      <article class="tarjeta rev">
-        <span class="num">03</span>
-        <h3>Agentes con documentos (RAG)</h3>
-        <p>RAG es buscar el fragmento exacto de un documento y dárselo al modelo antes de responder. Así el agente contesta sobre el catálogo, la normativa interna o las preguntas frecuentes del cliente citando la fuente real, en vez de inventar una respuesta.</p>
-      </article>
-      <article class="tarjeta rev">
-        <span class="num">04</span>
-        <h3>Agentes con acciones</h3>
-        <p>Además de responder, el agente escribe en el CRM, agenda una cita o clasifica un caso, con límite de iteraciones, validación de salida y escalado a una persona cuando no está seguro.</p>
-      </article>
-    </div>
+<section class="sector" id="clinicas" style="--c:var(--clinicas);--t:#1E2224" aria-labelledby="t-clinicas">
+  <div class="dice">
+    <h2 id="t-clinicas">Clínicas</h2>
+    <p class="gorda">Citas que se confirman solas, sin perseguir a nadie.</p>
+    <p>El paciente recibe un aviso antes de su visita y confirma o anula con un mensaje. Tu equipo solo llama a quien no contesta.</p>
+    <a class="mas" href="sectores/clinicas/">Ver qué se puede automatizar en una clínica</a>
+    <div class="paso"></div>
   </div>
+  <div class="pieza"><video muted playsinline preload="metadata" poster="portada/img/clinicas.webp" aria-hidden="true"><source src="portada/img/clinicas.mp4" type="video/mp4"><source src="portada/img/clinicas.webm" type="video/webm"></video></div>
 </section>
-
-<section id="circuito" class="seccion claro">
-  <div class="contenedor">
-    <p class="antetitulo rev">Automatización en marcha</p>
-    <h2 class="titulo-seccion rev">Este circuito no es un dibujo: protege mis propias redes</h2>
-    <p class="subtitulo rev">Cada día mis publicaciones de Instagram salen solas. Si el disparador principal se retrasa, este flujo lo rescata y solo entonces avisa por correo. Dale a «Ver el recorrido» o toca cualquier paso.</p>
-    <div class="circuito rev">
-      <div class="circuito-barra">
-        <span class="circuito-puntos" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="circuito-titulo">respaldo-instagram · 9 pasos</span>
-        <span class="circuito-estado" id="circuito-estado">listo</span>
-      </div>
-      <ol class="flujo" id="flujo">
-        <li class="flujo-nodo" data-paso="0"><button class="flujo-boton" type="button"><span class="flujo-marca" aria-hidden="true">1</span><span class="flujo-texto"><strong>19:15</strong><small>cada día</small></span></button><p class="flujo-desc">Cada día a las 19:15 se comprueba si la pieza de hoy ya salió en Instagram.</p></li>
-        <li class="flujo-nodo" data-paso="1"><button class="flujo-boton" type="button"><span class="flujo-marca" aria-hidden="true">2</span><span class="flujo-texto"><strong>Registro</strong><small>leer</small></span></button><p class="flujo-desc">Consulta el registro de publicaciones del día en GitHub.</p></li>
-        <li class="flujo-nodo" data-paso="2"><button class="flujo-boton" type="button"><span class="flujo-marca" aria-hidden="true">3</span><span class="flujo-texto"><strong>Calendario</strong><small>leer</small></span></button><p class="flujo-desc">Consulta qué pieza tocaba publicar hoy.</p></li>
-        <li class="flujo-nodo decision" data-paso="3"><button class="flujo-boton" type="button"><span class="flujo-marca" aria-hidden="true">4</span><span class="flujo-texto"><strong>¿Rescatar?</strong><small>decisión</small></span></button><p class="flujo-desc">Compara ambos: si el disparador principal ya publicó, no hace nada.</p></li>
-        <li class="flujo-nodo" data-paso="4"><button class="flujo-boton" type="button"><span class="flujo-marca" aria-hidden="true">5</span><span class="flujo-texto"><strong>Disparar</strong><small>GitHub</small></span></button><p class="flujo-desc">Lanza el mismo flujo de publicación, como si fuera el disparador principal.</p></li>
-        <li class="flujo-nodo" data-paso="5"><button class="flujo-boton" type="button"><span class="flujo-marca" aria-hidden="true">6</span><span class="flujo-texto"><strong>Esperar</strong><small>6 min</small></span></button><p class="flujo-desc">Espera a que la publicación tenga tiempo de completarse.</p></li>
-        <li class="flujo-nodo" data-paso="6"><button class="flujo-boton" type="button"><span class="flujo-marca" aria-hidden="true">7</span><span class="flujo-texto"><strong>Releer</strong><small>registro</small></span></button><p class="flujo-desc">Vuelve a mirar el registro: no da por bueno un aviso sin comprobarlo.</p></li>
-        <li class="flujo-nodo decision" data-paso="7"><button class="flujo-boton" type="button"><span class="flujo-marca" aria-hidden="true">8</span><span class="flujo-texto"><strong>¿Publicó?</strong><small>decisión</small></span></button><p class="flujo-desc">Solo si el registro cambió de verdad se considera un rescate real.</p></li>
-        <li class="flujo-nodo" data-paso="8"><button class="flujo-boton" type="button"><span class="flujo-marca" aria-hidden="true">9</span><span class="flujo-texto"><strong>Avisar</strong><small>correo</small></span></button><p class="flujo-desc">Un correo distinto según lo que pasó: rescatado, fallo de GitHub, o arrancó y no publicó nada.</p></li>
-      </ol>
-      <ul class="flujo-finales" aria-label="Posibles avisos finales">
-        <li class="final ok">Rescatado</li><li class="final ko">Fallo de GitHub</li><li class="final aviso">Arrancó y no publicó</li>
-      </ul>
-      <p class="circuito-leyenda" id="circuito-leyenda" aria-live="polite"><strong>9 pasos.</strong> Pulsa «Ver el recorrido» para seguir el flujo paso a paso, o toca cualquier paso.</p>
-      <div class="circuito-controles">
-        <button class="btn btn-principal" type="button" id="ver-circuito">▶ Ver el recorrido</button>
-        <a class="circuito-enlace" href="proyectos/redes-piloto-automatico.html">Cómo está montado <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
+<section class="sector" id="restauracion" style="--c:var(--restauracion);--t:#1E2224" aria-labelledby="t-restauracion">
+  <div class="dice">
+    <h2 id="t-restauracion">Restauración</h2>
+    <p class="gorda">Reservas sin soltar la bandeja para coger el teléfono.</p>
+    <p>El cliente elige día, hora y comensales en tu web. Los grupos grandes y los casos especiales los sigues decidiendo tú.</p>
+    <a class="mas" href="sectores/restauracion/">Ver qué se puede automatizar en un restaurante</a>
+    <div class="paso"></div>
   </div>
+  <div class="pieza"><video muted playsinline preload="metadata" poster="portada/img/restauracion.webp" aria-hidden="true"><source src="portada/img/restauracion.mp4" type="video/mp4"><source src="portada/img/restauracion.webm" type="video/webm"></video></div>
 </section>
-
-<section id="agente" class="seccion">
-  <div class="contenedor agente">
-    <div class="agente-texto">
-      <p class="antetitulo rev">Demostración con datos de ejemplo</p>
-      <h2 class="titulo-seccion rev">Así responde un agente en una asesoría</h2>
-      <p class="subtitulo rev">Elige una pregunta como la haría un cliente por WhatsApp y mira qué hace el agente antes de contestar.</p>
-      <ol class="agente-pasos">
-        <li class="rev"><span class="agente-n">1</span><div><h3>Consulta antes de hablar</h3><p>Mira el expediente del cliente y la agenda del despacho. No responde de memoria.</p></div></li>
-        <li class="rev"><span class="agente-n">2</span><div><h3>Resuelve y agenda</h3><p>Contesta con datos concretos y propone una cita con la persona que toca.</p></div></li>
-        <li class="rev"><span class="agente-n humano">3</span><div><h3>Sabe cuándo parar</h3><p>Si el caso necesita criterio profesional, se lo pasa a un asesor con todo el contexto.</p></div></li>
-      </ol>
-    </div>
-    <div class="agente-movil rev">
-      <div class="telefono">
-        <div class="telefono-cabecera">
-          <span class="avatar" aria-hidden="true">A</span>
-          <span class="telefono-nombre">Asistente del despacho<small id="chat-estado">en línea</small></span>
-        </div>
-        <div class="telefono-hilo" id="chat-hilo" aria-live="polite"><div class="burbuja b-agente">Hola, soy el asistente del despacho. Toca una de las preguntas de abajo y mira cómo respondo.</div></div>
-        <div class="chat-opciones" id="chat-opciones">
-          <p class="chat-opciones-titulo">Toca una pregunta</p>
-          <button class="chat-opcion" type="button" data-chat="papeles">¿Qué papeles me faltan para hacer la renta?</button>
-          <button class="chat-opcion" type="button" data-chat="plazo">¿Cuándo vence el modelo 303 de este trimestre?</button>
-          <button class="chat-opcion" type="button" data-chat="dificil">Me han abierto una inspección, ¿qué hago?</button>
-        </div>
-      </div>
-      <p class="chat-aviso">Conversación de ejemplo. En tu caso, el agente consulta tu propio expediente y tu propia agenda.</p>
-    </div>
+<section class="sector" id="clubes" style="--c:var(--clubes);--t:#1E2224" aria-labelledby="t-clubes">
+  <div class="dice">
+    <h2 id="t-clubes">Clubes deportivos</h2>
+    <p class="gorda">Cuotas y papeles al día, sin hojas sueltas.</p>
+    <p>El club ve de un vistazo qué cuotas faltan y qué documentos están a punto de caducar, y el aviso a la familia sale solo.</p>
+    <a class="mas" href="sectores/clubes/">Ver qué se puede automatizar en un club</a>
+    <div class="paso"></div>
   </div>
+  <div class="pieza"><video muted playsinline preload="metadata" poster="portada/img/clubes.webp" aria-hidden="true"><source src="portada/img/clubes.mp4" type="video/mp4"><source src="portada/img/clubes.webm" type="video/webm"></video></div>
 </section>
-
-<section id="calculadora" class="seccion claro">
-  <div class="contenedor">
-    <p class="antetitulo rev">Antes de hablar</p>
-    <h2 class="titulo-seccion rev">¿Cuánto tiempo se te va en tareas repetitivas?</h2>
-    <p class="subtitulo rev">Pon tus propios números. Son solo para orientarte: la cifra real sale del diagnóstico, no de una calculadora.</p>
-    <div class="calc rev">
-      <div class="calc-campos">
-        <div class="calc-campo">
-          <label for="calc-personas">Personas que hacen esa tarea <b id="calc-personas-v">2</b></label>
-          <input type="range" id="calc-personas" min="1" max="15" value="2" step="1">
-        </div>
-        <div class="calc-campo">
-          <label for="calc-horas">Horas a la semana por persona <b id="calc-horas-v">5 h/semana</b></label>
-          <input type="range" id="calc-horas" min="1" max="20" value="5" step="1">
-        </div>
-        <div class="calc-campo">
-          <label for="calc-coste">Coste aproximado por hora <b id="calc-coste-v">20 €/h</b></label>
-          <input type="range" id="calc-coste" min="10" max="60" value="20" step="1">
-        </div>
-      </div>
-      <div class="calc-resultado" aria-live="polite">
-        <p class="calc-cifra" id="calc-resultado">470 h/año</p>
-        <p class="calc-sub" id="calc-resultado-sub">≈ 9.400 € al año en tiempo, con tus propios números</p>
-        <p class="calc-escalon" id="calc-escalon"><strong>Nivel 2 o 3 — Clasificar, extraer o responder con tus documentos.</strong> Ya compensa leer texto libre o consultar tu documentación.</p>
-      </div>
-    </div>
-    <p class="nota rev">Cálculo orientativo (horas × personas × 47 semanas laborables). No es una oferta ni un ahorro garantizado.</p>
-    <div class="dolores-remate rev">
-      <p><strong>¿Quieres saber qué haría falta de verdad?</strong> El autodiagnóstico gratuito te dice en qué peldaño de la escalera encaja tu proceso, o si no compensa. Siete preguntas, sin registro para ver el resultado.</p>
-      <a class="btn btn-principal" href="diagnostico/">Hacer el autodiagnóstico <span aria-hidden="true">→</span></a>
-    </div>
-  </div>
+<section class="banda amarilla" id="diagnostico" aria-labelledby="td"><div class="dos">
+  <div><h2 id="td">¿Qué te quita más tiempo?</h2><p class="intro">Siete preguntas y sabes por dónde empezar, o si no te compensa. El resultado sale aquí mismo, sin registrarte.</p></div>
+  <div id="caja" class="caja"><p>Para hacerlo aquí hace falta JavaScript. También puedes <a href="mailto:info@mpaitechnologies.es">contármelo por correo</a>.</p></div>
+</div></section>
+<section class="banda clara" id="como" aria-labelledby="tc"><span class="ancla" id="que-hago"></span><h2 id="tc" class="corto">Primero lo sencillo. La IA, solo donde hace falta.</h2><div class="tres">
+  <div><h3>Conecto tus programas</h3><p>Correo, WhatsApp, facturación, agenda y CRM se pasan los datos solos.</p></div>
+  <div><h3>Añado IA si hay que leer</h3><p>Entra para entender un correo o una factura. Si basta una regla fija, no la pongo.</p></div>
+  <div><h3>Tú decides lo importante</h3><p>Si el sistema no está seguro, se para y avisa a una persona con todo el contexto.</p></div>
+</div></section>
+<section class="banda oscura" id="redes" aria-labelledby="tr"><h2 id="tr" class="corto">Esta automatización cuida mis propias redes cada día.</h2>
+  <p class="intro">Si la publicación de Instagram se retrasa, el sistema la rescata y me avisa por correo. Elige un caso y mira qué hace.</p>
+  <div class="tareas casos" role="group" aria-label="Casos"><button type="button" data-c="0">Se ha retrasado</button><button type="button" data-c="1">Ya ha salido</button></div>
+  <ol class="flujo"></ol><p class="fin" role="status"></p>
 </section>
-
-<section id="creaciones" class="seccion" data-componente="creaciones">
-  <!-- Enlaces sin JavaScript: componentes/creaciones.js los sustituye por las tarjetas -->
-  <div class="contenedor">
-    <h2 class="titulo-seccion">Creaciones</h2>
-    <ul>
-    <li><a href="proyectos/crm-interno.html">CRM interno de MPAI</a>: Lo que uso para llevar a cada cliente, de la primera llamada a que su automatización funciona. Diseño nuevo en construcción.</li>
-    <li><a href="proyectos/hompers.html">Hompers — gestión inmobiliaria con agentes de IA</a>: Todos los leads en un solo sitio, una «carta a los Reyes» que puntúa a cada cliente, Nora al teléfono y en WhatsApp, y notas de voz de los comerciales que ponen la ficha al día.</li>
-    <li><a href="proyectos/standia.html">STANDIA — equipo digital y oficina técnica con IA</a>: Para constructores de stands: agentes de IA que contestan a las agencias en su idioma, leen el render, presupuestan, lo suben al CRM y sacan los planos de producción.</li>
-    <li><a href="proyectos/redes-piloto-automatico.html">Mis redes se publican solas</a>: Calendario, publicación automática en Instagram y LinkedIn, y un flujo de respaldo que comprueba que de verdad se publicó antes de avisar por correo.</li>
-    <li><a href="proyectos/crm-energia.html">CRM para consultoría energética</a>: Plataforma para varias asesorías energéticas a la vez: contratos, facturas revisadas y comisiones calculadas solas.</li>
-    <li><a href="proyectos/cantera.html">Cantera — clubes de fútbol base</a>: Cuotas, morosidad, plantilla por categoría y documentación con caducidad, en un panel que usa gente sin perfil técnico.</li>
-    <li><a href="proyectos/distail.html">Distail — recepción y captación con IA</a>: Diseño de qué resuelve un agente conversacional al atender una llamada y qué resuelve un flujo determinista al crear la cita.</li>
-    <li><a href="proyectos/facturetool.html">FactureTool — facturación para autónomos</a>: Emisión de facturas con numeración correlativa y resumen por trimestres listo para la gestoría, sin servidor que mantener.</li>
-    </ul>
-  </div>
+<section class="banda blanca" id="trabajos" aria-labelledby="tt"><span class="ancla" id="creaciones"></span><span class="ancla" id="webs"></span><h2 id="tt">Trabajos reales</h2>
+  <div class="tareas pestanas" role="tablist" aria-label="Tipo de trabajo"><button type="button" role="tab" id="p-apps" aria-controls="l-apps">Aplicaciones</button><button type="button" role="tab" id="p-webs" aria-controls="l-webs">Páginas web</button></div>
+  <div id="l-apps" role="tabpanel" aria-labelledby="p-apps"><div class="obras"><a class="obra" href="proyectos/hompers.html"><img src="portada/img/trabajos/hompers.webp" width="900" height="535" loading="lazy" alt="Captura de Hompers"><b>Hompers</b><span>Gestión inmobiliaria con agentes de IA y todos los contactos en un solo sitio.</span></a><a class="obra" href="proyectos/standia.html"><img src="portada/img/trabajos/standia.webp" width="900" height="535" loading="lazy" alt="Captura de STANDIA"><b>STANDIA</b><span>Oficina técnica con IA para constructores de stands, del correo a los planos.</span></a><a class="obra" href="proyectos/cantera.html"><img src="portada/img/trabajos/cantera.webp" width="900" height="535" loading="lazy" alt="Captura de Cantera"><b>Cantera</b><span>Cuotas, plantilla y documentos de un club de fútbol base en un solo panel.</span></a></div><ul class="mas-obras"><li><a href="proyectos/redes-piloto-automatico.html"><b>Mis redes se publican solas</b><span>Calendario, publicación y respaldo automático</span></a></li><li><a href="proyectos/crm-energia.html"><b>CRM para consultoría energética</b><span>Contratos, facturas revisadas y comisiones</span></a></li><li><a href="proyectos/crm-interno.html"><b>CRM interno de MPAI</b><span>De la primera conversación a la entrega</span></a></li><li><a href="proyectos/distail.html"><b>Distail</b><span>Recepción y captación con IA</span></a></li><li><a href="proyectos/facturetool.html"><b>FactureTool</b><span>Facturación para autónomos</span></a></li></ul></div>
+  <div id="l-webs" role="tabpanel" aria-labelledby="p-webs" hidden><div class="obras"><a class="obra" href="proyectos/mobles-monserda.html"><img src="portada/img/trabajos/mobles-monserda.webp" width="900" height="535" loading="lazy" alt="Captura de Mobles Monserdà"><b>Mobles Monserdà</b><span>Web de una tienda de muebles de Mollet, en castellano y catalán.</span></a><a class="obra" href="proyectos/tapaburguer.html"><img src="portada/img/trabajos/tapaburguer.webp" width="900" height="535" loading="lazy" alt="Captura de Bar Tapaburguer"><b>Bar Tapaburguer</b><span>Web, carta con QR en tres idiomas y reservas en línea.</span></a><a class="obra" href="proyectos/logopeda-ariadna.html"><img src="portada/img/trabajos/logopeda-ariadna.webp" width="900" height="535" loading="lazy" alt="Captura de Ariadna Vilchez"><b>Ariadna Vilchez</b><span>Web de una logopeda de Barcelona, con contacto por WhatsApp.</span></a></div><ul class="mas-obras"><li><a href="proyectos/excavaciones-dtr.html"><b>Excavaciones DTR</b><span>Presentación y petición de presupuesto</span></a></li><li><a href="proyectos/rustik.html"><b>Rustik Gastro Bar</b><span>Carta, galería y reserva de mesa</span></a></li><li><a href="proyectos/barbershop.html"><b>Barber Shop</b><span>Cita en línea en tres pasos</span></a></li></ul></div>
 </section>
-
-<section id="herramientas" class="seccion claro" data-componente="noria"></section>
-
-<section id="webs" class="seccion" data-componente="creaciones" data-tipo="web">
-  <!-- Enlaces sin JavaScript: componentes/creaciones.js los sustituye por las tarjetas -->
-  <div class="contenedor">
-    <h2 class="titulo-seccion">Páginas web</h2>
-    <ul>
-    <li><a href="proyectos/mobles-monserda.html">Mobles Monserdà — web de la tienda</a>: Web informativa para una tienda de muebles de Mollet del Vallès: la tienda, la exposición por dentro, los servicios y cómo llegar, en castellano y catalán.</li>
-    <li><a href="proyectos/excavaciones-dtr.html">Excavaciones DTR — web de presentación</a>: Carta de presentación para un profesional del movimiento de tierras en Cataluña: servicios, obras hechas, maquinaria y petición de presupuesto por WhatsApp.</li>
-    <li><a href="proyectos/logopeda-ariadna.html">Ariadna Vilchez — web de una logopeda</a>: Web para una logopeda de Barcelona: áreas de trabajo, quién es, ubicación, opiniones de pacientes y contacto por WhatsApp.</li>
-    <li><a href="proyectos/tapaburguer.html">Bar Tapaburguer — web, carta con QR y reservas</a>: Web del bar, carta en tres idiomas con QR para el flyer y las mesas, reserva online y un panel para platos, menú del día, avisos y reservas.</li>
-    <li><a href="proyectos/rustik.html">Rustik Gastro Bar — carta y reservas</a>: Sitio del restaurante con carta, galería y reserva de mesa, más un panel para que el propio negocio la actualice sin intermediarios.</li>
-    <li><a href="proyectos/barbershop.html">Barber Shop — cita online en tres pasos</a>: Selección de servicios, duración y precio antes de confirmar, con acceso de administración para el negocio.</li>
-    </ul>
-  </div>
-</section>
-
-<section id="precios" class="seccion">
-  <div class="contenedor">
-    <p class="antetitulo rev">Cómo se vende</p>
-    <h2 class="titulo-seccion rev">La escalera de valor: se empieza por lo aburrido y fiable</h2>
-    <p class="subtitulo rev">Se sube de nivel solo cuando el cliente está listo, no el primer día. Vender el orquestador completo a quien necesita un webhook es exactamente lo que este negocio no hace.</p>
-    <ol class="escalera">
-      <li class="peldano rev" style="--n:0">
-        <span class="num">0</span>
-        <h3>Diagnóstico del proceso</h3>
-        <p>Auditoría del proceso real antes de proponer nada. Siempre el primer paso.</p>
-      </li>
-      <li class="peldano rev" style="--n:1">
-        <span class="num">1</span>
-        <h3>Automatización sin IA</h3>
-        <p>Webhook → transformar → enviar. Proceso ya estructurado, reglas conocidas.</p>
-      </li>
-      <li class="peldano rev" style="--n:2">
-        <span class="num">2</span>
-        <h3>Clasificación o extracción con un modelo</h3>
-        <p>Un paso puntual de IA: leer y etiquetar correos, extraer datos de una factura.</p>
-      </li>
-      <li class="peldano rev" style="--n:3">
-        <span class="num">3</span>
-        <h3>Agente con documentos (RAG)</h3>
-        <p>Responde sobre catálogo, normativa interna o preguntas frecuentes del cliente.</p>
-      </li>
-      <li class="peldano rev" style="--n:4">
-        <span class="num">4</span>
-        <h3>Agente con acciones</h3>
-        <p>Además de responder, escribe en el CRM o agenda. Sube el riesgo, sube el precio.</p>
-      </li>
-      <li class="peldano rev" style="--n:5">
-        <span class="num">5</span>
-        <h3>Orquestador con subagentes</h3>
-        <p>El sistema completo, con varias ramas de proceso. Solo si lo anterior no basta.</p>
-      </li>
-    </ol>
-    <div class="rejilla-precio">
-      <article class="tarjeta rev">
-        <h3>De qué depende el precio</h3>
-        <ol class="lista-precio">
-          <li>Cuántos programas hay que conectar y si permiten conectarse directamente o hay que trabajar con exportaciones.</li>
-          <li>Cuánto texto libre o documentación tiene que leer el sistema, y cuántos casos raros aparecen.</li>
-          <li>Si solo responde o también escribe en tu CRM, agenda o facturación. Cuanto más puede hacer, más pruebas y controles lleva.</li>
-          <li>El volumen de uso al mes, que también marca el coste del modelo de IA.</li>
-        </ol>
-        <p class="precio-cierre">El precio se cierra por escrito antes de empezar, con el alcance detallado. Se cobra por alcance, no por horas.</p>
-      </article>
-      <article class="tarjeta rev">
-        <h3>Condiciones por escrito</h3>
-        <p class="precio-intro">Antes de empezar, el contrato deja claro:</p>
-        <ul class="lista-precio lista-garantias">
-          <li><strong>Mantenimiento.</strong> Si lo hay, cuánto dura, qué cubre y cómo se deja.</li>
-          <li><strong>Propiedad.</strong> A nombre de quién quedan los flujos, el código y las cuentas.</li>
-          <li><strong>Documentación al terminar.</strong> Cómo funciona, qué hacer si falla y cómo cambiarlo, para que pueda mantenerlo tu equipo u otro proveedor.</li>
-        </ul>
-      </article>
-    </div>
-    <p class="nota rev">El precio de cada proyecto se da después del diagnóstico, cerrado y por escrito (IVA no incluido). El mantenimiento es opcional y su cuota depende de lo crítico que sea el flujo.</p>
-  </div>
-</section>
-
-<section id="diferenciacion" class="seccion claro">
-  <div class="contenedor">
-    <p class="antetitulo rev">Por qué esto, no otra cosa</p>
-    <h2 class="titulo-seccion rev">El diferenciador no es la tecnología</h2>
-    <div class="rejilla-diff">
-      <article class="diff rev"><span class="num">01</span><div><h3>Criterio para no vender de más</h3><p>Buena parte de lo que un negocio pide como "un agente de IA" se resuelve mejor con automatización clásica. Saberlo distinguir separa este trabajo del consultor que mete IA en todo.</p></div></article>
-      <article class="diff rev"><span class="num">02</span><div><h3>Estándar de producción, no de demostración</h3><p>Control de errores por rama, límite de iteraciones, validación de salida, escalado explícito a una persona, registro de decisiones y estimación de coste por ejecución antes de dar un precio cerrado.</p></div></article>
-      <article class="diff rev"><span class="num">03</span><div><h3>El primer entregable es un diagnóstico</h3><p>No una propuesta de herramienta. El cliente paga por algo que funciona en producción y que puede auditar, no por una demo que se cae al tercer caso raro.</p></div></article>
-      <article class="diff rev"><span class="num">04</span><div><h3>Traducción sin jerga</h3><p>Qué es una llamada a herramienta, RAG o MCP explicado en términos de negocio, a alguien sin base técnica.</p></div></article>
-    </div>
-  </div>
-</section>
-
-<section id="para-quien" class="seccion">
-  <div class="contenedor">
-    <p class="antetitulo rev">Para quién</p>
-    <h2 class="titulo-seccion rev">Pymes y despachos profesionales sin departamento técnico</h2>
-    <p class="subtitulo rev">El ejemplo recurrente es una asesoría fiscal o contable, pero aplica a cualquier pyme con un proceso manual claro y una sola persona que decide.</p>
-    <div class="tabla-caja rev">
-      <table class="tabla">
-        <thead><tr><th scope="col">Perfil</th><th scope="col">Qué le importa</th><th scope="col">Qué se le promete</th></tr></thead>
-        <tbody>
-          <tr>
-            <th scope="row" class="fuerte">Dueño de asesoría</th>
-            <td data-l="Qué le importa">Que el equipo deje de perder horas en tareas mecánicas</td>
-            <td data-l="Qué se le promete">Se señala exactamente qué proceso automatizar primero y cuánto se ahorra</td>
-          </tr>
-          <tr>
-            <th scope="row" class="fuerte">Responsable de operaciones</th>
-            <td data-l="Qué le importa">Que no se rompa nada de lo que ya funciona</td>
-            <td data-l="Qué se le promete">Se construye con escalado a humano y registro: si falla, se ve y se corrige</td>
-          </tr>
-          <tr>
-            <th scope="row" class="fuerte">Emprendedor digital</th>
-            <td data-l="Qué le importa">Velocidad y coste</td>
-            <td data-l="Qué se le promete">Implementación rápida en n8n, con el flujo documentado</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <div id="sectores" class="sectores">
-      <h3 class="sectores-titulo rev">Los sectores donde más lo he visto</h3>
-      <div class="sectores-rejilla">
-        <a class="tarjeta sector rev" href="sectores/asesorias/"><h3>Asesorías y gestorías</h3><p>Correos, documentación y plazos que se acumulan cada trimestre.</p><span class="ver">Ver ejemplos <span aria-hidden="true">→</span></span></a>
-        <a class="tarjeta sector rev" href="sectores/clinicas/"><h3>Clínicas y centros</h3><p>Citas, recordatorios y llamadas que llegan fuera de horario.</p><span class="ver">Ver ejemplos <span aria-hidden="true">→</span></span></a>
-        <a class="tarjeta sector rev" href="sectores/restauracion/"><h3>Restauración</h3><p>Reservas, carta y reseñas gestionadas sin depender de una sola persona.</p><span class="ver">Ver ejemplos <span aria-hidden="true">→</span></span></a>
-        <a class="tarjeta sector rev" href="sectores/clubes/"><h3>Clubes y asociaciones</h3><p>Cuotas, inscripciones y comunicación con las familias.</p><span class="ver">Ver ejemplos <span aria-hidden="true">→</span></span></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="quien" class="seccion claro">
-  <div class="contenedor quien">
-    <figure class="quien-foto rev"><img src="img/marco.webp" alt="Marco Pavón Cobo" width="900" height="701" loading="lazy" decoding="async"></figure>
-    <div class="quien-texto">
-      <p class="antetitulo rev">Quién está detrás</p>
-      <h2 class="titulo-seccion rev">Marco Pavón Cobo</h2>
-      <p class="rev">Trabajo solo, con apoyo externo puntual. Vengo de años en integración de sistemas y telecomunicaciones antes de dedicarme a la automatización con IA: sé lo que es que algo falle un sábado y no haya nadie para arreglarlo, así que construyo para que eso no pase.</p>
-      <p class="rev">La tecnología está al alcance de cualquiera. Lo que decide el resultado es el criterio: qué se automatiza primero, qué no se toca, y qué hace el sistema cuando no está seguro.</p>
-      <p class="quien-promesa rev">Si no te hace falta un agente de IA, te lo digo en la propia llamada.</p>
-    </div>
-  </div>
-</section>
-
-<section id="compromisos" class="seccion">
-  <div class="contenedor">
-    <p class="antetitulo rev">Tus datos, seguros</p>
-    <h2 class="titulo-seccion rev">Cuatro compromisos en cada proyecto</h2>
-    <p class="subtitulo rev">Cuando el sistema trata datos de tus propios clientes, esto no es un anexo: condiciona cómo se construye desde el primer día.</p>
-    <div class="rejilla-4">
-      <article class="tarjeta rev"><span class="num">01</span><h3>Contrato de encargado del tratamiento</h3><p>Conforme al artículo 28 del RGPD, firmado antes de que el sistema acceda a un solo dato personal.</p></article>
-      <article class="tarjeta rev"><span class="num">02</span><h3>Solo los datos que hacen falta</h3><p>El sistema accede a los campos que necesita para su tarea, nunca a la base de datos completa.</p></article>
-      <article class="tarjeta rev"><span class="num">03</span><h3>Registro y conservación</h3><p>Cada decisión automática queda registrada, con un plazo de conservación definido.</p></article>
-      <article class="tarjeta rev"><span class="num">04</span><h3>Una persona revisa lo importante</h3><p>Las decisiones con consecuencias para alguien se escalan, no se automatizan sin revisión.</p></article>
-    </div>
-  </div>
-</section>
-
-<section id="objeciones" class="seccion claro">
-  <div class="contenedor">
-    <p class="antetitulo rev">Objeciones habituales</p>
-    <h2 class="titulo-seccion rev">Lo que se pregunta antes de decidirse</h2>
-    <div class="objeciones">
-      <article class="obj rev"><h3>"Esto es muy caro para mi tamaño"</h3><p>Se empieza por un solo proceso con retorno medible; si no sale la cuenta, no se hace.</p></article>
-      <article class="obj rev"><h3>"La IA se inventa cosas"</h3><p>Por eso hay validación de salida y escalado a humano: el agente no improvisa cuando no está seguro.</p></article>
-      <article class="obj rev"><h3>"Ya probamos algo así y no funcionó"</h3><p>Casi siempre falló por falta de control de errores y registro, no por el modelo. Ahí es donde se pone el trabajo.</p></article>
-      <article class="obj rev"><h3>"¿Y si nos deja tirados y nadie sabe mantenerlo?"</h3><p>Se entrega con documentación para que otra persona pueda mantenerlo, y el contrato fija desde el principio a nombre de quién quedan los flujos y las cuentas.</p></article>
-      <article class="obj obj-ancha rev"><h3>"Mis datos son confidenciales"</h3><p>El agente nunca toca los sistemas directamente: hay una capa intermedia controlada donde se ponen los límites. Cada proyecto que trata datos de clientes finales del negocio (no solo datos internos) se cubre con un contrato de encargado del tratamiento conforme al artículo 28 del RGPD, con minimización de datos (el agente solo accede a los campos que necesita, no a la base de datos completa) y una política clara de cuánto tiempo se conserva cada registro de decisión.</p></article>
-    </div>
-    <div id="faq" class="faq">
-      <p class="antetitulo rev">Preguntas frecuentes</p>
-      <h3 class="faq-titulo rev">Y lo que se pregunta antes de empezar</h3>
-      <div class="faq-rejilla">
-        <article class="faq-tarjeta rev"><span class="faq-num" aria-hidden="true">01</span><h4 class="faq-q" id="faq-q-0">¿Cuánto tarda en estar funcionando?</h4><button class="faq-boton" type="button" aria-expanded="false" aria-controls="faq-r-0"><span class="faq-boton-texto">Descubre</span><span aria-hidden="true">→</span></button><div class="faq-r" id="faq-r-0" role="region" aria-labelledby="faq-q-0" hidden><p>Depende del nivel. <mark>Una automatización sin IA puede estar en marcha en días</mark>; <mark>un agente con acciones necesita su batería de pruebas</mark> antes de <mark>tocar datos reales</mark>.</p></div></article>
-        <article class="faq-tarjeta rev"><span class="faq-num" aria-hidden="true">02</span><h4 class="faq-q" id="faq-q-1">¿Cómo sé si de verdad ahorro dinero?</h4><button class="faq-boton" type="button" aria-expanded="false" aria-controls="faq-r-1"><span class="faq-boton-texto">Descubre</span><span aria-hidden="true">→</span></button><div class="faq-r" id="faq-r-1" role="region" aria-labelledby="faq-q-1" hidden><p>Con <mark>indicadores de tu propio negocio</mark>: <mark>horas por proceso</mark>, <mark>errores manuales</mark>, <mark>tiempo de respuesta al cliente</mark>. Se mide <mark>antes de construir</mark>, en el diagnóstico.</p></div></article>
-        <article class="faq-tarjeta rev"><span class="faq-num" aria-hidden="true">03</span><h4 class="faq-q" id="faq-q-2">¿Qué garantiza que el sistema no se invente respuestas?</h4><button class="faq-boton" type="button" aria-expanded="false" aria-controls="faq-r-2"><span class="faq-boton-texto">Descubre</span><span aria-hidden="true">→</span></button><div class="faq-r" id="faq-r-2" role="region" aria-labelledby="faq-q-2" hidden><p>La forma en que está construido: <mark>busca el documento real antes de responder</mark>, <mark>comprueba que la respuesta tiene el formato esperado</mark>, y <mark>pasa el caso a una persona cuando no está seguro</mark>.</p></div></article>
-        <article class="faq-tarjeta rev"><span class="faq-num" aria-hidden="true">04</span><h4 class="faq-q" id="faq-q-3">¿Quién mantiene el sistema después?</h4><button class="faq-boton" type="button" aria-expanded="false" aria-controls="faq-r-3"><span class="faq-boton-texto">Descubre</span><span aria-hidden="true">→</span></button><div class="faq-r" id="faq-r-3" role="region" aria-labelledby="faq-q-3" hidden><p><mark>Se entrega con documentación</mark>, así que puede mantenerlo <mark>tu equipo</mark>, <mark>otro proveedor</mark>, o <mark>yo mismo</mark> con el mantenimiento opcional. Quién lo mantiene, en qué condiciones y a nombre de quién quedan las cuentas se deja por escrito en el contrato antes de empezar.</p></div></article>
-        <article class="faq-tarjeta rev"><span class="faq-num" aria-hidden="true">05</span><h4 class="faq-q" id="faq-q-4">¿Qué pasa con mis datos confidenciales?</h4><button class="faq-boton" type="button" aria-expanded="false" aria-controls="faq-r-4"><span class="faq-boton-texto">Descubre</span><span aria-hidden="true">→</span></button><div class="faq-r" id="faq-r-4" role="region" aria-labelledby="faq-q-4" hidden><p>El sistema <mark>nunca toca tus programas directamente</mark>: hay una <mark>capa intermedia controlada</mark> donde se <mark>fijan los límites de lo que puede leer y escribir</mark>.</p></div></article>
-        <article class="faq-tarjeta rev"><span class="faq-num" aria-hidden="true">06</span><h4 class="faq-q" id="faq-q-5">¿Puedo empezar por algo pequeño?</h4><button class="faq-boton" type="button" aria-expanded="false" aria-controls="faq-r-5"><span class="faq-boton-texto">Descubre</span><span aria-hidden="true">→</span></button><div class="faq-r" id="faq-r-5" role="region" aria-labelledby="faq-q-5" hidden><p>Es justo lo que recomiendo: <mark>un solo proceso con retorno medible</mark>, y <mark>ampliar después</mark> sobre <mark>una base que ya funciona</mark>.</p></div></article>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="proceso" class="seccion">
-  <div class="contenedor">
-    <p class="antetitulo rev">Cómo funciona</p>
-    <h2 class="titulo-seccion rev">De la primera llamada al mantenimiento</h2>
-    <ol class="pasos">
-      <li class="paso rev"><span class="num">1</span><div><h3>Diagnóstico inicial</h3><p>Llamada breve, sin coste, para entender el proceso real. Termina en una propuesta con alcance y precio cerrado si hay encaje.</p></div></li>
-      <li class="paso rev"><span class="num">2</span><div><h3>Propuesta con alcance cerrado</h3><p>Qué se automatiza, qué nivel de la escalera aplica, y qué NO se toca: explícito antes de empezar.</p></div></li>
-      <li class="paso rev"><span class="num">3</span><div><h3>Construcción con estándar de producción</h3><p>Control de errores, validación de salida, registro de decisiones y escalado a humano desde el primer flujo.</p></div></li>
-      <li class="paso rev"><span class="num">4</span><div><h3>Entrega documentada</h3><p>Se entrega con documentación de cómo funciona, qué hacer si falla y cómo cambiarlo, para que tu equipo u otro proveedor pueda mantenerlo. Dónde queda instalado se acuerda en el contrato.</p></div></li>
-      <li class="paso rev"><span class="num">5</span><div><h3>Mantenimiento opcional</h3><p>Monitorización, ajustes menores y una ventana de soporte, si el cliente lo quiere. Se ofrece, no se impone.</p></div></li>
-    </ol>
-  </div>
-</section>
-
-<section id="contacto" class="seccion claro">
-  <div class="contenedor">
-    <div class="caja-contacto rev">
-      <p class="antetitulo">Contacto</p>
-      <h2>¿Tienes un proceso que se está comiendo horas de tu equipo?</h2>
-      <p>El primer paso es una llamada breve, sin coste, para ver si hay un proceso concreto que merezca la pena automatizar. Si no lo hay, se dice así de claro.</p>
-      <p class="botones-contacto">
-        <a class="btn btn-blanco" href="https://calendar.app.google/FuUqrQmMr9a8dP4J6" target="_blank" rel="noopener">Reservar llamada — 20 min, gratis</a>
-        <a class="btn btn-contorno" href="https://wa.me/34931525368" target="_blank" rel="noopener">Escribir por WhatsApp</a>
-        <a class="btn btn-contorno" href="mailto:info@mpaitechnologies.es">o escribe un correo</a>
-      </p>
-      <p class="meta-contacto">info@mpaitechnologies.es &middot; WhatsApp 931 525 368<br><span>Trato directo conmigo: marco@mpaitechnologies.es</span></p>
-    </div>
-  </div>
-</section>
-
-<section id="aviso-legal" class="seccion">
-  <div class="contenedor">
-    <p class="antetitulo rev">Información legal</p>
-    <h2 class="titulo-seccion rev">Aviso legal</h2>
-    <p class="subtitulo rev">Datos identificativos del titular de este sitio web, conforme al artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE).</p>
-    <div class="legal rev">
-      <dl class="legal-datos">
-        <dt>Titular</dt><dd>Marco Pavón Cobo</dd>
-        <dt>NIF</dt><dd>46717689C</dd>
-        <dt>Domicilio</dt><dd>C/ Mirador, 8 &middot; 08105 Sant Fost de Campsentelles (Barcelona), España</dd>
-        <dt>Correo de contacto</dt><dd><a href="mailto:info@mpaitechnologies.es">info@mpaitechnologies.es</a></dd>
-        <dt>Actividad</dt><dd>Consultoría de automatización y agentes de inteligencia artificial, prestada como profesional autónomo bajo el nombre comercial MPAI-Technologies.</dd>
-      </dl>
-      <h3>Datos personales</h3>
-      <p>Este sitio no tiene cookies ni herramientas de analítica y no carga ningún recurso de terceros. Solo recoge datos personales si rellenas un formulario (el autodiagnóstico gratuito o un cuestionario de proyecto) y siempre con tu consentimiento. También puedes contactar por correo electrónico, por WhatsApp o reservando una llamada en la agenda de Google. Qué datos se tratan en cada caso, para qué, durante cuánto tiempo y cómo ejercer tus derechos se explica en la <a href="privacidad/">política de privacidad</a>. Sobre cookies, en la <a href="cookies/">política de cookies</a>.</p>
-      <h3>Contenidos</h3>
-      <p>Los textos, el logotipo y el diseño de este sitio son de su titular. Los plazos que aparecen son orientativos y no constituyen una oferta contractual: cada proyecto se cierra por escrito con su propio alcance y precio.</p>
-      <h3>Legislación aplicable</h3>
-      <p>Esta relación se rige por la legislación española. Para cualquier controversia son competentes los juzgados y tribunales del domicilio del titular, salvo que la normativa de consumo disponga otro fuero.</p>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer class="pie">
-  <div class="contenedor pie-int">
-    <img src="img/logo-320.png" width="48" height="48" alt="MPAI-Technologies">
-    <p class="pie-marca">MPAI-Technologies — IA para negocios</p>
-    <p>Consultoría de automatización y agentes de IA para pymes españolas.</p>
-    <nav class="pie-enlaces" aria-label="Pie">
-      <a href="#que-hago">Qué hago</a><a href="#creaciones">Creaciones</a><a href="#webs">Webs y landings</a><a href="#sectores">Sectores</a><a href="#precios">Precios</a><a href="diagnostico/">Autodiagnóstico gratis</a><a href="#proceso">Proceso</a><a href="#contacto">Contacto</a><a href="checklist-implantacion-segura/">Checklist de implantación</a><a href="consultoria-n8n-agentes-ia/">Consultoría n8n y agentes de IA</a><a href="desarrollo-apps-webs/">Apps y páginas web</a><a href="automatizacion-ia-barcelona/">IA para pymes en Barcelona</a>
-    </nav>
-    <p class="pie-contacto"><a href="https://wa.me/34931525368" target="_blank" rel="noopener">WhatsApp — 931 525 368</a> &middot; <a href="mailto:info@mpaitechnologies.es">info@mpaitechnologies.es</a> &middot; Sant Fost de Campsentelles, Barcelona</p>
-    <p class="pie-legal">Marco Pavón Cobo &middot; NIF 46717689C &middot; <a href="#aviso-legal">Aviso legal</a> &middot; <a href="privacidad/">Privacidad</a> &middot; <a href="cookies/">Cookies</a></p>
-  </div>
+<section class="banda noria" id="herramientas" aria-label="Con qué trabajo"></section>
+<section class="banda lima" id="horas" aria-labelledby="th"><div class="dos">
+  <div><h2 id="th">Mira cuánto tiempo se te va.</h2><p class="intro">Mueve los controles con las horas que dedicas tú. Las gráficas cambian al momento.</p>
+  <div class="mandos"></div><p class="nota">Son tus horas por 47 semanas laborables. Es el tiempo que se va ahora, no una promesa de ahorro.</p></div>
+  <div class="panel"><div class="cifras" aria-hidden="true"><p><b class="anual">0 h</b><span>al año haciendo lo mismo</span></p><p><b class="jorn">0</b><span>jornadas de 8 horas</span></p></div>
+  <div class="graf" aria-hidden="true"></div>
+  <div class="reparto" aria-hidden="true"><svg class="aro" viewBox="0 0 200 200"></svg><ul></ul></div><p class="oculto" role="status"></p></div>
+</div></section>
+<section class="banda piedra" id="quien" aria-labelledby="tq"><div class="yo">
+  <img class="foto" src="img/marco.webp" alt="Marco Pavón Cobo" width="900" height="701" loading="lazy" decoding="async">
+  <div><h2 id="tq">Marco Pavón Cobo</h2><p class="gorda">Si no te hace falta un agente de IA, te lo digo.</p><p>Trabajo solo, con apoyo externo puntual. Vengo de años en integración de sistemas y telecomunicaciones. Sé lo que es que algo falle un sábado y no haya nadie para arreglarlo, así que construyo para que no pase.</p><p>La tecnología está al alcance de cualquiera. Lo que decide el resultado es el criterio: qué se automatiza primero, qué no se toca y qué hace el sistema cuando no está seguro.</p></div>
+</div></section>
+<section class="banda blanca" id="preguntas" aria-labelledby="tf"><div class="dos"><h2 id="tf">Lo que me preguntan antes de empezar</h2><div class="preguntas"><details open><summary>¿Y si la IA se inventa cosas?</summary><p>Busca el documento real antes de responder y comprueba que la respuesta tiene el formato esperado. Si no está segura, pasa el caso a una persona.</p></details><details><summary>¿Cuánto tarda en estar funcionando?</summary><p>Depende de la tarea. Una automatización sin IA puede estar en marcha en días. Un agente que actúa en tus programas necesita pruebas antes de tocar datos reales.</p></details><details><summary>¿Cómo sé si de verdad ahorro dinero?</summary><p>Con números de tu negocio: horas que se van en la tarea, errores a mano y tiempo que tardas en responder a un cliente. Se miden en el diagnóstico, antes de construir.</p></details><details><summary>¿Quién lo mantiene después?</summary><p>Se entrega documentado, así que puede mantenerlo tu equipo, otro proveedor o yo, con un mantenimiento opcional. En el contrato queda escrito a nombre de quién están las cuentas y los flujos.</p></details><details><summary>¿Qué pasa con los datos de mis clientes?</summary><p>El sistema solo accede a los campos que necesita. Antes de tocar un dato personal se firma un contrato de encargado del tratamiento, conforme al artículo 28 del RGPD, y cada decisión automática queda registrada.</p></details><details><summary>¿Puedo empezar por algo pequeño?</summary><p>Es lo que recomiendo: un proceso, que se note, y ampliar después sobre algo que ya funciona.</p></details></div></div></section>
+<footer class="contacto" id="contacto" aria-labelledby="ct"><span class="ancla" id="aviso-legal"></span>
+  <h2 id="ct">Habla con Marco</h2>
+  <div class="vias"><a class="wa" href="https://wa.me/34931525368" target="_blank" rel="noopener"><b>WhatsApp</b>931 525 368</a><a href="mailto:info@mpaitechnologies.es"><b>Correo</b>info@mpaitechnologies.es</a><a href="https://www.instagram.com/mpai.technologies/" target="_blank" rel="noopener"><b>Instagram</b>@mpai.technologies</a><a href="https://www.linkedin.com/company/mpai-technologies" target="_blank" rel="noopener"><b>LinkedIn, empresa</b>MPAI Technologies</a><a href="https://www.linkedin.com/in/marco-pavon-cobo" target="_blank" rel="noopener"><b>LinkedIn, Marco</b>Perfil profesional</a></div>
+  <nav class="mas-paginas" aria-label="Más páginas"><a href="consultoria-n8n-agentes-ia/">Consultoría n8n y agentes de IA</a><a href="automatizacion-ia-barcelona/">IA para pymes en Barcelona</a><a href="desarrollo-apps-webs/">Aplicaciones y páginas web</a><a href="guias/crm-sector-energetico/">Guía de CRM para energía</a><a href="checklist-implantacion-segura/">Checklist de implantación segura</a></nav><p class="legal"><a href="aviso-legal/">Aviso legal</a><a href="privacidad/">Privacidad</a><a href="cookies/">Cookies</a><button type="button" id="ligero">Quitar animaciones</button></p>
 </footer>
-
-<a class="wa-flotante wa-escondido" href="https://wa.me/34931525368" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al 931 525 368"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.85 9.85 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.03c-.25.7-1.24 1.28-2.02 1.45-.55.11-1.26.2-3.66-.79-3.07-1.27-5.05-4.4-5.2-4.6-.15-.2-1.24-1.65-1.24-3.15s.78-2.23 1.06-2.53c.26-.28.58-.35.77-.35h.55c.18 0 .42-.03.65.5.25.6.85 2.08.92 2.23.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.18-.31.4-.44.53-.15.15-.31.31-.13.6.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.47.13.65-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.67-.15.28.1 1.75.82 2.05.97.3.15.5.23.57.35.08.13.08.73-.17 1.43z"/></svg></a>
-
-<script type="module" src="app.js"></script>
-<script src="temporada.js" defer></script>
-</body>
-</html>
+<script src="portada/inicio.js"></script>
+<script type="module" src="portada/resto.js"></script>
+</body></html>

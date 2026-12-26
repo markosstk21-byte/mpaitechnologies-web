@@ -12,32 +12,27 @@
 <meta property="og:title" content="Hompers — gestión inmobiliaria con agentes de IA">
 <meta property="og:description" content="Herramienta a medida para una inmobiliaria: todos los leads en un solo sitio, una «carta a los Reyes» que puntúa a cada cliente, Nora al teléfono y en WhatsApp, y notas de voz de los comerciales que ponen la ficha al día.">
 <meta property="og:image" content="https://mpaitechnologies.es/og.png">
-<meta name="theme-color" content="#050a14">
+<meta name="theme-color" content="#D9DCDA">
 <link rel="icon" type="image/png" href="../img/logo-320.png">
-<link rel="stylesheet" href="../estilos.css">
-<link rel="stylesheet" href="../componentes/componentes.css">
-<link rel="stylesheet" href="proyecto.css">
+<link rel="preload" href="../portada/fuentes/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../portada/interior.css">
 </head>
-<body class="pagina-proyecto">
+<body class="proyecto">
+<a class="salto" href="#contenido">Saltar al contenido</a>
 <header class="cabecera">
-  <a class="marca" href="../" aria-label="MPAI-Technologies, ir al inicio">
-    <img src="../img/logo-320.png" width="32" height="32" alt="">
-    <span>MPAI-Technologies</span>
-  </a>
-  <nav class="cabecera-acciones" aria-label="Principal">
-    <a class="btn btn-fantasma" href="../#creaciones">← Creaciones</a>
-    <a class="btn btn-principal" href="mailto:info@mpaitechnologies.es">Pedir diagnóstico</a>
-  </nav>
+  <a class="marca" href="../" aria-label="MPAI-Technologies, ir al inicio"><img src="../img/logo-320.png" width="44" height="44" alt=""><span>MPAI-Technologies</span></a>
+  <button class="abre" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+  <nav id="menu" aria-label="Principal"><a href="../#sectores">Sectores</a><a href="../#trabajos">Trabajos</a><a href="../#diagnostico">Autodiagnóstico</a><a href="../#quien">Quién soy</a><a href="mailto:info@mpaitechnologies.es">Correo</a><a class="wa" href="https://wa.me/34931525368" target="_blank" rel="noopener">WhatsApp</a></nav>
 </header>
-<main>
-<section id="portada" class="seccion pr-hero">
+<main id="contenido">
+<section id="portada" class="seccion hero pr-hero">
   <div class="contenedor pr-hero-grid pr-hero-ancho">
     <div class="pr-hero-texto">
-      <p class="antetitulo">Creaciones · Herramienta a medida con agentes de IA</p>
+      <nav class="migas" aria-label="Estás en"><a href="../">Inicio</a> <span>/</span> <a href="../#trabajos">Trabajos</a></nav>
       <h1 class="pr-titulo">Hompers — gestión inmobiliaria con agentes de IA</h1>
       <p class="pr-frase">Herramienta a medida para una inmobiliaria: todos los leads en un solo sitio, una «carta a los Reyes» que puntúa a cada cliente, Nora al teléfono y en WhatsApp, y notas de voz de los comerciales que ponen la ficha al día.</p>
       <p class="pr-estado"><span class="cr-estado cr-uso">Cliente</span> <span>Inmobiliaria</span> <a class="cr-colab-sello" href="https://iabusiness.es/" target="_blank" rel="noopener">En colaboración con IABusiness</a></p>
-      <p class="pr-botones"><a class="btn btn-principal" href="#galeria">Ver las pantallas</a><a class="btn btn-fantasma" href="https://mpaitechnologies.orios.es/hompers/demo/?guia#/hoy" target="_blank" rel="noopener">Abrir la demo guiada <span aria-hidden="true">↗</span></a></p>
+      <p class="pr-botones"><a class="btn btn-principal" href="#galeria">Ver las pantallas</a><a class="btn btn-fantasma" href="https://mpaitechnologies.orios.es/hompers/demo/?guia#/hoy" target="_blank" rel="noopener">Abrir la demo guiada</a></p>
     </div>
     <figure class="pr-pantalla">
         <div class="pr-marco"><video controls playsinline preload="none" poster="../img/proyectos/hompers/hompers-video-poster.jpg" aria-label="Vídeo explicativo de la herramienta de Hompers"><source src="../img/proyectos/hompers/hompers-video.mp4" type="video/mp4"><track kind="subtitles" srclang="es" label="Español" src="../img/proyectos/hompers/hompers-video.vtt">Tu navegador no reproduce este vídeo.</video></div>
@@ -47,7 +42,6 @@
 </section>
 <section id="problema" class="seccion claro">
   <div class="contenedor">
-    <p class="antetitulo">El punto de partida</p>
     <h2 class="titulo-seccion">El problema</h2>
     <p class="subtitulo">Los contactos llegaban por muchos sitios a la vez (Google Ads, Instagram, WhatsApp, correo, web y teléfono) y había que pasarlos a mano. Hacía falta un único sitio donde cada cliente tuviera su ficha y su puntuación, el tablero avanzara solo y los comerciales pudieran seguir trabajando como siempre, desde el móvil.</p>
     <div class="pr-aviso" role="note"><p>Las pantallas son de la <strong>demostración guiada</strong> de la herramienta: los clientes, inmuebles, llamadas y cifras que aparecen son <strong>datos inventados</strong> para enseñarla, no datos reales de la inmobiliaria.</p></div>
@@ -55,24 +49,21 @@
 </section>
 <section id="que-hace" class="seccion">
   <div class="contenedor">
-    <p class="antetitulo">Qué se hizo</p>
     <h2 class="titulo-seccion">Todo lo que hace</h2>
-    <div class="pr-rejilla pr-funciones"><article class="tarjeta"><span class="num">01</span><h3>Hoy: solo lo que necesita a una persona</h3><ul class="pr-lista"><li>Resumen de la noche y la mañana: leads nuevos, cartas respondidas, visitas y operaciones vivas.</li><li>«Lo que os toca hoy»: solo las tareas que necesitan a alguien del equipo, con la puntuación de cada cliente.</li><li>Visitas de hoy y mañana, con quién las reservó.</li><li>Columna en directo con lo que hacen las personas y los agentes de IA.</li></ul></article><article class="tarjeta"><span class="num">02</span><h3>Entrada de leads</h3><ul class="pr-lista"><li>Google Ads, Instagram y WhatsApp (desde GoHighLevel), correo, web, recomendaciones y llamadas, en una sola lista con su origen.</li><li>Al entrar un lead se crea su ficha, sale la carta y se puntúa sin que nadie lo copie a mano.</li><li>Cada lead muestra lo que el sistema ya ha hecho por su cuenta y en qué fase del tablero está.</li></ul></article><article class="tarjeta"><span class="num">03</span><h3>Carta a los Reyes y cualificación</h3><ul class="pr-lista"><li>Formulario para el móvil que llega por WhatsApp y correo: qué busca, zona, habitaciones, presupuesto, financiación y plazo.</li><li>Lo que marca el cliente cae en su ficha y se puntúa: presupuesto frente a la zona, financiación, prisa, datos completos y perfil.</li><li>Si la búsqueda no es realista, se prepara una respuesta amable con alternativas.</li><li>La referencia es la tabla de precios por zona de la propia inmobiliaria.</li></ul></article><article class="tarjeta"><span class="num">04</span><h3>Tablero de operaciones</h3><ul class="pr-lista"><li>Del lead a las llaves: lead, cualificado, buscando, visita, oferta, banco, notaría y llaves.</li><li>Las tarjetas avanzan solas cuando llega la carta, se hace una visita o un comercial manda una nota.</li><li>También se arrastran a mano, y cada movimiento queda apuntado con quién y cuándo.</li></ul></article><article class="tarjeta"><span class="num">05</span><h3>Comerciales por nota de voz</h3><ul class="pr-lista"><li>Los comerciales no tocan el sistema: mandan una nota de voz, un WhatsApp o un correo, como siempre.</li><li>La IA la entiende y pone al día la ficha, el tablero y las tareas, y prepara el correo que toque.</li><li>Cada comercial con su zona, sus clientes y sus visitas.</li></ul></article><article class="tarjeta"><span class="num">06</span><h3>Inmuebles y visitas</h3><ul class="pr-lista"><li>Los inmuebles entran a mano, desde el correo de agencias y promotoras o desde las alertas de los portales.</li><li>Cada inmueble se cruza con los clientes a los que les encaja, y se les avisa con un mensaje con su nombre y los huecos libres.</li><li>Agenda de visitas por inmueble: Nora, el WhatsApp y los comerciales reservan solo en los huecos libres.</li><li>Análisis de compra: rentabilidad bruta y neta para inversores, y lo que cuesta entrar a vivir para familias.</li></ul></article><article class="tarjeta"><span class="num">07</span><h3>Nora, al teléfono y en WhatsApp</h3><ul class="pr-lista"><li>Agente de IA que coge el teléfono cuando el equipo no puede, también fuera de horario, y dice que es una asistente virtual.</li><li>Cualifica, reserva visitas sobre los huecos libres y lo apunta todo en la ficha.</li><li>Por WhatsApp contesta al momento, manda la carta y ofrece pisos con botones.</li></ul></article><article class="tarjeta"><span class="num">08</span><h3>Conexiones y panel de dirección</h3><ul class="pr-lista"><li>Conectado a lo que ya usa el equipo: Google Ads, GoHighLevel, el correo, WhatsApp y el calendario; Notion sigue mientras convivan.</li><li>Panel para los socios: de dónde vienen los clientes, cuántos son buenos, operaciones por fase y resultados de cada comercial.</li></ul></article></div>
+    <div class="pr-rejilla pr-funciones"><article class="tarjeta"><h3>Hoy: solo lo que necesita a una persona</h3><ul class="pr-lista"><li>Resumen de la noche y la mañana: leads nuevos, cartas respondidas, visitas y operaciones vivas.</li><li>«Lo que os toca hoy»: solo las tareas que necesitan a alguien del equipo, con la puntuación de cada cliente.</li><li>Visitas de hoy y mañana, con quién las reservó.</li><li>Columna en directo con lo que hacen las personas y los agentes de IA.</li></ul></article><article class="tarjeta"><h3>Entrada de leads</h3><ul class="pr-lista"><li>Google Ads, Instagram y WhatsApp (desde GoHighLevel), correo, web, recomendaciones y llamadas, en una sola lista con su origen.</li><li>Al entrar un lead se crea su ficha, sale la carta y se puntúa sin que nadie lo copie a mano.</li><li>Cada lead muestra lo que el sistema ya ha hecho por su cuenta y en qué fase del tablero está.</li></ul></article><article class="tarjeta"><h3>Carta a los Reyes y cualificación</h3><ul class="pr-lista"><li>Formulario para el móvil que llega por WhatsApp y correo: qué busca, zona, habitaciones, presupuesto, financiación y plazo.</li><li>Lo que marca el cliente cae en su ficha y se puntúa: presupuesto frente a la zona, financiación, prisa, datos completos y perfil.</li><li>Si la búsqueda no es realista, se prepara una respuesta amable con alternativas.</li><li>La referencia es la tabla de precios por zona de la propia inmobiliaria.</li></ul></article><article class="tarjeta"><h3>Tablero de operaciones</h3><ul class="pr-lista"><li>Del lead a las llaves: lead, cualificado, buscando, visita, oferta, banco, notaría y llaves.</li><li>Las tarjetas avanzan solas cuando llega la carta, se hace una visita o un comercial manda una nota.</li><li>También se arrastran a mano, y cada movimiento queda apuntado con quién y cuándo.</li></ul></article><article class="tarjeta"><h3>Comerciales por nota de voz</h3><ul class="pr-lista"><li>Los comerciales no tocan el sistema: mandan una nota de voz, un WhatsApp o un correo, como siempre.</li><li>La IA la entiende y pone al día la ficha, el tablero y las tareas, y prepara el correo que toque.</li><li>Cada comercial con su zona, sus clientes y sus visitas.</li></ul></article><article class="tarjeta"><h3>Inmuebles y visitas</h3><ul class="pr-lista"><li>Los inmuebles entran a mano, desde el correo de agencias y promotoras o desde las alertas de los portales.</li><li>Cada inmueble se cruza con los clientes a los que les encaja, y se les avisa con un mensaje con su nombre y los huecos libres.</li><li>Agenda de visitas por inmueble: Nora, el WhatsApp y los comerciales reservan solo en los huecos libres.</li><li>Análisis de compra: rentabilidad bruta y neta para inversores, y lo que cuesta entrar a vivir para familias.</li></ul></article><article class="tarjeta"><h3>Nora, al teléfono y en WhatsApp</h3><ul class="pr-lista"><li>Agente de IA que coge el teléfono cuando el equipo no puede, también fuera de horario, y dice que es una asistente virtual.</li><li>Cualifica, reserva visitas sobre los huecos libres y lo apunta todo en la ficha.</li><li>Por WhatsApp contesta al momento, manda la carta y ofrece pisos con botones.</li></ul></article><article class="tarjeta"><h3>Conexiones y panel de dirección</h3><ul class="pr-lista"><li>Conectado a lo que ya usa el equipo: Google Ads, GoHighLevel, el correo, WhatsApp y el calendario; Notion sigue mientras convivan.</li><li>Panel para los socios: de dónde vienen los clientes, cuántos son buenos, operaciones por fase y resultados de cada comercial.</li></ul></article></div>
   </div>
 </section>
 <section id="roles" class="seccion claro">
   <div class="contenedor">
-    <p class="antetitulo">Quién hace qué</p>
     <h2 class="titulo-seccion">El equipo y sus agentes de IA</h2>
     <p class="subtitulo">Cuatro agentes de IA hacen el trabajo repetitivo; las personas del equipo revisan y deciden. En la columna «Lo que está haciendo el equipo» se ve quién ha hecho cada cosa.</p>
-    <div class="pr-rejilla pr-roles"><article class="tarjeta"><span class="num">A</span><h3>Nora</h3><ul class="pr-lista"><li>Agente de IA de teléfono y WhatsApp.</li></ul></article><article class="tarjeta"><span class="num">B</span><h3>Asistente de leads</h3><ul class="pr-lista"><li>Agente de IA: fichas, cartas y puntuación.</li></ul></article><article class="tarjeta"><span class="num">C</span><h3>Asistente de inmuebles</h3><ul class="pr-lista"><li>Agente de IA: altas, cruce con clientes y avisos.</li></ul></article><article class="tarjeta"><span class="num">D</span><h3>Asistente de notas</h3><ul class="pr-lista"><li>Agente de IA: lo que cuentan los comerciales.</li></ul></article></div>
+    <div class="pr-rejilla pr-roles"><article class="tarjeta"><h3>Nora</h3><ul class="pr-lista"><li>Agente de IA de teléfono y WhatsApp.</li></ul></article><article class="tarjeta"><h3>Asistente de leads</h3><ul class="pr-lista"><li>Agente de IA: fichas, cartas y puntuación.</li></ul></article><article class="tarjeta"><h3>Asistente de inmuebles</h3><ul class="pr-lista"><li>Agente de IA: altas, cruce con clientes y avisos.</li></ul></article><article class="tarjeta"><h3>Asistente de notas</h3><ul class="pr-lista"><li>Agente de IA: lo que cuentan los comerciales.</li></ul></article></div>
   </div>
 </section>
 <section id="galeria" class="seccion">
   <div class="contenedor">
-    <p class="antetitulo">Galería</p>
     <h2 class="titulo-seccion">Las pantallas</h2>
-    <p class="subtitulo">Pulsa una para verla a pantalla completa; con el teclado, ← → cambian de pantalla y Esc la cierra.</p>
+    <p class="subtitulo">Pulsa una para verla a pantalla completa; con el teclado, las flechas cambian de pantalla y Esc la cierra.</p>
     <ul class="pr-galeria" id="galeria-lista"></ul>
     <noscript><p class="subtitulo">La galería necesita JavaScript.</p></noscript>
   </div>
@@ -80,17 +71,22 @@
 <section id="contacto" class="seccion claro">
   <div class="contenedor">
     <div class="caja-contacto">
-      <p class="antetitulo">Hablemos</p>
       <h2>Quiero algo así para mi negocio</h2>
       <p>Cuéntame tu caso. Si no merece la pena automatizarlo, te lo diré así de claro.</p>
       <div class="botones-contacto">
-        <a class="btn btn-blanco" href="mailto:info@mpaitechnologies.es?subject=He%20visto%20Hompers%20en%20tu%20web">Escríbeme <span aria-hidden="true">→</span></a>
-        <a class="btn btn-contorno" href="../#creaciones">← Todas las creaciones</a>
+        <a class="btn btn-blanco" href="mailto:info@mpaitechnologies.es?subject=He%20visto%20Hompers%20en%20tu%20web">Escribir un correo</a><a class="btn btn-contorno" href="https://wa.me/34931525368" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-contorno" href="../#trabajos">Todos los trabajos</a>
       </div>
     </div>
   </div>
 </section>
 </main>
+<footer class="contacto" id="contacto-pie">
+  <h2>Habla con Marco</h2>
+  <div class="vias"><a class="wa" href="https://wa.me/34931525368" target="_blank" rel="noopener"><b>WhatsApp</b>931 525 368</a><a href="mailto:info@mpaitechnologies.es"><b>Correo</b>info@mpaitechnologies.es</a><a href="https://www.instagram.com/mpai.technologies/" target="_blank" rel="noopener"><b>Instagram</b>@mpai.technologies</a><a href="https://www.linkedin.com/company/mpai-technologies" target="_blank" rel="noopener"><b>LinkedIn, empresa</b>MPAI Technologies</a><a href="https://www.linkedin.com/in/marco-pavon-cobo" target="_blank" rel="noopener"><b>LinkedIn, Marco</b>Perfil profesional</a></div>
+  <nav class="mas-paginas" aria-label="Más páginas"><a href="../sectores/asesorias/">Asesorías</a><a href="../sectores/clinicas/">Clínicas</a><a href="../sectores/restauracion/">Restauración</a><a href="../sectores/clubes/">Clubes</a><a href="../consultoria-n8n-agentes-ia/">Consultoría n8n y agentes de IA</a><a href="../automatizacion-ia-barcelona/">IA para pymes en Barcelona</a><a href="../desarrollo-apps-webs/">Aplicaciones y páginas web</a><a href="../guias/crm-sector-energetico/">Guía de CRM para energía</a><a href="../checklist-implantacion-segura/">Checklist de implantación segura</a></nav>
+  <p class="legal"><a href="../aviso-legal/">Aviso legal</a><a href="../privacidad/">Privacidad</a><a href="../cookies/">Cookies</a><button type="button" id="ligero">Quitar animaciones</button></p>
+</footer>
 <dialog id="visor" class="visor" aria-label="Visor de pantallas">
   <div class="visor-caja">
     <img id="visor-img" alt="">
@@ -100,18 +96,8 @@
     <button type="button" class="visor-b visor-next" aria-label="Pantalla siguiente">›</button>
   </div>
 </dialog>
-<footer class="pie">
-  <div class="contenedor pie-int">
-    <img src="../img/logo-320.png" width="48" height="48" alt="MPAI-Technologies">
-    <p class="pie-marca">MPAI-Technologies — IA para negocios</p>
-    <p>Consultoría de automatización y agentes de IA para pymes españolas.</p>
-    <nav class="pie-enlaces" aria-label="Pie">
-      <a href="../#que-hago">Qué hago</a><a href="../#creaciones">Creaciones</a><a href="../#precios">Precios</a><a href="../#contacto">Contacto</a><a href="../#aviso-legal">Aviso legal</a>
-    </nav>
-    <p class="pie-legal">Marco Pavón Cobo &middot; NIF 46717689C &middot; <a href="mailto:info@mpaitechnologies.es">info@mpaitechnologies.es</a></p>
-  </div>
-</footer>
 <script type="application/json" id="pantallas">{"alt": "Pantalla de Hompers: ", "pantallas": [["../img/proyectos/hompers/01", "Hoy: resumen de la noche, lo que os toca y las visitas de hoy y mañana."], ["../img/proyectos/hompers/02", "Entrada de leads: todos los canales en una lista, y lo que el sistema ha hecho solo con cada uno."], ["../img/proyectos/hompers/03", "Carta a los Reyes: lo que rellena el cliente en el móvil cae en su ficha, puntuado."], ["../img/proyectos/hompers/04", "Operaciones: tablero del lead a las llaves, que avanza solo o se arrastra a mano."], ["../img/proyectos/hompers/05", "Comerciales: la nota de voz del comercial, y la IA pone al día la ficha y las tareas."], ["../img/proyectos/hompers/06", "Inmuebles: la cartera cruzada con los clientes a los que encaja cada piso."], ["../img/proyectos/hompers/07", "Llamadas de Nora: la conversación entera y lo que ha hecho después."], ["../img/proyectos/hompers/08", "Panel de dirección: origen de los clientes, operaciones por fase y comerciales."]]}</script>
 <script type="module" src="proyecto.js"></script>
+<script src="../portada/interior.js" defer></script>
 </body>
 </html>

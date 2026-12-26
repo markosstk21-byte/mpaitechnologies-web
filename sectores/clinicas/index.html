@@ -13,7 +13,7 @@
 <meta property="og:title" content="Automatización para clínicas: citas, recordatorios y llamadas | MPAI">
 <meta property="og:description" content="Automatización para clínicas y centros: recordatorios de cita, reservas por WhatsApp y llamadas fuera de horario. Qué se automatiza, qué no y qué pasa con los datos.">
 <meta property="og:image" content="https://mpaitechnologies.es/og.png">
-<meta name="theme-color" content="#050a14">
+<meta name="theme-color" content="#D9DCDA">
 <link rel="icon" type="image/png" href="../../img/logo-320.png">
 <script type="application/ld+json">
 {
@@ -56,95 +56,79 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="../../estilos.css">
-<link rel="stylesheet" href="../../componentes/componentes.css">
+<link rel="preload" href="../../portada/fuentes/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../portada/interior.css">
 </head>
-<body class="pagina-interior">
+<body class="de-sector" style="--c:#93E4D6;--t:#1E2224">
+<a class="salto" href="#contenido">Saltar al contenido</a>
 <header class="cabecera">
-  <a class="marca" href="../../" aria-label="MPAI-Technologies, ir al inicio">
-    <img src="../../img/logo-320.png" width="32" height="32" alt="">
-    <span>MPAI-Technologies</span>
-  </a>
-  <nav class="cabecera-acciones" aria-label="Principal">
-    <a class="btn btn-fantasma" href="../../">← Inicio</a>
-    <a class="btn btn-principal" href="https://calendar.app.google/FuUqrQmMr9a8dP4J6" target="_blank" rel="noopener">Reservar llamada</a>
-  </nav>
+  <a class="marca" href="../../" aria-label="MPAI-Technologies, ir al inicio"><img src="../../img/logo-320.png" width="44" height="44" alt=""><span>MPAI-Technologies</span></a>
+  <button class="abre" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+  <nav id="menu" aria-label="Principal"><a href="../../#sectores">Sectores</a><a href="../../#trabajos">Trabajos</a><a href="../../#diagnostico">Autodiagnóstico</a><a href="../../#quien">Quién soy</a><a href="mailto:info@mpaitechnologies.es">Correo</a><a class="wa" href="https://wa.me/34931525368" target="_blank" rel="noopener">WhatsApp</a></nav>
 </header>
-<main>
-<section class="seccion">
+<main id="contenido">
+<section class="seccion hero partido color" style="--c:#93E4D6;--t:#1E2224">
   <div class="contenedor">
-    <p class="antetitulo">Sectores · Clínicas y centros</p>
+    <nav class="migas" aria-label="Estás en"><a href="../../">Inicio</a> <span>/</span> <a href="../../#sectores">Sectores</a></nav>
     <h1 class="int-titulo">Automatización para clínicas y centros</h1>
     <p class="int-frase">Citas, recordatorios y llamadas que llegan fuera de horario, con los datos de los pacientes bajo control.</p>
-    <p class="int-botones"><a class="btn btn-principal" href="https://calendar.app.google/FuUqrQmMr9a8dP4J6" target="_blank" rel="noopener">Reservar llamada</a><a class="btn btn-fantasma" href="#ejemplos">Ver ejemplos <span aria-hidden="true">↓</span></a></p>
+    <p class="int-botones"><a class="btn btn-principal" href="https://wa.me/34931525368" target="_blank" rel="noopener">Escribir por WhatsApp</a><a class="btn btn-fantasma" href="#ejemplos">Ver ejemplos</a></p>
   </div>
+<div class="pieza"><video muted playsinline preload="none" poster="../../portada/img/clinicas.webp" data-mov="../../portada/img/clinicas-mov.webp" aria-hidden="true"><source src="../../portada/img/clinicas.mp4" type="video/mp4"><source src="../../portada/img/clinicas.webm" type="video/webm"></video></div>
 </section>
 <section class="seccion claro">
   <div class="contenedor">
-    <p class="antetitulo rev">¿Te suena?</p>
-    <h2 class="titulo-seccion rev">Lo que más se repite en este sector</h2>
-    <div class="int-3 dolores"><article class="tarjeta rev"><span class="num">01</span><h3>Ausencias sin recordatorio</h3><p>Un hueco libre a última hora que nadie avisó a tiempo de ocupar.</p></article><article class="tarjeta rev"><span class="num">02</span><h3>Llamadas fuera de horario</h3><p>El paciente llama a las 21:00 y hasta el día siguiente no hay quien conteste.</p></article><article class="tarjeta rev"><span class="num">03</span><h3>Agenda repartida entre varios canales</h3><p>Teléfono, WhatsApp y la propia web, sin un único sitio que lo centralice.</p></article></div>
+    <h2 class="titulo-seccion">Lo que más se repite en este sector</h2>
+    <div class="int-3 dolores"><article class="tarjeta"><h3>Ausencias sin recordatorio</h3><p>Un hueco libre a última hora que nadie avisó a tiempo de ocupar.</p></article><article class="tarjeta"><h3>Llamadas fuera de horario</h3><p>El paciente llama a las 21:00 y hasta el día siguiente no hay quien conteste.</p></article><article class="tarjeta"><h3>Agenda repartida entre varios canales</h3><p>Teléfono, WhatsApp y la propia web, sin un único sitio que lo centralice.</p></article></div>
   </div>
 </section>
 <section id="ejemplos" class="seccion">
   <div class="contenedor">
-    <p class="antetitulo rev">Qué se automatiza</p>
-    <h2 class="titulo-seccion rev">Tres ejemplos, de menos a más complejo</h2>
-    <div class="int-3 dolores"><article class="tarjeta rev"><span class="nivel">Nivel 1</span><h3>Recordatorio automático de cita</h3><p>Un mensaje el día antes, sin que nadie tenga que acordarse de enviarlo.</p></article><article class="tarjeta rev"><span class="nivel">Nivel 2-3</span><h3>Reserva de cita por WhatsApp</h3><p>El paciente pide hora y el sistema mira la agenda real antes de confirmar.</p></article><article class="tarjeta rev"><span class="nivel">Nivel 4</span><h3>Recepción con agente de voz</h3><p>Atiende la llamada fuera de horario y crea la cita, con el reparto de responsabilidades documentado como en Distail.</p></article></div>
+    <h2 class="titulo-seccion">Tres ejemplos, de menos a más complejo</h2>
+    <div class="int-3 dolores"><article class="tarjeta"><h3>Recordatorio automático de cita</h3><p>Un mensaje el día antes, sin que nadie tenga que acordarse de enviarlo.</p></article><article class="tarjeta"><h3>Reserva de cita por WhatsApp</h3><p>El paciente pide hora y el sistema mira la agenda real antes de confirmar.</p></article><article class="tarjeta"><h3>Recepción con agente de voz</h3><p>Atiende la llamada fuera de horario y crea la cita, con el reparto de responsabilidades documentado como en Distail.</p></article></div>
     
   </div>
 </section>
 <section class="seccion claro">
   <div class="contenedor">
-    <p class="antetitulo rev">Caso relacionado</p>
-    <h2 class="titulo-seccion rev">Distail — recepción y captación con IA</h2>
-    <p class="subtitulo rev">Qué resuelve un agente conversacional al atender una llamada y qué resuelve un flujo determinista al crear la cita.</p>
-    <p class="int-botones rev"><a class="btn btn-principal" href="../../proyectos/distail.html">Ver el proyecto <span aria-hidden="true">→</span></a></p>
+    <h2 class="titulo-seccion">Distail — recepción y captación con IA</h2>
+    <p class="subtitulo">Qué resuelve un agente conversacional al atender una llamada y qué resuelve un flujo determinista al crear la cita.</p>
+    <p class="int-botones"><a class="btn btn-principal" href="../../proyectos/distail.html">Ver el proyecto</a></p>
   </div>
 </section>
 <section class="seccion">
   <div class="contenedor">
-    <p class="antetitulo rev">Por dónde empezar</p>
-    <h2 class="titulo-seccion rev">Qué procesos se pueden automatizar en una clínica</h2>
-    <div class="tabla-caja rev"><table class="tabla"><thead><tr><th scope="col">Tarea</th><th scope="col">Qué hace el sistema</th><th scope="col">Qué sigue haciendo una persona</th></tr></thead><tbody><tr><th scope="row" class="fuerte">Recordatorio de cita</th><td data-l="Qué hace el sistema">Avisa antes de la visita y recoge si el paciente confirma o anula</td><td data-l="Qué sigue haciendo una persona">Llamar a quien no contesta, si hace falta</td></tr><tr><th scope="row" class="fuerte">Huecos libres</th><td data-l="Qué hace el sistema">Avisa a la lista de espera cuando alguien anula</td><td data-l="Qué sigue haciendo una persona">Decidir quién tiene prioridad</td></tr><tr><th scope="row" class="fuerte">Petición de cita</th><td data-l="Qué hace el sistema">Mira la agenda real y propone horas disponibles</td><td data-l="Qué sigue haciendo una persona">Primeras visitas complejas y urgencias</td></tr><tr><th scope="row" class="fuerte">Llamadas fuera de horario</th><td data-l="Qué hace el sistema">Recoge el motivo y los datos de contacto, o crea la cita</td><td data-l="Qué sigue haciendo una persona">Cualquier consulta clínica</td></tr><tr><th scope="row" class="fuerte">Documentos previos</th><td data-l="Qué hace el sistema">Envía los formularios y avisa de los que faltan</td><td data-l="Qué sigue haciendo una persona">Revisar el contenido</td></tr></tbody></table></div>
+    <h2 class="titulo-seccion">Qué procesos se pueden automatizar en una clínica</h2>
+    <div class="tabla-caja"><table class="tabla"><thead><tr><th scope="col">Tarea</th><th scope="col">Qué hace el sistema</th><th scope="col">Qué sigue haciendo una persona</th></tr></thead><tbody><tr><th scope="row" class="fuerte">Recordatorio de cita</th><td data-l="Qué hace el sistema">Avisa antes de la visita y recoge si el paciente confirma o anula</td><td data-l="Qué sigue haciendo una persona">Llamar a quien no contesta, si hace falta</td></tr><tr><th scope="row" class="fuerte">Huecos libres</th><td data-l="Qué hace el sistema">Avisa a la lista de espera cuando alguien anula</td><td data-l="Qué sigue haciendo una persona">Decidir quién tiene prioridad</td></tr><tr><th scope="row" class="fuerte">Petición de cita</th><td data-l="Qué hace el sistema">Mira la agenda real y propone horas disponibles</td><td data-l="Qué sigue haciendo una persona">Primeras visitas complejas y urgencias</td></tr><tr><th scope="row" class="fuerte">Llamadas fuera de horario</th><td data-l="Qué hace el sistema">Recoge el motivo y los datos de contacto, o crea la cita</td><td data-l="Qué sigue haciendo una persona">Cualquier consulta clínica</td></tr><tr><th scope="row" class="fuerte">Documentos previos</th><td data-l="Qué hace el sistema">Envía los formularios y avisa de los que faltan</td><td data-l="Qué sigue haciendo una persona">Revisar el contenido</td></tr></tbody></table></div>
   </div>
 </section>
 <section class="seccion claro">
   <div class="contenedor">
-    <p class="antetitulo rev">Con criterio</p>
-    <h2 class="titulo-seccion rev">Lo que hay que tener claro antes</h2>
-    <div class="int-3 dolores"><article class="tarjeta rev"><h3>No da consejo clínico</h3><p>El sistema gestiona agenda y avisos. Síntomas, tratamientos y urgencias pasan siempre a una persona.</p></article><article class="tarjeta rev"><h3>Datos de salud</h3><p>El <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32016R0679" target="_blank" rel="noopener">RGPD (artículo 9)</a> los trata como categoría especial. Se decide qué dato pasa por cada herramienta antes de montar nada.</p></article><article class="tarjeta rev"><h3>Lo mínimo en cada mensaje</h3><p>Un recordatorio necesita día, hora y centro. El motivo de la visita no hace falta enviarlo.</p></article></div>
+    <h2 class="titulo-seccion">Lo que hay que tener claro antes</h2>
+    <div class="int-3 dolores"><article class="tarjeta"><h3>No da consejo clínico</h3><p>El sistema gestiona agenda y avisos. Síntomas, tratamientos y urgencias pasan siempre a una persona.</p></article><article class="tarjeta"><h3>Datos de salud</h3><p>El <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32016R0679" target="_blank" rel="noopener">RGPD (artículo 9)</a> los trata como categoría especial. Se decide qué dato pasa por cada herramienta antes de montar nada.</p></article><article class="tarjeta"><h3>Lo mínimo en cada mensaje</h3><p>Un recordatorio necesita día, hora y centro. El motivo de la visita no hace falta enviarlo.</p></article></div>
   </div>
 </section>
 <section class="seccion">
   <div class="contenedor">
-    <p class="antetitulo rev">Preguntas</p>
-    <h2 class="titulo-seccion rev">Lo que se suele preguntar</h2>
-    <div class="int-3 dolores"><article class="tarjeta rev"><h3>¿Funciona con mi programa de gestión?</h3><p>Depende de si permite conectarse desde fuera. Es lo primero que se comprueba, porque condiciona todo lo demás.</p></article><article class="tarjeta rev"><h3>¿Necesito un agente de voz?</h3><p>Solo si pierdes llamadas de verdad. Antes conviene contar cuántas son, y probar con recordatorios y petición de cita por escrito.</p></article><article class="tarjeta rev"><h3>¿Y si el sistema no entiende al paciente?</h3><p>Lo pasa a una persona y deja constancia. Un sistema que insiste en contestar lo que no sabe es peor que un contestador.</p></article></div>
+    <h2 class="titulo-seccion">Lo que se suele preguntar</h2>
+    <div class="int-3 dolores"><article class="tarjeta"><h3>¿Funciona con mi programa de gestión?</h3><p>Depende de si permite conectarse desde fuera. Es lo primero que se comprueba, porque condiciona todo lo demás.</p></article><article class="tarjeta"><h3>¿Necesito un agente de voz?</h3><p>Solo si pierdes llamadas de verdad. Antes conviene contar cuántas son, y probar con recordatorios y petición de cita por escrito.</p></article><article class="tarjeta"><h3>¿Y si el sistema no entiende al paciente?</h3><p>Lo pasa a una persona y deja constancia. Un sistema que insiste en contestar lo que no sabe es peor que un contestador.</p></article></div>
   </div>
 </section>
 <section class="seccion claro">
   <div class="contenedor int-final">
-    <h2 class="titulo-seccion rev">¿Hay un proceso así en tu negocio?</h2>
-    <p class="subtitulo rev">Relacionado: <a href="../../proyectos/logopeda-ariadna.html">web para una logopeda de Barcelona</a>, que es una demostración, <a href="../../consultoria-n8n-agentes-ia/">consultoría n8n y agentes de IA</a> y el <a href="../../checklist-implantacion-segura/">checklist de implantación segura</a>.</p>
-    <p class="int-botones rev"><a class="btn btn-principal" href="https://calendar.app.google/FuUqrQmMr9a8dP4J6" target="_blank" rel="noopener">Reservar llamada — 20 min, gratis</a><a class="btn btn-fantasma" href="https://wa.me/34931525368" target="_blank" rel="noopener">Escribir por WhatsApp</a></p>
+    <h2 class="titulo-seccion">¿Hay un proceso así en tu negocio?</h2>
+    <p class="subtitulo">Relacionado: <a href="../../proyectos/logopeda-ariadna.html">web para una logopeda de Barcelona</a>, que es una demostración, <a href="../../consultoria-n8n-agentes-ia/">consultoría n8n y agentes de IA</a> y el <a href="../../checklist-implantacion-segura/">checklist de implantación segura</a>.</p>
+    <p class="int-botones"><a class="btn btn-principal" href="https://wa.me/34931525368" target="_blank" rel="noopener">Escribir por WhatsApp</a><a class="btn btn-fantasma" href="mailto:info@mpaitechnologies.es">Escribir un correo</a><a class="btn btn-fantasma" href="../../#diagnostico">Hacer el autodiagnóstico</a></p>
   </div>
 </section>
 </main>
-<footer class="pie">
-  <div class="contenedor pie-int">
-    <img src="../../img/logo-320.png" width="48" height="48" alt="MPAI-Technologies">
-    <p class="pie-marca">MPAI-Technologies — IA para negocios</p>
-    <p>Consultoría de automatización y agentes de IA para pymes españolas.</p>
-    <nav class="pie-enlaces" aria-label="Pie">
-      <a href="../../#que-hago">Qué hago</a><a href="../../#creaciones">Creaciones</a><a href="../../#sectores">Sectores</a><a href="../../#precios">Precios</a><a href="../../#contacto">Contacto</a><a href="../../checklist-implantacion-segura/">Checklist de implantación</a><a href="../../consultoria-n8n-agentes-ia/">Consultoría n8n y agentes de IA</a><a href="../../desarrollo-apps-webs/">Apps y páginas web</a><a href="../../automatizacion-ia-barcelona/">IA para pymes en Barcelona</a>
-    </nav>
-    <p class="pie-contacto"><a href="https://wa.me/34931525368" target="_blank" rel="noopener">WhatsApp — 931 525 368</a> &middot; <a href="mailto:info@mpaitechnologies.es">info@mpaitechnologies.es</a> &middot; Sant Fost de Campsentelles, Barcelona</p>
-    <p class="pie-legal">Marco Pavón Cobo &middot; NIF 46717689C &middot; <a href="../../#aviso-legal">Aviso legal</a> &middot; <a href="../../privacidad/">Privacidad</a> &middot; <a href="../../cookies/">Cookies</a></p>
-  </div>
+<footer class="contacto" id="contacto-pie">
+  <h2>Habla con Marco</h2>
+  <div class="vias"><a class="wa" href="https://wa.me/34931525368" target="_blank" rel="noopener"><b>WhatsApp</b>931 525 368</a><a href="mailto:info@mpaitechnologies.es"><b>Correo</b>info@mpaitechnologies.es</a><a href="https://www.instagram.com/mpai.technologies/" target="_blank" rel="noopener"><b>Instagram</b>@mpai.technologies</a><a href="https://www.linkedin.com/company/mpai-technologies" target="_blank" rel="noopener"><b>LinkedIn, empresa</b>MPAI Technologies</a><a href="https://www.linkedin.com/in/marco-pavon-cobo" target="_blank" rel="noopener"><b>LinkedIn, Marco</b>Perfil profesional</a></div>
+  <nav class="mas-paginas" aria-label="Más páginas"><a href="../../sectores/asesorias/">Asesorías</a><a href="../../sectores/clinicas/">Clínicas</a><a href="../../sectores/restauracion/">Restauración</a><a href="../../sectores/clubes/">Clubes</a><a href="../../consultoria-n8n-agentes-ia/">Consultoría n8n y agentes de IA</a><a href="../../automatizacion-ia-barcelona/">IA para pymes en Barcelona</a><a href="../../desarrollo-apps-webs/">Aplicaciones y páginas web</a><a href="../../guias/crm-sector-energetico/">Guía de CRM para energía</a><a href="../../checklist-implantacion-segura/">Checklist de implantación segura</a></nav>
+  <p class="legal"><a href="../../aviso-legal/">Aviso legal</a><a href="../../privacidad/">Privacidad</a><a href="../../cookies/">Cookies</a><button type="button" id="ligero">Quitar animaciones</button></p>
 </footer>
-<a class="wa-flotante" href="https://wa.me/34931525368" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al 931 525 368"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.85 9.85 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.03c-.25.7-1.24 1.28-2.02 1.45-.55.11-1.26.2-3.66-.79-3.07-1.27-5.05-4.4-5.2-4.6-.15-.2-1.24-1.65-1.24-3.15s.78-2.23 1.06-2.53c.26-.28.58-.35.77-.35h.55c.18 0 .42-.03.65.5.25.6.85 2.08.92 2.23.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.18-.31.4-.44.53-.15.15-.31.31-.13.6.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.47.13.65-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.67-.15.28.1 1.75.82 2.05.97.3.15.5.23.57.35.08.13.08.73-.17 1.43z"/></svg></a>
-<script>document.documentElement.classList.add("js");document.querySelectorAll(".rev").forEach(e=>e.classList.add("ve"));</script>
-<script src="../../temporada.js" defer></script>
+
+<script src="../../portada/interior.js" defer></script>
 </body>
 </html>

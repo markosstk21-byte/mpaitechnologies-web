@@ -12,31 +12,24 @@
 <meta property="og:title" content="CRM interno de MPAI">
 <meta property="og:description" content="El CRM que uso para llevar a cada cliente, de la primera llamada a que su automatización funciona.">
 <meta property="og:image" content="https://mpaitechnologies.es/og.png">
-<meta name="theme-color" content="#050a14">
+<meta name="theme-color" content="#D9DCDA">
 <link rel="icon" type="image/png" href="../img/logo-320.png">
-<link rel="stylesheet" href="../estilos.css">
-<link rel="stylesheet" href="../componentes/componentes.css">
-<link rel="stylesheet" href="proyecto.css">
+<link rel="preload" href="../portada/fuentes/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../portada/interior.css">
 </head>
-<body class="pagina-proyecto">
-
+<body class="proyecto">
+<a class="salto" href="#contenido">Saltar al contenido</a>
 <header class="cabecera">
-  <a class="marca" href="../" aria-label="MPAI-Technologies, ir al inicio">
-    <img src="../img/logo-320.png" width="32" height="32" alt="">
-    <span>MPAI-Technologies</span>
-  </a>
-  <nav class="cabecera-acciones" aria-label="Principal">
-    <a class="btn btn-fantasma" href="../#creaciones">← Creaciones</a>
-    <a class="btn btn-principal" href="mailto:info@mpaitechnologies.es">Pedir diagnóstico</a>
-  </nav>
+  <a class="marca" href="../" aria-label="MPAI-Technologies, ir al inicio"><img src="../img/logo-320.png" width="44" height="44" alt=""><span>MPAI-Technologies</span></a>
+  <button class="abre" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+  <nav id="menu" aria-label="Principal"><a href="../#sectores">Sectores</a><a href="../#trabajos">Trabajos</a><a href="../#diagnostico">Autodiagnóstico</a><a href="../#quien">Quién soy</a><a href="mailto:info@mpaitechnologies.es">Correo</a><a class="wa" href="https://wa.me/34931525368" target="_blank" rel="noopener">WhatsApp</a></nav>
 </header>
+<main id="contenido">
 
-<main>
-
-<section id="portada" class="seccion pr-hero">
+<section id="portada" class="seccion hero pr-hero">
   <div class="contenedor pr-hero-grid">
     <div class="pr-hero-texto">
-      <p class="antetitulo">Creaciones · Proyecto</p>
+      <nav class="migas" aria-label="Estás en"><a href="../">Inicio</a> <span>/</span> <a href="../#trabajos">Trabajos</a></nav>
       <h1 class="pr-titulo">CRM interno de MPAI</h1>
       <p class="pr-frase">El que uso para llevar a cada cliente, desde la primera llamada hasta que su automatización funciona.</p>
       <p class="pr-estado"><span class="cr-estado cr-uso">En uso</span> <span>el diseño nuevo, en construcción</span></p>
@@ -58,20 +51,18 @@
 
 <section id="problema" class="seccion claro">
   <div class="contenedor">
-    <p class="antetitulo">El problema</p>
     <h2 class="titulo-seccion">Cada cliente, repartido entre hojas y notas</h2>
     <p class="subtitulo">Así es muy fácil que algo se escape.</p>
     <div class="pr-3">
-      <article class="tarjeta"><span class="num">01</span><h3>El diagnóstico</h3><p>Vivía en una hoja de cálculo.</p></article>
-      <article class="tarjeta"><span class="num">02</span><h3>Las propuestas</h3><p>Estaban en documentos sueltos.</p></article>
-      <article class="tarjeta"><span class="num">03</span><h3>Los seguimientos</h3><p>Estaban en notas y en la memoria.</p></article>
+      <article class="tarjeta"><h3>El diagnóstico</h3><p>Vivía en una hoja de cálculo.</p></article>
+      <article class="tarjeta"><h3>Las propuestas</h3><p>Estaban en documentos sueltos.</p></article>
+      <article class="tarjeta"><h3>Los seguimientos</h3><p>Estaban en notas y en la memoria.</p></article>
     </div>
   </div>
 </section>
 
 <section id="que-hace" class="seccion">
   <div class="contenedor">
-    <p class="antetitulo">Qué hace</p>
     <h2 class="titulo-seccion">Un CRM a la medida de cómo trabajo</h2>
     <p class="subtitulo">No sustituye a HubSpot. Es donde queda lo que hacemos con cada cliente.</p>
     <div class="pr-rejilla">
@@ -88,9 +79,8 @@
 
 <section id="galeria" class="seccion claro">
   <div class="contenedor">
-    <p class="antetitulo">Galería</p>
     <h2 class="titulo-seccion">Las pantallas del diseño nuevo</h2>
-    <p class="subtitulo">Datos y empresas de ejemplo. Pulsa una para verla a pantalla completa; con el teclado, ← → cambian de pantalla y Esc la cierra.</p>
+    <p class="subtitulo">Datos y empresas de ejemplo. Pulsa una para verla a pantalla completa; con el teclado, las flechas cambian de pantalla y Esc la cierra.</p>
     <ul class="pr-galeria" id="galeria-lista"></ul>
     <noscript><p class="subtitulo">La galería necesita JavaScript.</p></noscript>
   </div>
@@ -98,7 +88,6 @@
 
 <section id="decisiones" class="seccion">
   <div class="contenedor">
-    <p class="antetitulo">Decisiones de diseño</p>
     <h2 class="titulo-seccion">Tres decisiones que me importan</h2>
     <div class="pr-rejilla pr-rejilla-3">
       <article class="tarjeta"><h3>Cada sistema manda en lo suyo</h3><p>HubSpot manda sobre quién es el cliente: contactos, correos, web. El CRM manda sobre lo que hacemos con él: qué le diagnosticamos, qué le vendemos, qué le implantamos. n8n hace de puente para que ningún dato esté dos veces.</p></article>
@@ -110,7 +99,6 @@
 
 <section id="hecho-con" class="seccion claro">
   <div class="contenedor">
-    <p class="antetitulo">Con qué está hecho</p>
     <h2 class="titulo-seccion">Herramientas</h2>
     <p class="cr-tags pr-tags-grandes"><span class="cr-tag">HubSpot</span><span class="cr-tag">n8n</span><span class="cr-tag">Next.js</span><span class="cr-tag">Supabase</span><span class="cr-tag">PostgreSQL</span></p>
   </div>
@@ -118,7 +106,6 @@
 
 <section id="veracidad" class="seccion">
   <div class="contenedor">
-    <p class="antetitulo">Qué es real y qué es diseño</p>
     <div class="pr-aviso" role="note">
       <p><strong>Las pantallas son maquetas fieles del diseño nuevo, con datos y empresas de ejemplo.</strong> Recorrido del cliente, Retorno de la inversión y Proyectos y horas aún no existen (llevan la etiqueta Próximamente); el embudo con motivos de pérdida y el mapa por sectores son diseño, todavía no están en la app tal cual. Lo que sí funciona hoy: la entrada sin contraseñas, el segundo factor, los permisos en la base de datos y la nota en HubSpot al cambiar de etapa.</p>
     </div>
@@ -128,19 +115,23 @@
 <section id="contacto" class="seccion claro">
   <div class="contenedor">
     <div class="caja-contacto">
-      <p class="antetitulo">Hablemos</p>
       <h2>¿Quieres algo así para tu negocio?</h2>
       <p>A veces basta con ordenar el HubSpot que ya tenéis, y te lo diré. Si de verdad necesitáis algo a medida, lo vemos.</p>
       <div class="botones-contacto">
-        <a class="btn btn-blanco" href="mailto:info@mpaitechnologies.es?subject=Quiero%20algo%20as%C3%AD%20para%20mi%20negocio">Escríbeme <span aria-hidden="true">→</span></a>
-        <a class="btn btn-contorno" href="../#creaciones">← Todas las creaciones</a>
+        <a class="btn btn-blanco" href="mailto:info@mpaitechnologies.es?subject=Quiero%20algo%20as%C3%AD%20para%20mi%20negocio">Escribir un correo</a><a class="btn btn-contorno" href="https://wa.me/34931525368" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-contorno" href="../#trabajos">Todos los trabajos</a>
       </div>
     </div>
   </div>
 </section>
 
 </main>
-
+<footer class="contacto" id="contacto-pie">
+  <h2>Habla con Marco</h2>
+  <div class="vias"><a class="wa" href="https://wa.me/34931525368" target="_blank" rel="noopener"><b>WhatsApp</b>931 525 368</a><a href="mailto:info@mpaitechnologies.es"><b>Correo</b>info@mpaitechnologies.es</a><a href="https://www.instagram.com/mpai.technologies/" target="_blank" rel="noopener"><b>Instagram</b>@mpai.technologies</a><a href="https://www.linkedin.com/company/mpai-technologies" target="_blank" rel="noopener"><b>LinkedIn, empresa</b>MPAI Technologies</a><a href="https://www.linkedin.com/in/marco-pavon-cobo" target="_blank" rel="noopener"><b>LinkedIn, Marco</b>Perfil profesional</a></div>
+  <nav class="mas-paginas" aria-label="Más páginas"><a href="../sectores/asesorias/">Asesorías</a><a href="../sectores/clinicas/">Clínicas</a><a href="../sectores/restauracion/">Restauración</a><a href="../sectores/clubes/">Clubes</a><a href="../consultoria-n8n-agentes-ia/">Consultoría n8n y agentes de IA</a><a href="../automatizacion-ia-barcelona/">IA para pymes en Barcelona</a><a href="../desarrollo-apps-webs/">Aplicaciones y páginas web</a><a href="../guias/crm-sector-energetico/">Guía de CRM para energía</a><a href="../checklist-implantacion-segura/">Checklist de implantación segura</a></nav>
+  <p class="legal"><a href="../aviso-legal/">Aviso legal</a><a href="../privacidad/">Privacidad</a><a href="../cookies/">Cookies</a><button type="button" id="ligero">Quitar animaciones</button></p>
+</footer>
 <dialog id="visor" class="visor" aria-label="Visor de pantallas">
   <div class="visor-caja">
     <img id="visor-img" alt="">
@@ -150,19 +141,7 @@
     <button type="button" class="visor-b visor-next" aria-label="Pantalla siguiente">›</button>
   </div>
 </dialog>
-
-<footer class="pie">
-  <div class="contenedor pie-int">
-    <img src="../img/logo-320.png" width="48" height="48" alt="MPAI-Technologies">
-    <p class="pie-marca">MPAI-Technologies — IA para negocios</p>
-    <p>Consultoría de automatización y agentes de IA para pymes españolas.</p>
-    <nav class="pie-enlaces" aria-label="Pie">
-      <a href="../#que-hago">Qué hago</a><a href="../#creaciones">Creaciones</a><a href="../#precios">Precios</a><a href="../#contacto">Contacto</a><a href="../#aviso-legal">Aviso legal</a>
-    </nav>
-    <p class="pie-legal">Marco Pavón Cobo &middot; NIF 46717689C &middot; <a href="mailto:info@mpaitechnologies.es">info@mpaitechnologies.es</a></p>
-  </div>
-</footer>
-
 <script type="module" src="proyecto.js"></script>
+<script src="../portada/interior.js" defer></script>
 </body>
 </html>

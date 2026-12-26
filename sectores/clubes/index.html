@@ -13,7 +13,7 @@
 <meta property="og:title" content="Automatización para clubes deportivos y asociaciones | MPAI">
 <meta property="og:description" content="Automatización para clubes deportivos y asociaciones: cuotas, inscripciones, documentos con caducidad y avisos a las familias, en un panel sin perfil técnico.">
 <meta property="og:image" content="https://mpaitechnologies.es/og.png">
-<meta name="theme-color" content="#050a14">
+<meta name="theme-color" content="#D9DCDA">
 <link rel="icon" type="image/png" href="../../img/logo-320.png">
 <script type="application/ld+json">
 {
@@ -56,81 +56,67 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="../../estilos.css">
-<link rel="stylesheet" href="../../componentes/componentes.css">
+<link rel="preload" href="../../portada/fuentes/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../portada/interior.css">
 </head>
-<body class="pagina-interior">
+<body class="de-sector" style="--c:#48B461;--t:#1E2224">
+<a class="salto" href="#contenido">Saltar al contenido</a>
 <header class="cabecera">
-  <a class="marca" href="../../" aria-label="MPAI-Technologies, ir al inicio">
-    <img src="../../img/logo-320.png" width="32" height="32" alt="">
-    <span>MPAI-Technologies</span>
-  </a>
-  <nav class="cabecera-acciones" aria-label="Principal">
-    <a class="btn btn-fantasma" href="../../">← Inicio</a>
-    <a class="btn btn-principal" href="https://calendar.app.google/FuUqrQmMr9a8dP4J6" target="_blank" rel="noopener">Reservar llamada</a>
-  </nav>
+  <a class="marca" href="../../" aria-label="MPAI-Technologies, ir al inicio"><img src="../../img/logo-320.png" width="44" height="44" alt=""><span>MPAI-Technologies</span></a>
+  <button class="abre" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+  <nav id="menu" aria-label="Principal"><a href="../../#sectores">Sectores</a><a href="../../#trabajos">Trabajos</a><a href="../../#diagnostico">Autodiagnóstico</a><a href="../../#quien">Quién soy</a><a href="mailto:info@mpaitechnologies.es">Correo</a><a class="wa" href="https://wa.me/34931525368" target="_blank" rel="noopener">WhatsApp</a></nav>
 </header>
-<main>
-<section class="seccion">
+<main id="contenido">
+<section class="seccion hero partido color" style="--c:#48B461;--t:#1E2224">
   <div class="contenedor">
-    <p class="antetitulo">Sectores · Clubes y asociaciones</p>
+    <nav class="migas" aria-label="Estás en"><a href="../../">Inicio</a> <span>/</span> <a href="../../#sectores">Sectores</a></nav>
     <h1 class="int-titulo">Automatización para clubes deportivos y asociaciones</h1>
     <p class="int-frase">Cuotas, inscripciones, documentación y comunicación con las familias, sin hojas sueltas.</p>
-    <p class="int-botones"><a class="btn btn-principal" href="https://calendar.app.google/FuUqrQmMr9a8dP4J6" target="_blank" rel="noopener">Reservar llamada</a><a class="btn btn-fantasma" href="#ejemplos">Ver ejemplos <span aria-hidden="true">↓</span></a></p>
+    <p class="int-botones"><a class="btn btn-principal" href="https://wa.me/34931525368" target="_blank" rel="noopener">Escribir por WhatsApp</a><a class="btn btn-fantasma" href="#ejemplos">Ver ejemplos</a></p>
   </div>
+<div class="pieza"><video muted playsinline preload="none" poster="../../portada/img/clubes.webp" data-mov="../../portada/img/clubes-mov.webp" aria-hidden="true"><source src="../../portada/img/clubes.mp4" type="video/mp4"><source src="../../portada/img/clubes.webm" type="video/webm"></video></div>
 </section>
 <section class="seccion claro">
   <div class="contenedor">
-    <p class="antetitulo rev">¿Te suena?</p>
-    <h2 class="titulo-seccion rev">Lo que más se repite en este sector</h2>
-    <div class="int-3 dolores"><article class="tarjeta rev"><span class="num">01</span><h3>Morosidad sin control</h3><p>Saber quién debe algo exige repasar hojas sueltas o preguntar a tesorería.</p></article><article class="tarjeta rev"><span class="num">02</span><h3>Documentación caducada</h3><p>Un papel vencido que nadie nota hasta que ya es tarde.</p></article><article class="tarjeta rev"><span class="num">03</span><h3>Comunicación repetida con las familias</h3><p>El mismo aviso, mandado uno a uno por varios canales.</p></article></div>
+    <h2 class="titulo-seccion">Lo que más se repite en este sector</h2>
+    <div class="int-3 dolores"><article class="tarjeta"><h3>Morosidad sin control</h3><p>Saber quién debe algo exige repasar hojas sueltas o preguntar a tesorería.</p></article><article class="tarjeta"><h3>Documentación caducada</h3><p>Un papel vencido que nadie nota hasta que ya es tarde.</p></article><article class="tarjeta"><h3>Comunicación repetida con las familias</h3><p>El mismo aviso, mandado uno a uno por varios canales.</p></article></div>
   </div>
 </section>
 <section id="ejemplos" class="seccion">
   <div class="contenedor">
-    <p class="antetitulo rev">Qué se automatiza</p>
-    <h2 class="titulo-seccion rev">Tres ejemplos, de menos a más complejo</h2>
-    <div class="int-3 dolores"><article class="tarjeta rev"><span class="nivel">Nivel 1</span><h3>Aviso de cuota pendiente</h3><p>Un recordatorio automático antes de que la deuda se acumule.</p></article><article class="tarjeta rev"><span class="nivel">Nivel 1</span><h3>Alerta de documento a punto de caducar</h3><p>Aviso antes de la fecha límite, no después.</p></article><article class="tarjeta rev"><span class="nivel">Nivel 1</span><h3>Panel para directivas sin perfil técnico</h3><p>Todo en un único sitio, como en Cantera.</p></article></div>
+    <h2 class="titulo-seccion">Tres ejemplos, de menos a más complejo</h2>
+    <div class="int-3 dolores"><article class="tarjeta"><h3>Aviso de cuota pendiente</h3><p>Un recordatorio automático antes de que la deuda se acumule.</p></article><article class="tarjeta"><h3>Alerta de documento a punto de caducar</h3><p>Aviso antes de la fecha límite, no después.</p></article><article class="tarjeta"><h3>Panel para directivas sin perfil técnico</h3><p>Todo en un único sitio, como en Cantera.</p></article></div>
     
   </div>
 </section>
 <section class="seccion claro">
   <div class="contenedor">
-    <p class="antetitulo rev">Caso relacionado</p>
-    <h2 class="titulo-seccion rev">Cantera — clubes de fútbol base</h2>
-    <p class="subtitulo rev">Cuotas, morosidad y documentación con caducidad, en un panel que usa gente sin perfil técnico.</p>
-    <p class="int-botones rev"><a class="btn btn-principal" href="../../proyectos/cantera.html">Ver el proyecto <span aria-hidden="true">→</span></a></p>
+    <h2 class="titulo-seccion">Cantera — clubes de fútbol base</h2>
+    <p class="subtitulo">Cuotas, morosidad y documentación con caducidad, en un panel que usa gente sin perfil técnico.</p>
+    <p class="int-botones"><a class="btn btn-principal" href="../../proyectos/cantera.html">Ver el proyecto</a></p>
   </div>
 </section>
 <section class="seccion">
   <div class="contenedor">
-    <p class="antetitulo rev">Con criterio</p>
-    <h2 class="titulo-seccion rev">Lo que hay que tener claro antes</h2>
-    <div class="int-3 dolores"><article class="tarjeta rev"><h3>Datos de menores</h3><p>Un club de base guarda datos de niños. Cada persona de la directiva debe ver solo lo que necesita.</p></article><article class="tarjeta rev"><h3>Que aguante el relevo</h3><p>Las juntas cambian. El sistema y las cuentas tienen que estar a nombre del club y venir documentados.</p></article><article class="tarjeta rev"><h3>Empezar por una cosa</h3><p>Las cuotas suelen ser buen comienzo: tienen reglas claras y se nota enseguida si funciona.</p></article></div>
+    <h2 class="titulo-seccion">Lo que hay que tener claro antes</h2>
+    <div class="int-3 dolores"><article class="tarjeta"><h3>Datos de menores</h3><p>Un club de base guarda datos de niños. Cada persona de la directiva debe ver solo lo que necesita.</p></article><article class="tarjeta"><h3>Que aguante el relevo</h3><p>Las juntas cambian. El sistema y las cuentas tienen que estar a nombre del club y venir documentados.</p></article><article class="tarjeta"><h3>Empezar por una cosa</h3><p>Las cuotas suelen ser buen comienzo: tienen reglas claras y se nota enseguida si funciona.</p></article></div>
   </div>
 </section>
 <section class="seccion claro">
   <div class="contenedor int-final">
-    <h2 class="titulo-seccion rev">¿Hay un proceso así en tu negocio?</h2>
-    <p class="subtitulo rev">Relacionado: <a href="../../desarrollo-apps-webs/">aplicaciones y paneles a medida</a> y <a href="../../consultoria-n8n-agentes-ia/">automatización con n8n</a>.</p>
-    <p class="int-botones rev"><a class="btn btn-principal" href="https://calendar.app.google/FuUqrQmMr9a8dP4J6" target="_blank" rel="noopener">Reservar llamada — 20 min, gratis</a><a class="btn btn-fantasma" href="https://wa.me/34931525368" target="_blank" rel="noopener">Escribir por WhatsApp</a></p>
+    <h2 class="titulo-seccion">¿Hay un proceso así en tu negocio?</h2>
+    <p class="subtitulo">Relacionado: <a href="../../desarrollo-apps-webs/">aplicaciones y paneles a medida</a> y <a href="../../consultoria-n8n-agentes-ia/">automatización con n8n</a>.</p>
+    <p class="int-botones"><a class="btn btn-principal" href="https://wa.me/34931525368" target="_blank" rel="noopener">Escribir por WhatsApp</a><a class="btn btn-fantasma" href="mailto:info@mpaitechnologies.es">Escribir un correo</a><a class="btn btn-fantasma" href="../../#diagnostico">Hacer el autodiagnóstico</a></p>
   </div>
 </section>
 </main>
-<footer class="pie">
-  <div class="contenedor pie-int">
-    <img src="../../img/logo-320.png" width="48" height="48" alt="MPAI-Technologies">
-    <p class="pie-marca">MPAI-Technologies — IA para negocios</p>
-    <p>Consultoría de automatización y agentes de IA para pymes españolas.</p>
-    <nav class="pie-enlaces" aria-label="Pie">
-      <a href="../../#que-hago">Qué hago</a><a href="../../#creaciones">Creaciones</a><a href="../../#sectores">Sectores</a><a href="../../#precios">Precios</a><a href="../../#contacto">Contacto</a><a href="../../checklist-implantacion-segura/">Checklist de implantación</a><a href="../../consultoria-n8n-agentes-ia/">Consultoría n8n y agentes de IA</a><a href="../../desarrollo-apps-webs/">Apps y páginas web</a><a href="../../automatizacion-ia-barcelona/">IA para pymes en Barcelona</a>
-    </nav>
-    <p class="pie-contacto"><a href="https://wa.me/34931525368" target="_blank" rel="noopener">WhatsApp — 931 525 368</a> &middot; <a href="mailto:info@mpaitechnologies.es">info@mpaitechnologies.es</a> &middot; Sant Fost de Campsentelles, Barcelona</p>
-    <p class="pie-legal">Marco Pavón Cobo &middot; NIF 46717689C &middot; <a href="../../#aviso-legal">Aviso legal</a> &middot; <a href="../../privacidad/">Privacidad</a> &middot; <a href="../../cookies/">Cookies</a></p>
-  </div>
+<footer class="contacto" id="contacto-pie">
+  <h2>Habla con Marco</h2>
+  <div class="vias"><a class="wa" href="https://wa.me/34931525368" target="_blank" rel="noopener"><b>WhatsApp</b>931 525 368</a><a href="mailto:info@mpaitechnologies.es"><b>Correo</b>info@mpaitechnologies.es</a><a href="https://www.instagram.com/mpai.technologies/" target="_blank" rel="noopener"><b>Instagram</b>@mpai.technologies</a><a href="https://www.linkedin.com/company/mpai-technologies" target="_blank" rel="noopener"><b>LinkedIn, empresa</b>MPAI Technologies</a><a href="https://www.linkedin.com/in/marco-pavon-cobo" target="_blank" rel="noopener"><b>LinkedIn, Marco</b>Perfil profesional</a></div>
+  <nav class="mas-paginas" aria-label="Más páginas"><a href="../../sectores/asesorias/">Asesorías</a><a href="../../sectores/clinicas/">Clínicas</a><a href="../../sectores/restauracion/">Restauración</a><a href="../../sectores/clubes/">Clubes</a><a href="../../consultoria-n8n-agentes-ia/">Consultoría n8n y agentes de IA</a><a href="../../automatizacion-ia-barcelona/">IA para pymes en Barcelona</a><a href="../../desarrollo-apps-webs/">Aplicaciones y páginas web</a><a href="../../guias/crm-sector-energetico/">Guía de CRM para energía</a><a href="../../checklist-implantacion-segura/">Checklist de implantación segura</a></nav>
+  <p class="legal"><a href="../../aviso-legal/">Aviso legal</a><a href="../../privacidad/">Privacidad</a><a href="../../cookies/">Cookies</a><button type="button" id="ligero">Quitar animaciones</button></p>
 </footer>
-<a class="wa-flotante" href="https://wa.me/34931525368" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al 931 525 368"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.85 9.85 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.03c-.25.7-1.24 1.28-2.02 1.45-.55.11-1.26.2-3.66-.79-3.07-1.27-5.05-4.4-5.2-4.6-.15-.2-1.24-1.65-1.24-3.15s.78-2.23 1.06-2.53c.26-.28.58-.35.77-.35h.55c.18 0 .42-.03.65.5.25.6.85 2.08.92 2.23.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.18-.31.4-.44.53-.15.15-.31.31-.13.6.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.47.13.65-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.67-.15.28.1 1.75.82 2.05.97.3.15.5.23.57.35.08.13.08.73-.17 1.43z"/></svg></a>
-<script>document.documentElement.classList.add("js");document.querySelectorAll(".rev").forEach(e=>e.classList.add("ve"));</script>
-<script src="../../temporada.js" defer></script>
+
+<script src="../../portada/interior.js" defer></script>
 </body>
 </html>

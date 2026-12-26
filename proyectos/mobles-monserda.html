@@ -12,32 +12,27 @@
 <meta property="og:title" content="Mobles Monserdà — web de la tienda">
 <meta property="og:description" content="Web informativa para una tienda de muebles de Mollet del Vallès: la tienda, la exposición por dentro, los servicios y cómo llegar, en castellano y catalán.">
 <meta property="og:image" content="https://mpaitechnologies.es/og.png">
-<meta name="theme-color" content="#050a14">
+<meta name="theme-color" content="#D9DCDA">
 <link rel="icon" type="image/png" href="../img/logo-320.png">
-<link rel="stylesheet" href="../estilos.css">
-<link rel="stylesheet" href="../componentes/componentes.css">
-<link rel="stylesheet" href="proyecto.css">
+<link rel="preload" href="../portada/fuentes/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../portada/interior.css">
 </head>
-<body class="pagina-proyecto">
+<body class="proyecto">
+<a class="salto" href="#contenido">Saltar al contenido</a>
 <header class="cabecera">
-  <a class="marca" href="../" aria-label="MPAI-Technologies, ir al inicio">
-    <img src="../img/logo-320.png" width="32" height="32" alt="">
-    <span>MPAI-Technologies</span>
-  </a>
-  <nav class="cabecera-acciones" aria-label="Principal">
-    <a class="btn btn-fantasma" href="../#webs">← Webs y landings</a>
-    <a class="btn btn-principal" href="mailto:info@mpaitechnologies.es">Pedir diagnóstico</a>
-  </nav>
+  <a class="marca" href="../" aria-label="MPAI-Technologies, ir al inicio"><img src="../img/logo-320.png" width="44" height="44" alt=""><span>MPAI-Technologies</span></a>
+  <button class="abre" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+  <nav id="menu" aria-label="Principal"><a href="../#sectores">Sectores</a><a href="../#trabajos">Trabajos</a><a href="../#diagnostico">Autodiagnóstico</a><a href="../#quien">Quién soy</a><a href="mailto:info@mpaitechnologies.es">Correo</a><a class="wa" href="https://wa.me/34931525368" target="_blank" rel="noopener">WhatsApp</a></nav>
 </header>
-<main>
-<section id="portada" class="seccion pr-hero">
+<main id="contenido">
+<section id="portada" class="seccion hero pr-hero">
   <div class="contenedor pr-hero-grid pr-hero-ancho">
     <div class="pr-hero-texto">
-      <p class="antetitulo">Webs y landings · Web de presentación</p>
+      <nav class="migas" aria-label="Estás en"><a href="../">Inicio</a> <span>/</span> <a href="../#trabajos">Trabajos</a></nav>
       <h1 class="pr-titulo">Mobles Monserdà — web de la tienda</h1>
       <p class="pr-frase">Web informativa para una tienda de muebles de Mollet del Vallès: la tienda, la exposición por dentro, los servicios y cómo llegar, en castellano y catalán.</p>
       <p class="pr-estado"><span class="cr-estado cr-obra">Demostración</span> <span>Propuesta para una tienda de muebles de Mollet del Vallès</span></p>
-      <p class="pr-botones"><a class="btn btn-principal" href="#galeria">Ver las pantallas</a><a class="btn btn-fantasma" href="../demos/mobles-monserda/" target="_blank" rel="noopener">Abrir la demo en vivo <span aria-hidden="true">↗</span></a></p>
+      <p class="pr-botones"><a class="btn btn-principal" href="#galeria">Ver las pantallas</a><a class="btn btn-fantasma" href="../demos/mobles-monserda/" target="_blank" rel="noopener">Abrir la demo en vivo</a></p>
     </div>
     <figure class="pr-pantalla">
         <div class="pr-marco"><img src="../img/proyectos/mobles-monserda/portada.webp" width="1600" height="950" alt="Portada de la web de Mobles Monserdà, con la fachada de la tienda."></div>
@@ -47,7 +42,6 @@
 </section>
 <section id="problema" class="seccion claro">
   <div class="contenedor">
-    <p class="antetitulo">El punto de partida</p>
     <h2 class="titulo-seccion">Qué se necesitaba</h2>
     <p class="subtitulo">Mobles Monserdà es una tienda de muebles y decoración del centro de Mollet del Vallès. Hacía falta una página que enseñara la tienda tal como es, qué ofrece y cómo ir, con un tono cercano y moderno y fotos reales del local.</p>
     <div class="pr-aviso" role="note"><p>Es una <strong>propuesta de diseño web para presentar a la tienda</strong>. Las capturas son de la web publicada en la demo; los textos y las fotos son los del negocio. La demo no está indexada por buscadores.</p></div>
@@ -55,16 +49,14 @@
 </section>
 <section id="que-hace" class="seccion">
   <div class="contenedor">
-    <p class="antetitulo">Qué incluye</p>
     <h2 class="titulo-seccion">Todo lo que tiene la web</h2>
-    <div class="pr-rejilla pr-funciones"><article class="tarjeta"><span class="num">01</span><h3>La tienda</h3><ul class="pr-lista"><li>Portada con la foto real de la fachada y accesos directos a WhatsApp y a cómo llegar.</li><li>Presentación breve de la tienda, con tres datos de un vistazo: plantas de exposición, diseño a medida y entrega e instalación.</li></ul></article><article class="tarjeta"><span class="num">02</span><h3>Por dentro</h3><ul class="pr-lista"><li>Carrusel de fotos reales de la exposición: rincones, aparadores, mesas, escritorios y estanterías.</li></ul></article><article class="tarjeta"><span class="num">03</span><h3>Qué hacen</h3><ul class="pr-lista"><li>Sofás, muebles para el hogar, diseño a medida y entrega e instalación, cada uno en su tarjeta.</li></ul></article><article class="tarjeta"><span class="num">04</span><h3>Visítanos</h3><ul class="pr-lista"><li>Dirección, horario, teléfonos, WhatsApp y correo con botones que funcionan.</li><li>Tarjeta de mapa con botón «Ver mapa interactivo» y enlace a Google Maps para ir directo.</li></ul></article><article class="tarjeta"><span class="num">05</span><h3>Castellano y catalán</h3><ul class="pr-lista"><li>Selector de idioma ES / CA en la cabecera.</li></ul></article><article class="tarjeta"><span class="num">06</span><h3>Diseño</h3><ul class="pr-lista"><li>Crema, verde militar y marrón madera. Pocas animaciones y suaves al desplazarse, sin pasarse.</li></ul></article></div>
+    <div class="pr-rejilla pr-funciones"><article class="tarjeta"><h3>La tienda</h3><ul class="pr-lista"><li>Portada con la foto real de la fachada y accesos directos a WhatsApp y a cómo llegar.</li><li>Presentación breve de la tienda, con tres datos de un vistazo: plantas de exposición, diseño a medida y entrega e instalación.</li></ul></article><article class="tarjeta"><h3>Por dentro</h3><ul class="pr-lista"><li>Carrusel de fotos reales de la exposición: rincones, aparadores, mesas, escritorios y estanterías.</li></ul></article><article class="tarjeta"><h3>Qué hacen</h3><ul class="pr-lista"><li>Sofás, muebles para el hogar, diseño a medida y entrega e instalación, cada uno en su tarjeta.</li></ul></article><article class="tarjeta"><h3>Visítanos</h3><ul class="pr-lista"><li>Dirección, horario, teléfonos, WhatsApp y correo con botones que funcionan.</li><li>Tarjeta de mapa con botón «Ver mapa interactivo» y enlace a Google Maps para ir directo.</li></ul></article><article class="tarjeta"><h3>Castellano y catalán</h3><ul class="pr-lista"><li>Selector de idioma ES / CA en la cabecera.</li></ul></article><article class="tarjeta"><h3>Diseño</h3><ul class="pr-lista"><li>Crema, verde militar y marrón madera. Pocas animaciones y suaves al desplazarse, sin pasarse.</li></ul></article></div>
   </div>
 </section>
 <section id="galeria" class="seccion claro">
   <div class="contenedor">
-    <p class="antetitulo">Galería</p>
     <h2 class="titulo-seccion">Las pantallas</h2>
-    <p class="subtitulo">Pulsa una para verla a pantalla completa; con el teclado, ← → cambian de pantalla y Esc la cierra.</p>
+    <p class="subtitulo">Pulsa una para verla a pantalla completa; con el teclado, las flechas cambian de pantalla y Esc la cierra.</p>
     <ul class="pr-galeria" id="galeria-lista"></ul>
     <noscript><p class="subtitulo">La galería necesita JavaScript.</p></noscript>
   </div>
@@ -72,17 +64,22 @@
 <section id="contacto" class="seccion">
   <div class="contenedor">
     <div class="caja-contacto">
-      <p class="antetitulo">Hablemos</p>
       <h2>Quiero una web así para mi negocio</h2>
       <p>Cuéntame tu caso y qué necesitas que cuente tu web. Si no te hace falta, te lo diré así de claro.</p>
       <div class="botones-contacto">
-        <a class="btn btn-blanco" href="mailto:info@mpaitechnologies.es?subject=He%20visto%20Mobles%20Monserd%C3%A0%20en%20tu%20web">Escríbeme <span aria-hidden="true">→</span></a>
-        <a class="btn btn-contorno" href="../#webs">← Todas las webs</a>
+        <a class="btn btn-blanco" href="mailto:info@mpaitechnologies.es?subject=He%20visto%20Mobles%20Monserd%C3%A0%20en%20tu%20web">Escribir un correo</a><a class="btn btn-contorno" href="https://wa.me/34931525368" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-contorno" href="../#trabajos">Todos los trabajos</a>
       </div>
     </div>
   </div>
 </section>
 </main>
+<footer class="contacto" id="contacto-pie">
+  <h2>Habla con Marco</h2>
+  <div class="vias"><a class="wa" href="https://wa.me/34931525368" target="_blank" rel="noopener"><b>WhatsApp</b>931 525 368</a><a href="mailto:info@mpaitechnologies.es"><b>Correo</b>info@mpaitechnologies.es</a><a href="https://www.instagram.com/mpai.technologies/" target="_blank" rel="noopener"><b>Instagram</b>@mpai.technologies</a><a href="https://www.linkedin.com/company/mpai-technologies" target="_blank" rel="noopener"><b>LinkedIn, empresa</b>MPAI Technologies</a><a href="https://www.linkedin.com/in/marco-pavon-cobo" target="_blank" rel="noopener"><b>LinkedIn, Marco</b>Perfil profesional</a></div>
+  <nav class="mas-paginas" aria-label="Más páginas"><a href="../sectores/asesorias/">Asesorías</a><a href="../sectores/clinicas/">Clínicas</a><a href="../sectores/restauracion/">Restauración</a><a href="../sectores/clubes/">Clubes</a><a href="../consultoria-n8n-agentes-ia/">Consultoría n8n y agentes de IA</a><a href="../automatizacion-ia-barcelona/">IA para pymes en Barcelona</a><a href="../desarrollo-apps-webs/">Aplicaciones y páginas web</a><a href="../guias/crm-sector-energetico/">Guía de CRM para energía</a><a href="../checklist-implantacion-segura/">Checklist de implantación segura</a></nav>
+  <p class="legal"><a href="../aviso-legal/">Aviso legal</a><a href="../privacidad/">Privacidad</a><a href="../cookies/">Cookies</a><button type="button" id="ligero">Quitar animaciones</button></p>
+</footer>
 <dialog id="visor" class="visor" aria-label="Visor de pantallas">
   <div class="visor-caja">
     <img id="visor-img" alt="">
@@ -92,18 +89,8 @@
     <button type="button" class="visor-b visor-next" aria-label="Pantalla siguiente">›</button>
   </div>
 </dialog>
-<footer class="pie">
-  <div class="contenedor pie-int">
-    <img src="../img/logo-320.png" width="48" height="48" alt="MPAI-Technologies">
-    <p class="pie-marca">MPAI-Technologies — IA para negocios</p>
-    <p>Consultoría de automatización y agentes de IA para pymes españolas.</p>
-    <nav class="pie-enlaces" aria-label="Pie">
-      <a href="../#que-hago">Qué hago</a><a href="../#webs">Creaciones</a><a href="../#precios">Precios</a><a href="../#contacto">Contacto</a><a href="../#aviso-legal">Aviso legal</a>
-    </nav>
-    <p class="pie-legal">Marco Pavón Cobo &middot; NIF 46717689C &middot; <a href="mailto:info@mpaitechnologies.es">info@mpaitechnologies.es</a></p>
-  </div>
-</footer>
 <script type="application/json" id="pantallas">{"alt": "Pantalla de Mobles Monserdà: ", "pantallas": [["../img/proyectos/mobles-monserda/01", "Portada con la fachada de la tienda, contacto arriba y accesos rápidos."], ["../img/proyectos/mobles-monserda/02", "La tienda: presentación y tres datos de un vistazo."], ["../img/proyectos/mobles-monserda/03", "Por dentro: carrusel de fotos reales de la exposición."], ["../img/proyectos/mobles-monserda/04", "Qué hacen: sofás, muebles para el hogar, diseño a medida y entrega."], ["../img/proyectos/mobles-monserda/05", "Visítanos: dirección, horario y contacto."], ["../img/proyectos/mobles-monserda/06", "En el móvil: portada, exposición y cómo llegar."]]}</script>
 <script type="module" src="proyecto.js"></script>
+<script src="../portada/interior.js" defer></script>
 </body>
 </html>

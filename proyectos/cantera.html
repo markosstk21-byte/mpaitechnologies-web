@@ -12,28 +12,23 @@
 <meta property="og:title" content="Cantera — clubes de fútbol base">
 <meta property="og:description" content="Cuotas, morosidad, plantilla por categoría y documentación con caducidad, en un panel que usa gente sin perfil técnico.">
 <meta property="og:image" content="https://mpaitechnologies.es/og.png">
-<meta name="theme-color" content="#050a14">
+<meta name="theme-color" content="#D9DCDA">
 <link rel="icon" type="image/png" href="../img/logo-320.png">
-<link rel="stylesheet" href="../estilos.css">
-<link rel="stylesheet" href="../componentes/componentes.css">
-<link rel="stylesheet" href="proyecto.css">
+<link rel="preload" href="../portada/fuentes/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../portada/interior.css">
 </head>
-<body class="pagina-proyecto">
+<body class="proyecto">
+<a class="salto" href="#contenido">Saltar al contenido</a>
 <header class="cabecera">
-  <a class="marca" href="../" aria-label="MPAI-Technologies, ir al inicio">
-    <img src="../img/logo-320.png" width="32" height="32" alt="">
-    <span>MPAI-Technologies</span>
-  </a>
-  <nav class="cabecera-acciones" aria-label="Principal">
-    <a class="btn btn-fantasma" href="../#creaciones">← Creaciones</a>
-    <a class="btn btn-principal" href="mailto:info@mpaitechnologies.es">Pedir diagnóstico</a>
-  </nav>
+  <a class="marca" href="../" aria-label="MPAI-Technologies, ir al inicio"><img src="../img/logo-320.png" width="44" height="44" alt=""><span>MPAI-Technologies</span></a>
+  <button class="abre" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+  <nav id="menu" aria-label="Principal"><a href="../#sectores">Sectores</a><a href="../#trabajos">Trabajos</a><a href="../#diagnostico">Autodiagnóstico</a><a href="../#quien">Quién soy</a><a href="mailto:info@mpaitechnologies.es">Correo</a><a class="wa" href="https://wa.me/34931525368" target="_blank" rel="noopener">WhatsApp</a></nav>
 </header>
-<main>
-<section id="portada" class="seccion pr-hero">
+<main id="contenido">
+<section id="portada" class="seccion hero pr-hero">
   <div class="contenedor pr-hero-grid pr-hero-ancho">
     <div class="pr-hero-texto">
-      <p class="antetitulo">Creaciones · Plataforma de gestión</p>
+      <nav class="migas" aria-label="Estás en"><a href="../">Inicio</a> <span>/</span> <a href="../#trabajos">Trabajos</a></nav>
       <h1 class="pr-titulo">Cantera — clubes de fútbol base</h1>
       <p class="pr-frase">Cuotas, morosidad, plantilla por categoría y documentación con caducidad, en un panel que usa gente sin perfil técnico.</p>
       <p class="pr-estado"><span class="cr-estado cr-uso">Cliente</span> <span>Plataforma de gestión</span></p>
@@ -47,30 +42,26 @@
 </section>
 <section id="problema" class="seccion claro">
   <div class="contenedor">
-    <p class="antetitulo">El punto de partida</p>
     <h2 class="titulo-seccion">El problema</h2>
     <p class="subtitulo">Un club de fútbol base llevaba las cuotas, las inscripciones y los papeles de cada niño en hojas sueltas. Nadie sabía, sin buscar, quién debía algo o a quién le caducaba un documento.</p>
   </div>
 </section>
 <section id="que-hace" class="seccion">
   <div class="contenedor">
-    <p class="antetitulo">Qué se hizo</p>
     <h2 class="titulo-seccion">Lo que se construyó</h2>
-    <div class="pr-rejilla pr-hecho"><article class="tarjeta"><span class="num">01</span><p>Un panel con lo cobrado en el mes, la morosidad y las cuotas pendientes, pensado para directivas sin conocimientos técnicos.</p></article><article class="tarjeta"><span class="num">02</span><p>Plantilla organizada por categoría, con plazas ocupadas y libres a la vista.</p></article><article class="tarjeta"><span class="num">03</span><p>Documentación con fecha de caducidad, para que nadie juegue con un papel vencido sin que alguien lo note antes.</p></article><article class="tarjeta"><span class="num">04</span><p>Acceso separado para familias y para entrenadores, cada uno viendo solo lo que le corresponde.</p></article><article class="tarjeta"><span class="num">05</span><p>Los dos consentimientos de un menor — tratamiento de datos y derecho de imagen — se recogen por separado, como exige la normativa.</p></article></div>
+    <div class="pr-rejilla pr-hecho"><article class="tarjeta"><p>Un panel con lo cobrado en el mes, la morosidad y las cuotas pendientes, pensado para directivas sin conocimientos técnicos.</p></article><article class="tarjeta"><p>Plantilla organizada por categoría, con plazas ocupadas y libres a la vista.</p></article><article class="tarjeta"><p>Documentación con fecha de caducidad, para que nadie juegue con un papel vencido sin que alguien lo note antes.</p></article><article class="tarjeta"><p>Acceso separado para familias y para entrenadores, cada uno viendo solo lo que le corresponde.</p></article><article class="tarjeta"><p>Los dos consentimientos de un menor — tratamiento de datos y derecho de imagen — se recogen por separado, como exige la normativa.</p></article></div>
   </div>
 </section>
 <section id="galeria" class="seccion claro">
   <div class="contenedor">
-    <p class="antetitulo">Galería</p>
     <h2 class="titulo-seccion">Las pantallas</h2>
-    <p class="subtitulo">Pulsa una para verla a pantalla completa; con el teclado, ← → cambian de pantalla y Esc la cierra.</p>
+    <p class="subtitulo">Pulsa una para verla a pantalla completa; con el teclado, las flechas cambian de pantalla y Esc la cierra.</p>
     <ul class="pr-galeria" id="galeria-lista"></ul>
     <noscript><p class="subtitulo">La galería necesita JavaScript.</p></noscript>
   </div>
 </section>
 <section id="resultado" class="seccion">
   <div class="contenedor">
-    <p class="antetitulo">Resultado</p>
     <h2 class="titulo-seccion">Qué cambió</h2>
     <p class="subtitulo">La directiva ve de un vistazo qué familias están al día, y la documentación de cada jugador deja de perderse entre carpetas.</p>
     
@@ -79,17 +70,22 @@
 <section id="contacto" class="seccion claro">
   <div class="contenedor">
     <div class="caja-contacto">
-      <p class="antetitulo">Hablemos</p>
       <h2>Quiero un panel así</h2>
       <p>Cuéntame tu caso. Si no merece la pena automatizarlo, te lo diré así de claro.</p>
       <div class="botones-contacto">
-        <a class="btn btn-blanco" href="mailto:info@mpaitechnologies.es?subject=He%20visto%20Cantera%20en%20tu%20web">Escríbeme <span aria-hidden="true">→</span></a>
-        <a class="btn btn-contorno" href="../#creaciones">← Todas las creaciones</a>
+        <a class="btn btn-blanco" href="mailto:info@mpaitechnologies.es?subject=He%20visto%20Cantera%20en%20tu%20web">Escribir un correo</a><a class="btn btn-contorno" href="https://wa.me/34931525368" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-contorno" href="../#trabajos">Todos los trabajos</a>
       </div>
     </div>
   </div>
 </section>
 </main>
+<footer class="contacto" id="contacto-pie">
+  <h2>Habla con Marco</h2>
+  <div class="vias"><a class="wa" href="https://wa.me/34931525368" target="_blank" rel="noopener"><b>WhatsApp</b>931 525 368</a><a href="mailto:info@mpaitechnologies.es"><b>Correo</b>info@mpaitechnologies.es</a><a href="https://www.instagram.com/mpai.technologies/" target="_blank" rel="noopener"><b>Instagram</b>@mpai.technologies</a><a href="https://www.linkedin.com/company/mpai-technologies" target="_blank" rel="noopener"><b>LinkedIn, empresa</b>MPAI Technologies</a><a href="https://www.linkedin.com/in/marco-pavon-cobo" target="_blank" rel="noopener"><b>LinkedIn, Marco</b>Perfil profesional</a></div>
+  <nav class="mas-paginas" aria-label="Más páginas"><a href="../sectores/asesorias/">Asesorías</a><a href="../sectores/clinicas/">Clínicas</a><a href="../sectores/restauracion/">Restauración</a><a href="../sectores/clubes/">Clubes</a><a href="../consultoria-n8n-agentes-ia/">Consultoría n8n y agentes de IA</a><a href="../automatizacion-ia-barcelona/">IA para pymes en Barcelona</a><a href="../desarrollo-apps-webs/">Aplicaciones y páginas web</a><a href="../guias/crm-sector-energetico/">Guía de CRM para energía</a><a href="../checklist-implantacion-segura/">Checklist de implantación segura</a></nav>
+  <p class="legal"><a href="../aviso-legal/">Aviso legal</a><a href="../privacidad/">Privacidad</a><a href="../cookies/">Cookies</a><button type="button" id="ligero">Quitar animaciones</button></p>
+</footer>
 <dialog id="visor" class="visor" aria-label="Visor de pantallas">
   <div class="visor-caja">
     <img id="visor-img" alt="">
@@ -99,18 +95,8 @@
     <button type="button" class="visor-b visor-next" aria-label="Pantalla siguiente">›</button>
   </div>
 </dialog>
-<footer class="pie">
-  <div class="contenedor pie-int">
-    <img src="../img/logo-320.png" width="48" height="48" alt="MPAI-Technologies">
-    <p class="pie-marca">MPAI-Technologies — IA para negocios</p>
-    <p>Consultoría de automatización y agentes de IA para pymes españolas.</p>
-    <nav class="pie-enlaces" aria-label="Pie">
-      <a href="../#que-hago">Qué hago</a><a href="../#creaciones">Creaciones</a><a href="../#precios">Precios</a><a href="../#contacto">Contacto</a><a href="../#aviso-legal">Aviso legal</a>
-    </nav>
-    <p class="pie-legal">Marco Pavón Cobo &middot; NIF 46717689C &middot; <a href="mailto:info@mpaitechnologies.es">info@mpaitechnologies.es</a></p>
-  </div>
-</footer>
 <script type="application/json" id="pantallas">{"alt": "Pantalla de Cantera: ", "pantallas": [["../img/proyectos/cantera/01", "Panel del club: cobrado en el mes, morosidad y cuotas pendientes."], ["../img/proyectos/cantera/02", "Evolución de lo cobrado a lo largo de la temporada."], ["../img/proyectos/cantera/03", "Plantilla por categoría, con las plazas ocupadas y las libres."], ["../img/proyectos/cantera/04", "Últimas inscripciones y documentación con fecha de caducidad."]]}</script>
 <script type="module" src="proyecto.js"></script>
+<script src="../portada/interior.js" defer></script>
 </body>
 </html>
