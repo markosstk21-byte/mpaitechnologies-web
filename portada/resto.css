@@ -19,10 +19,9 @@
 .flujo{list-style:none;margin:30px 0 0;padding:0;display:grid}.flujo li{padding:12px 0 12px 22px;border-left:3px solid #ffffff38;line-height:1.35;font-size:17px;color:#AEB5B2;transition:color .5s,border-color .5s}
 .flujo b{display:block;font-size:19px;font-weight:650}.flujo .va{border-color:var(--amarillo);color:#fff}.fin{min-height:3.200em;margin-top:22px;font-size:19px;font-weight:600;max-width:36em}
 /* trabajos */
-.grupo-obras h3{font-size:clamp(24px,2.1vw,30px);font-weight:650;letter-spacing:-.015em;margin:34px 0 0}.grupo-obras+.grupo-obras{margin-top:clamp(56px,6vw,88px)}.sub-obras{margin:8px 0 0;max-width:44em}.grupo-obras{scroll-margin-top:90px}.obras{display:grid;gap:30px;margin-top:22px}.obra{display:block;text-decoration:none}.obra img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:0 0;border-radius:10px;box-shadow:0 0 0 1px #1e222426;transition:transform .7s var(--freno)}
+.grupo-obras h3{font-size:clamp(24px,2.1vw,30px);font-weight:650;letter-spacing:-.015em;margin:34px 0 0}.grupo-obras+.grupo-obras{margin-top:clamp(56px,6vw,88px)}.sub-obras{margin:8px 0 0;max-width:44em}.grupo-obras{scroll-margin-top:90px}.obras{display:grid;grid-template-columns:1fr 1fr;gap:26px 16px;margin-top:22px}.obra{display:block;text-decoration:none}.obra img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:0 0;border-radius:10px;box-shadow:0 0 0 1px #1e222426;transition:transform .7s var(--freno)}
 .obra b{display:block;font-size:22px;font-weight:650;letter-spacing:-.012em;margin-top:14px}.obra span{display:block;line-height:1.42;margin-top:4px}
-.mas-obras{list-style:none;margin:36px 0 0;padding:0}.mas-obras a{display:grid;gap:2px 30px;padding:14px 0;border-top:1px solid #1e222438;text-decoration:none;min-height:52px;align-items:baseline}.mas-obras b{font-weight:650;font-size:19px}
-@media(hover:hover){.obra:hover img{transform:translateY(-6px)}.obra:hover b,.mas-obras a:hover b{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}}
+@media(hover:hover){.obra:hover img{transform:translateY(-6px)}.obra:hover b{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}}
 /* noria: misma forma y giro, en acero y esmalte */
 .noria{padding-bottom:clamp(40px,4vw,64px);background:radial-gradient(60% 62% at 50% 62%,#F1EBFF 0,#DCCFFF 46%,var(--lila) 100%)}
 .noria .subtitulo{font-size:clamp(18px,1.400vw,20px);max-width:31em;margin-top:18px}
@@ -73,7 +72,7 @@ summary::after{content:"+";font-weight:450;font-size:30px;line-height:1}details[
 .yo{display:grid;gap:30px}.foto{display:block;width:100%;height:auto;border-radius:12px}.yo p+p{margin-top:14px}.yo p{max-width:34em}
 .legal{display:flex;flex-wrap:wrap;gap:4px 26px;font-size:16px;color:#C9CECB}.legal a,.legal button{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:999px){.foto{display:block;width:100%;height:auto;border-radius:12px}}
-@media(min-width:700px){.obras{grid-template-columns:repeat(3,1fr);gap:24px}.obras.cuatro{grid-template-columns:repeat(2,1fr)}.mas-obras a{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.tres{grid-template-columns:repeat(3,1fr);gap:clamp(24px,3.400vw,48px)}
+@media(min-width:700px){.obras{grid-template-columns:repeat(3,1fr);gap:40px 24px}.obras.cuatro{grid-template-columns:repeat(2,1fr)}.tres{grid-template-columns:repeat(3,1fr);gap:clamp(24px,3.400vw,48px)}
  .flujo{grid-template-columns:repeat(5,1fr)}.flujo li{border-left:0;border-top:3px solid #ffffff38;padding:18px 16px 0 0}.flujo .va{border-color:var(--amarillo)}}
 @media(min-width:1000px){.panel{padding:34px 38px}.dos{grid-template-columns:5fr 7fr;gap:64px}.yo{grid-template-columns:4fr 7fr;gap:64px;align-items:center}}
 .quieto *{transition:none!important;animation:none!important}
@@ -81,3 +80,4 @@ summary::after{content:"+";font-weight:450;font-size:30px;line-height:1}details[
 
 .ancla{position:absolute}.mas-paginas{display:flex;flex-wrap:wrap;gap:4px 24px}.mas-paginas a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;color:#D9DCDA;text-underline-offset:4px}
 @media(min-width:1100px){.obras.cuatro{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:699px){.obra b{font-size:17px;line-height:1.2;margin-top:10px}.obra span{font-size:15px;line-height:1.35}.obra{min-width:0;overflow-wrap:break-word}}
