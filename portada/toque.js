@@ -12,7 +12,7 @@ function palabra(texto, r) {
   setTimeout(() => e.remove(), 1000);
 }
 document.addEventListener('click', (ev) => {
-  const e = ev.target.closest('.b,.opc,.pestanas button,.casos button,.tareas button,.pausa,.nr-pausa,summary,#ligero');
+  const e = ev.target.closest('.b,.opc,.generos button,.casos button,.tareas button,.pausa,.nr-pausa,summary,#ligero');
   if (!e || (e.matches('.opc') && ev.target.tagName !== 'INPUT')) return; // la etiqueta reenvía el clic a su casilla
   const u = e.getAttribute('href') || '';
   if (u.startsWith('#')) return;

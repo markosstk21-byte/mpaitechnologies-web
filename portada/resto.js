@@ -49,5 +49,11 @@ $('.casos').onclick=e=>{const b=e.target.closest('button');if(b)caso(+b.dataset.
 document.querySelector('.casos button').setAttribute('aria-pressed',true);
 new IntersectionObserver(([x])=>{if(x.isIntersecting&&!visto){visto=true;caso(0)}},{threshold:.4}).observe(flujo);
 
+/* Trabajos por género: un grupo a la vista cada vez */
+const gen=[...document.querySelectorAll('.generos button')];
+function abreGenero(k,foco,anima){gen.forEach((b,j)=>{b.setAttribute('aria-selected',j==k);b.tabIndex=j==k?0:-1;const o=$('#'+b.getAttribute('aria-controls'));o.hidden=j!=k;o.classList.toggle('entra',j==k&&!!anima)});if(foco)gen[k].focus()}
+gen.forEach((b,k)=>{b.onclick=()=>abreGenero(k,0,1);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();abreGenero((k+d+gen.length)%gen.length,1,1)}}});
+const porEnlace=()=>{if(location.hash=='#webs')abreGenero(2)};abreGenero(0);porEnlace();addEventListener('hashchange',porEnlace);
+
 montarNoria($('#herramientas'));
 montarHoras($('#horas'),quieto);

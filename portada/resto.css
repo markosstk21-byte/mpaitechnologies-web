@@ -15,11 +15,11 @@
 .res ul{padding:0 0 0 20px;margin:16px 0}.res li{margin-top:8px}.res .cifra{font-size:clamp(26px,2.500vw,36px);font-weight:640;letter-spacing:-.02em;line-height:1.15;margin:18px 0 4px}.nota{font-size:16px;margin-top:16px}
 .caja .entra{animation:entra .6s var(--freno)}@keyframes entra{from{opacity:.001;transform:translateX(18px)}}
 /* flujo de redes */
-.casos,.pestanas{margin-top:26px}.pestanas{border-color:#1e222438}.pestanas button{color:#4b5254}.pestanas button::after{background:var(--grafito)}.pestanas [aria-selected=true]{color:var(--grafito)}.pestanas [aria-selected=true]::after{transform:none}.pestanas button:hover{color:var(--grafito)!important}
+.casos{margin-top:26px}
 .flujo{list-style:none;margin:30px 0 0;padding:0;display:grid}.flujo li{padding:12px 0 12px 22px;border-left:3px solid #ffffff38;line-height:1.35;font-size:17px;color:#AEB5B2;transition:color .5s,border-color .5s}
 .flujo b{display:block;font-size:19px;font-weight:650}.flujo .va{border-color:var(--amarillo);color:#fff}.fin{min-height:3.200em;margin-top:22px;font-size:19px;font-weight:600;max-width:36em}
 /* trabajos */
-.grupo-obras h3{font-size:clamp(24px,2.1vw,30px);font-weight:650;letter-spacing:-.015em;margin:34px 0 0}.grupo-obras+.grupo-obras{margin-top:clamp(56px,6vw,88px)}.sub-obras{margin:8px 0 0;max-width:44em}.grupo-obras{scroll-margin-top:90px}.obras{display:grid;grid-template-columns:1fr 1fr;gap:26px 16px;margin-top:22px}.obra{display:block;text-decoration:none}.obra img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:0 0;border-radius:10px;box-shadow:0 0 0 1px #1e222426;transition:transform .7s var(--freno)}
+.obras{display:grid;grid-template-columns:1fr 1fr;gap:26px 16px;margin-top:22px}.obra{display:block;text-decoration:none}.obra img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:0 0;border-radius:10px;box-shadow:0 0 0 1px #1e222426;transition:transform .7s var(--freno)}
 .obra b{display:block;font-size:22px;font-weight:650;letter-spacing:-.012em;margin-top:14px}.obra span{display:block;line-height:1.42;margin-top:4px}
 @media(hover:hover){.obra:hover img{transform:translateY(-6px)}.obra:hover b{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}}
 /* noria: misma forma y giro, en acero y esmalte */
@@ -81,3 +81,10 @@ summary::after{content:"+";font-weight:450;font-size:30px;line-height:1}details[
 .ancla{position:absolute}.mas-paginas{display:flex;flex-wrap:wrap;gap:4px 24px}.mas-paginas a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;color:#D9DCDA;text-underline-offset:4px}
 @media(min-width:1100px){.obras.cuatro{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:699px){.obra b{font-size:17px;line-height:1.2;margin-top:10px}.obra span{font-size:15px;line-height:1.35}.obra{min-width:0;overflow-wrap:break-word}}
+/* Trabajos por género */
+.generos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}.generos button{display:flex;flex-direction:column;gap:10px;text-align:left;font:inherit;color:var(--grafito);background:#F4F5F2;border:0;border-radius:12px;padding:10px;cursor:pointer;transition:background .3s,color .3s,transform .16s}
+.generos img{display:block;width:100%;height:auto;aspect-ratio:16/8;object-fit:cover;object-position:0 0;border-radius:7px}.generos b{display:block;font-weight:650;line-height:1.2}.generos small{display:block;font-size:15px;margin-top:3px}
+.generos [aria-selected=true]{background:var(--grafito);color:#fff}.generos button:active{transform:scale(.98)}.generos button:focus-visible{outline:3px solid var(--grafito);outline-offset:3px}@media(hover:hover){.generos [aria-selected=false]:hover{background:#E4E6E1}}
+.obras[hidden]{display:none}.obras.entra .obra{animation:entraObra .5s var(--freno) both}.obras.entra .obra:nth-child(2){animation-delay:.05s}.obras.entra .obra:nth-child(3){animation-delay:.1s}.obras.entra .obra:nth-child(4){animation-delay:.15s}@keyframes entraObra{from{opacity:0;transform:translateY(12px)}}@media(prefers-reduced-motion:reduce){.obras.entra .obra{animation:none}}
+@media(min-width:700px){.generos{gap:14px}.generos button{flex-direction:row;align-items:center;padding:12px}.generos img{width:92px;flex:none;aspect-ratio:4/3}.generos b{font-size:18px}}
+@media(min-width:1100px){.generos{grid-template-columns:repeat(4,1fr);gap:16px}}
