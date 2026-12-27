@@ -26,8 +26,9 @@
 <link rel="stylesheet" href="portada/estilos.css">
 <link rel="stylesheet" href="portada/resto.css">
 <!-- Temática de fin de año: se quita sola el 1 de enero de 2027 a las 20:00 (Madrid) -->
-<script>if(Date.now()<Date.UTC(2027,0,1,19))document.documentElement.classList.add("nochevieja")</script>
+<script>{const t=Date.now(),f=Date.UTC(2027,0,1,19);document.documentElement.classList.add(t<f?"nochevieja":t<Date.UTC(2027,0,6,23)?"reyes":"base")}</script>
 <link rel="stylesheet" href="portada/fin.css">
+<link rel="stylesheet" href="portada/reyes.css">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -246,6 +247,7 @@
   </section>
 </div>
 <script src="portada/fin.js"></script>
+<script src="portada/reyes.js"></script>
 <nav class="guia" id="guia" aria-labelledby="gt"><h2 id="gt">¿Qué necesitas?</h2><div class="rutas"></div></nav>
 <section class="sector" id="asesorias" style="--c:var(--asesorias);--t:#fff" aria-labelledby="t-asesorias"><span class="ancla" id="sectores"></span>
   <div class="dice">
