@@ -49,10 +49,5 @@ $('.casos').onclick=e=>{const b=e.target.closest('button');if(b)caso(+b.dataset.
 document.querySelector('.casos button').setAttribute('aria-pressed',true);
 new IntersectionObserver(([x])=>{if(x.isIntersecting&&!visto){visto=true;caso(0)}},{threshold:.4}).observe(flujo);
 
-/* Trabajos: pestañas */
-const pes=[...document.querySelectorAll('.pestanas button')];
-function abre(k,foco){pes.forEach((b,j)=>{b.setAttribute('aria-selected',j==k);b.tabIndex=j==k?0:-1;$('#'+b.getAttribute('aria-controls')).hidden=j!=k});if(foco)pes[k].focus()}
-pes.forEach((b,k)=>{b.onclick=()=>abre(k);b.onkeydown=e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();abre(1-k,1)}}});abre(0);
-
 montarNoria($('#herramientas'));
 montarHoras($('#horas'),quieto);
