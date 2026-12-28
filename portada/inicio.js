@@ -9,7 +9,7 @@ $('#menu').innerHTML=[['Autodiagnóstico','#diagnostico','solo'],['Sectores','#a
  .map(([t,u,c])=>`<a class="${c}" href="${u}" ${'m#'.includes(u[0])?'':fuera}>${t}</a>`).join('');
 $('.rutas').innerHTML=[
  ['Saber qué puedo automatizar','Respondes unas preguntas y ves por dónde empezar.','#diagnostico','amarillo'],
- ['Ver trabajos reales','Aplicaciones, webs y automatizaciones ya hechas.','#trabajos','lila'],
+ ['Ver trabajos','Aplicaciones, webs y automatizaciones ya hechas.','#trabajos','lila'],
  ['Resolver tus dudas','Cuánto tarda, quién lo mantiene y qué pasa con tus datos.','#preguntas','lima'],
  ['Hablar con Marco','Por WhatsApp o por correo, como prefieras.','#contacto','piedra']
 ].map(([b,s,u,c])=>`<a style="background:var(--${c})" href="${u}" ${u[0]=='#'?'':fuera}><b>${b}</b><span>${s}</span></a>`).join('');

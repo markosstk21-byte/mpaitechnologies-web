@@ -6,7 +6,7 @@ Contacto: info@mpaitechnologies.es · WhatsApp +34 931 525 368 · trato directo:
 
 ## Servicios
 
-- [Página principal](https://mpaitechnologies.es/): qué se hace, sectores, autodiagnóstico, trabajos reales, herramientas, preguntas frecuentes y contacto.
+- [Página principal](https://mpaitechnologies.es/): qué se hace, sectores, autodiagnóstico, trabajos, herramientas, preguntas frecuentes y contacto.
 - Estándar de producción: control de errores, validación de salida, escalado a una persona, registro de decisiones y entrega documentada en la cuenta del cliente.
 
 ## Páginas de servicio
