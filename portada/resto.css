@@ -88,3 +88,19 @@ summary::after{content:"+";font-weight:450;font-size:30px;line-height:1}details[
 .obras[hidden]{display:none}.obras.entra .obra{animation:entraObra .5s var(--freno) both}.obras.entra .obra:nth-child(2){animation-delay:.05s}.obras.entra .obra:nth-child(3){animation-delay:.1s}.obras.entra .obra:nth-child(4){animation-delay:.15s}@keyframes entraObra{from{opacity:0;transform:translateY(12px)}}@media(prefers-reduced-motion:reduce){.obras.entra .obra{animation:none}}
 @media(min-width:700px){.generos{gap:14px}.generos button{flex-direction:row;align-items:center;padding:12px}.generos img{width:92px;flex:none;aspect-ratio:4/3}.generos b{font-size:18px}}
 @media(min-width:1100px){.generos{grid-template-columns:repeat(4,1fr);gap:16px}}
+/* Botones de Trabajos: con relieve, para que sobresalgan de las capturas que enseñan */
+.generos{margin-bottom:16px}
+.generos button{position:relative;background:#fff;border:2px solid var(--grafito);box-shadow:0 7px 0 var(--grafito),0 18px 24px -12px #1e222480;transition:transform .16s,box-shadow .16s,background .3s}
+.generos img{box-shadow:0 0 0 1px #1e222426}
+.generos [aria-selected=false]:hover{background:#FFF6C2;transform:translateY(-3px);box-shadow:0 10px 0 var(--grafito),0 22px 26px -12px #1e222480}
+.generos [aria-selected=true]{background:var(--amarillo);color:var(--grafito);transform:translateY(-4px);box-shadow:0 11px 0 var(--grafito),0 24px 28px -12px #1e222499}
+.generos [aria-selected=true]::after{content:"";position:absolute;left:50%;top:calc(100% + 13px);margin-left:-10px;border:10px solid transparent;border-bottom:0;border-top-color:var(--grafito)}
+.generos button:active{transform:translateY(5px);box-shadow:0 2px 0 var(--grafito)}
+@media(max-width:999px){.generos [aria-selected=true]::after{display:none}}
+/* Sin miniatura: el botón es solo botón y no se confunde con los trabajos */
+.generos img{display:none}
+.generos button{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:0;min-height:84px;padding:14px 10px;border-radius:999px}
+.generos [aria-selected=false]{background:var(--grafito);color:#fff;box-shadow:0 7px 0 #8d9491,0 18px 24px -12px #1e222480}
+.generos [aria-selected=false]:hover{background:#343a3d;box-shadow:0 10px 0 #8d9491,0 22px 26px -12px #1e222480}
+.generos [aria-selected=true]::after{display:block}
+@media(max-width:999px){.generos [aria-selected=true]::after{display:none}.generos b{font-size:17px}.generos button{border-radius:22px}}
