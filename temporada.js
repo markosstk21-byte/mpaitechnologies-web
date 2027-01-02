@@ -16,9 +16,7 @@
 
   const css = document.createElement('link');
   css.rel = 'stylesheet';
-  css.href = new URL('temporada.css?v=2', document.currentScript.src).href;
-  // las posiciones se miden cuando ya se han aplicado los estilos
-  css.onload = () => dispatchEvent(new Event('resize'));
+  css.href = new URL('temporada.css', document.currentScript.src).href;
   document.head.appendChild(css);
 
   const crear = (etq, clase, html) => {
@@ -98,13 +96,10 @@
   const estrella = crear('div', 'tp-estrella', '<svg viewBox="0 0 40 40" width="30" height="30"><path fill="currentColor" d="M20 0l4 16 16 4-16 4-4 16-4-16-16-4 16-4z"/></svg>');
   estrella.setAttribute('aria-hidden', 'true');
   if (reyes) capa.appendChild(estrella);
-  // el viajero camina por la franja inferior, entre los botones (izquierda) y la estrella (derecha)
   const avanzar = () => {
     const total = raiz.scrollHeight - innerHeight;
     const p = total > 0 ? Math.min(1, scrollY / total) : 0;
-    const ini = (marcador.isConnected ? marcador : quieto).getBoundingClientRect().right + 10;
-    const fin = raiz.clientWidth - viajero.offsetWidth - 48;
-    viajero.style.transform = `translateX(${ini + p * Math.max(0, fin - ini)}px)`;
+    viajero.style.transform = `translateX(${p * (innerWidth - viajero.offsetWidth - (reyes ? 60 : 0))}px)`;
   };
   addEventListener('scroll', avanzar, { passive: true });
   addEventListener('resize', avanzar);
@@ -114,10 +109,8 @@
     ? '<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8h26v17H3zM3 8l13 10L29 8"/></g></svg>'
     : '<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 13h22v15H5zM3 8h26v5H3zM16 8v20M16 8q-9-1-7-5q4-2 7 5q3-7 7-5q2 4-7 5"/></g></svg>';
   const nombre = reyes ? 'carta' : 'regalo';
-  const sitios = document.getElementById('inicio')
-    ? ['#como', '#redes', '#trabajos', '#horas', '#quien'].map((s) => document.querySelector(s)).filter(Boolean)
-    : [];
-  sitios.forEach((s) => s.classList.add('tp-escondite'));
+  const sitios = ['#dolores', '#circuito', '#calculadora', '#para-quien', '#proceso']
+    .map((s) => document.querySelector(s + ' > .contenedor')).filter(Boolean);
   const encontrados = new Set(JSON.parse(leer('tp-' + fase) || '[]'));
 
   const aviso = crear('div', 'tp-aviso');
@@ -177,7 +170,7 @@
     raiz.classList.toggle('tp-parado', parado);
     if (parado) g.clearRect(0, 0, innerWidth, innerHeight);
     else if (!document.hidden) raf = requestAnimationFrame(nevar);
-    quieto.textContent = (reyes ? '✦' : '❄') + (parado ? ' Activar' : ' Parar');
+    quieto.textContent = parado ? '❄ Activar' : '❄ Parar';
     quieto.setAttribute('aria-label', parado ? 'Activar la animación navideña' : 'Parar la animación navideña');
   };
   quieto.onclick = () => { parado = !parado; guardar('tp-quieto', parado ? '1' : '0'); aplicar(); };
